@@ -55,7 +55,7 @@ export class OnshapeAdapter extends CadEngineAdapter {
         'Click Commit in Feature Studio and wait for syntax/compilation check to finish with 0 errors.',
         `Ensure "${partStudio}" is monitored (or switch to "${partStudio}" and insert/regenerate the custom feature).`,
         'Confirm the Feature Tree badge shows PASS/FAIL from setFeatureComputedParameter() and regeneration spinner has stopped.',
-        'Copy the FeatureScript Notices output containing CADREPORT|v1|... (and PLATE|...|END if enabled) and pass it to `cad-agent record-result`.'
+        'Copy the FeatureScript Notices output containing CADREPORT|v1|... (and PLATE|...|END if enabled) and pass it to `shapeforge record-result`.'
       ]
     };
   }

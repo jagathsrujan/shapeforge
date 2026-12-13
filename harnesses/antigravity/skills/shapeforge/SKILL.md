@@ -1,12 +1,12 @@
 ---
-name: cad-agent-bridge
+name: shapeforge
 description: Zero-API-quota, token-optimized agentic CAD workflow for Onshape (with pluggable FreeCAD/Fusion adapters) using deterministic local Node.js validation, self-checking FeatureScript, and two-agent Engineer/Operator handoffs.
 ---
 
-# cad-agent-bridge — Antigravity Skill
+# shapeforge — Antigravity Skill
 
 ## Resolved Model & Execution Configuration
-*(Populated cleanly from `cad-agent-bridge.config.json` during install to avoid model conflicts)*
+*(Populated cleanly from `shapeforge.config.json` during install to avoid model conflicts)*
 - **Execution Mode:** `{{EXECUTION_MODE}}`
 - **Agent 1 — CAD Engineer:** `{{ENGINEER_MODEL}}` *(user-controlled — change freely in your harness without affecting the execution layer)*
 - **Agent 2 — Execution Layer (CAD Operator):** `{{OPERATOR_MODEL}}` (lab: `{{OPERATOR_LAB}}`, fallback: `{{OPERATOR_FALLBACK}}`, reasoning: `{{OPERATOR_REASONING_DEFAULT}}` → `{{OPERATOR_REASONING_ESCALATE}}`)

@@ -54,7 +54,7 @@ export function createExecutionPacket({
   }
 
   return {
-    protocol: 'cad-agent-handoff/v1',
+    protocol: 'shapeforge-handoff/v1',
     revision,
     action,
     mode,

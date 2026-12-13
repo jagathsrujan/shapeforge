@@ -3,10 +3,10 @@
 Copy and paste the block below into **Antigravity, OpenAI Codex, Claude Code, Gemini CLI, Grok Build, Cursor, or any AI coding agent**:
 
 ```text
-Set up and verify `cad-agent-bridge` for zero-API-quota agentic CAD with Onshape, with automatic conflict-free Execution Layer model selection.
+Set up and verify `shapeforge` for zero-API-quota agentic CAD with Onshape, with automatic conflict-free Execution Layer model selection.
 
 Follow these steps in order:
-1. Check prerequisites (`node --version` >= 18, `git --version`), clone https://github.com/jagathsrujan/cad-agent-bridge.git (or use the current repo if already cloned), and `cd cad-agent-bridge`.
+1. Check prerequisites (`node --version` >= 18, `git --version`), clone https://github.com/jagathsrujan/shapeforge.git (or use the current repo if already cloned), and `cd shapeforge`.
 2. Run environment discovery first:
    - `node src/cli.mjs discover --json`
    - Also inspect which models and browser/computer-use capabilities are actually available in YOUR current harness right now (do NOT assume hardcoded model names).

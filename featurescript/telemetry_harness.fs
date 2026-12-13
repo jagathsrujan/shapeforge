@@ -3,7 +3,7 @@ import(path : "onshape/std/geometry.fs", version : "3149.0");
 
 /**
  * Reusable Onshape FeatureScript Self-Check & Telemetry Library
- * Part of cad-agent-bridge (MIT License)
+ * Part of shapeforge (MIT License)
  *
  * Import or copy `runGeometrySelfCheck` into any custom Feature Studio to get:
  *  - Native Onshape evVolume, evBox3d, evArea, and cylindrical hole inspection
@@ -129,8 +129,8 @@ function joinTelemetryStrings(items is array, sep is string) returns string
 }
 
 /**
- * Helper to register a part's name, persistent `cadAgentPart` attribute, and
- * owned Mate Connectors (`cadAgentMC` + `cadAgentMCOwner`) so custom parts plug
+ * Helper to register a part's name, persistent `shapeForgePart` attribute, and
+ * owned Mate Connectors (`shapeForgeMC` + `shapeForgeMCOwner`) so custom parts plug
  * directly into `Assembly Mate (Self-Check)` without breaking feature history.
  */
 export function registerPartAndConnector(context is Context, mcId is Id, partId is string, mcName is string, cSys is CoordSystem, ownerBody is Query)
@@ -142,7 +142,7 @@ export function registerPartAndConnector(context is Context, mcId is Id, partId 
     });
     setAttribute(context, {
         "entities" : ownerBody,
-        "name" : "cadAgentPart",
+        "name" : "shapeForgePart",
         "attribute" : partId
     });
     opMateConnector(context, mcId, {
@@ -152,12 +152,12 @@ export function registerPartAndConnector(context is Context, mcId is Id, partId 
     const mcBody = qCreatedBy(mcId, EntityType.BODY);
     setAttribute(context, {
         "entities" : mcBody,
-        "name" : "cadAgentMC",
+        "name" : "shapeForgeMC",
         "attribute" : partId ~ ":" ~ mcName
     });
     setAttribute(context, {
         "entities" : mcBody,
-        "name" : "cadAgentMCOwner",
+        "name" : "shapeForgeMCOwner",
         "attribute" : partId
     });
 }

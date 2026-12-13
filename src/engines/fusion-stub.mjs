@@ -40,7 +40,7 @@ export class FusionAdapterStub extends CadEngineAdapter {
       revision: executionPacket.revision,
       steps: [
         'Execute Fusion Python script via Fusion add-in bridge.',
-        'Capture CADREPORT|v1|... output and pass to `cad-agent record-result`.'
+        'Capture CADREPORT|v1|... output and pass to `shapeforge record-result`.'
       ]
     };
   }

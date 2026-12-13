@@ -1,6 +1,6 @@
 # Browser Workflow, Safeguards & Mandatory User Notices
 
-Every agent using `cad-agent-bridge` **must** surface the notices below to the user before running any Onshape browser workflow.
+Every agent using `shapeforge` **must** surface the notices below to the user before running any Onshape browser workflow.
 
 ---
 
@@ -8,7 +8,7 @@ Every agent using `cad-agent-bridge` **must** surface the notices below to the u
 
 1. **Onshape Terms of Use — Section 4 (Automation Restriction):**
    - While normal interactive work in the Onshape browser does not deduct from your annual REST API quota, Section 4 of Onshape's [Terms of Use](https://www.onshape.com/en/legal/terms-of-use) restricts accessing the service through unauthorized automated means.
-   - Because of this, **`cad-agent-bridge` defaults to `assisted_manual` mode**, where the local CLI and Engineer agent generate `CAD-Project/model.fs`, and **you** paste/commit it in Feature Studio and pass back the telemetry line.
+   - Because of this, **`shapeforge` defaults to `assisted_manual` mode**, where the local CLI and Engineer agent generate `CAD-Project/model.fs`, and **you** paste/commit it in Feature Studio and pass back the telemetry line.
    - Mode B (`supervised_browser_operator`) is provided for **explicitly user-supervised interactive assistance or environments with explicit Onshape authorization**—never unattended scraping or large-scale unsupervised browser bots.
 2. **Onshape Free Plan Terms:**
    - Onshape's Free subscription is restricted to **non-commercial use** and stores documents **publicly**. Do not upload proprietary or commercial designs to a Free account.
@@ -38,15 +38,15 @@ Every agent using `cad-agent-bridge` **must** surface the notices below to the u
 ### Mode B: `supervised_browser_operator` (Two-Agent Interactive Workflow)
 1. User signs in to Onshape in their harness's visible browser pane and supervises the session.
 2. Engineer writes `CAD-Project/design.json`, `CAD-Project/model.fs`, and emits `CAD-Project/execution.json` via `handoff --mode supervised_browser_operator`.
-3. Operator acquires `.operator.lock` (`cad-agent lock ./CAD-Project`) and starts at **low reasoning** (escalating to **medium** only if Onshape's UI moved or a dialog appeared).
-4. Operator checks the **9 mandatory safeguards**, commits `model.fs`, waits for regeneration to complete, reads the `setFeatureComputedParameter()` tree badge + FeatureScript Notices, captures requested view screenshots into `CAD-Project/screenshots/`, runs `cad-agent record-result`, and releases the lock (`cad-agent unlock`).
+3. Operator acquires `.operator.lock` (`shapeforge lock ./CAD-Project`) and starts at **low reasoning** (escalating to **medium** only if Onshape's UI moved or a dialog appeared).
+4. Operator checks the **9 mandatory safeguards**, commits `model.fs`, waits for regeneration to complete, reads the `setFeatureComputedParameter()` tree badge + FeatureScript Notices, captures requested view screenshots into `CAD-Project/screenshots/`, runs `shapeforge record-result`, and releases the lock (`shapeforge unlock`).
 5. Engineer inspects only the compact result (`PASS` / `FAIL`)—and reads `validation.json`, `errors.log`, or screenshots only if a failure occurred or visual review was requested.
 
 ---
 
 ## 3. The 9 Enforced Operator Safeguards
 
-| # | Safeguard | How `cad-agent-bridge` Enforces It |
+| # | Safeguard | How `shapeforge` Enforces It |
 | --- | --- | --- |
 | 1 | Verify document, workspace & Feature Studio before editing | Recorded in `execution.json.target`; `--target-verified false` rejects result |
 | 2 | Associate every execution with a revision ID | `protocol.mjs` rejects stale/mismatched `revision` numbers |

@@ -43,7 +43,7 @@ export class FreeCADAdapterStub extends CadEngineAdapter {
       revision: executionPacket.revision,
       steps: [
         'Run generated Python macro via headless `freecadcmd` or local FreeCAD MCP server.',
-        'Capture stdout CADREPORT|v1|... line and feed to `cad-agent record-result`.'
+        'Capture stdout CADREPORT|v1|... line and feed to `shapeforge record-result`.'
       ]
     };
   }

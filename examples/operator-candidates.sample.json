@@ -1,5 +1,5 @@
 {
-  "description": "Template schema for live web-researched model candidates passed to `cad-agent select-operator` or `scripts/install.mjs --candidates`. Always populate pricing & scores from current live web search results for the models actually available in the user's harness.",
+  "description": "Template schema for live web-researched model candidates passed to `shapeforge select-operator` or `scripts/install.mjs --candidates`. Always populate pricing & scores from current live web search results for the models actually available in the user's harness.",
   "candidates": [
     {
       "id": "example-visual-fast-model",

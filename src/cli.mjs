@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * cad-agent-bridge CLI (zero external npm dependencies, Node.js >= 18)
+ * shapeforge CLI (zero external npm dependencies, Node.js >= 18)
  */
 
 import fs from 'node:fs';
@@ -74,10 +74,10 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`cad-agent-bridge v1.0.0 — Zero-API-quota, token-optimized multi-harness agentic CAD CLI
+  console.log(`ShapeForge (shapeforge) v1.3.0 — Zero-API-quota, token-optimized multi-harness agentic CAD CLI
 
 USAGE
-  cad-agent <command> [args] [options]
+  shapeforge <command> [args] [options]
 
 COMMANDS
   init <dir>                Initialize a shared CAD-Project/ workspace
@@ -131,8 +131,8 @@ COMMANDS
     --mode <mode>           supervised_browser_operator (default) | assisted_manual | local_engine
     --max-cost <usd>        Optional blended USD/1M token cap
     --engineer-model <id>   Optional CAD Engineer model (default: user_choice / no forced override)
-    --save <configPath>     Write resulting cad-agent-bridge.config.json
-  configure                 Write conflict-free cad-agent-bridge.config.json and render harness adapters
+    --save <configPath>     Write resulting shapeforge.config.json
+  configure                 Write conflict-free shapeforge.config.json and render harness adapters
     --harness <id|all>      Harness to install (auto-detected if omitted)
     --mode <mode>           assisted_manual (default) | supervised_browser_operator | local_engine
     --lab <lab|any>         Preferred lab(s)
@@ -309,7 +309,7 @@ function startPreviewServer(port = 4173) {
   });
 
   server.listen(port, '127.0.0.1', () => {
-    console.log(`cad-agent-bridge offline preview listening at http://127.0.0.1:${port}`);
+    console.log(`shapeforge offline preview listening at http://127.0.0.1:${port}`);
     console.log('Zero external API calls. Press Ctrl+C to stop.');
   });
 }
@@ -348,7 +348,7 @@ async function main() {
         const dir = positionals[1];
         const rawPatch = positionals[2];
         if (!dir || !rawPatch) {
-          throw new Error('Usage: cad-agent patch <dir> \'<json>\'');
+          throw new Error('Usage: shapeforge patch <dir> \'<json>\'');
         }
         const patchObj = JSON.parse(rawPatch);
         const res = patchProjectDesign(dir, patchObj);
@@ -384,7 +384,7 @@ async function main() {
 
       case 'sweep': {
         const configPath = positionals[1];
-        if (!configPath) throw new Error('Usage: cad-agent sweep <config.json> [--out <path>]');
+        if (!configPath) throw new Error('Usage: shapeforge sweep <config.json> [--out <path>]');
         const cfg = JSON.parse(fs.readFileSync(path.resolve(configPath), 'utf8'));
         const res = runParameterSweep(cfg);
         if (flags.out) {
@@ -465,7 +465,7 @@ async function main() {
           const r1 = report.verifiedPlates.original8mmInset;
           const r2 = report.verifiedPlates.modified10mmInset;
           const sw = report.localSweep;
-          console.log('=== cad-agent-bridge Token & Speed Benchmark ===');
+          console.log('=== shapeforge Token & Speed Benchmark ===');
           console.log(
             `1. Verified 80x50x5 (8mm inset):  ${r1.stats.verboseTokens} -> ${r1.stats.compactTokens} est. tokens (${r1.stats.reductionPct}% reduction) [${r1.compactToken}]`
           );
@@ -496,7 +496,7 @@ async function main() {
         const sub = positionals[1];
         const dir = positionals[2];
         if (!sub || !dir) {
-          throw new Error('Usage: cad-agent assembly <init|add-part|patch-part|add-mate|handoff|validate|status> <dir> ...');
+          throw new Error('Usage: shapeforge assembly <init|add-part|patch-part|add-mate|handoff|validate|status> <dir> ...');
         }
         switch (sub) {
           case 'init': {
@@ -511,7 +511,7 @@ async function main() {
           }
           case 'add-part': {
             const partId = positionals[3];
-            if (!partId) throw new Error('Usage: cad-agent assembly add-part <dir> <partId> --template <id>');
+            if (!partId) throw new Error('Usage: shapeforge assembly add-part <dir> <partId> --template <id>');
             const params = flags.params ? JSON.parse(String(flags.params)) : {};
             const res = addAssemblyPart(dir, partId, {
               template: flags.template || 'mounting-plate',
@@ -526,7 +526,7 @@ async function main() {
           case 'patch-part': {
             const partId = positionals[3];
             const rawPatch = positionals[4];
-            if (!partId || !rawPatch) throw new Error('Usage: cad-agent assembly patch-part <dir> <partId> \'<json>\'');
+            if (!partId || !rawPatch) throw new Error('Usage: shapeforge assembly patch-part <dir> <partId> \'<json>\'');
             const res = patchAssemblyPart(dir, partId, JSON.parse(rawPatch));
             if (flags.json) console.log(JSON.stringify(res, null, 2));
             else console.log(res.compactToken);
@@ -535,7 +535,7 @@ async function main() {
           case 'add-mate': {
             const mateId = positionals[3];
             if (!mateId || !flags.moving || !flags.fixed) {
-              throw new Error('Usage: cad-agent assembly add-mate <dir> <mateId> --moving <part:mc> --fixed <part:mc>');
+              throw new Error('Usage: shapeforge assembly add-mate <dir> <mateId> --moving <part:mc> --fixed <part:mc>');
             }
             const res = addAssemblyMate(dir, mateId, {
               moving: String(flags.moving),
@@ -609,7 +609,7 @@ async function main() {
 
       case 'select-operator': {
         if (!flags.candidates) {
-          throw new Error('Usage: cad-agent select-operator --candidates <file.json> [--lab <lab>] [--mode <mode>] [--save <configPath>]');
+          throw new Error('Usage: shapeforge select-operator --candidates <file.json> [--lab <lab>] [--mode <mode>] [--save <configPath>]');
         }
         const raw = JSON.parse(fs.readFileSync(path.resolve(String(flags.candidates)), 'utf8'));
         const candidates = Array.isArray(raw) ? raw : raw.candidates;
@@ -734,7 +734,7 @@ async function main() {
       }
 
       default:
-        throw new Error(`Unknown command "${cmd}". Run "cad-agent --help".`);
+        throw new Error(`Unknown command "${cmd}". Run "shapeforge --help".`);
     }
   } catch (err) {
     console.error(`ERROR: ${err.message}`);

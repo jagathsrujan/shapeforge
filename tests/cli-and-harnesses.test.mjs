@@ -19,7 +19,7 @@ function runCli(args, cwd = REPO_ROOT) {
 }
 
 test('CLI end-to-end workflow: init -> patch -> handoff -> record-result -> status -> benchmark', () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cad-agent-cli-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shapeforge-cli-'));
   try {
     const proj = path.join(tmp, 'CAD-Project');
     const initOut = runCli(['init', proj, '--template', 'mounting-plate']);
@@ -54,7 +54,7 @@ test('CLI end-to-end workflow: init -> patch -> handoff -> record-result -> stat
 });
 
 test('install-harness installs all 7 harnesses cleanly into a target directory', () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cad-agent-harness-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shapeforge-harness-'));
   try {
     const out = JSON.parse(runCli(['install-harness', 'all', '--target', tmp]));
     assert.equal(out.installed.length, Object.keys(HARNESS_MAP).length);

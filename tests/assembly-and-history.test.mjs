@@ -36,7 +36,7 @@ const LIVE_ASM_CLASH_NEG2MM = [
 ].join('\n');
 
 test('modular assembly creates separate parts/Feature Studios, enforces DAG, preserves untouched history, and validates live Onshape telemetry', () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cad-agent-asm-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shapeforge-asm-'));
   try {
     const dir = path.join(tmp, 'my-asm');
     initAssembly(dir, { name: 'plate-bracket-assembly' });

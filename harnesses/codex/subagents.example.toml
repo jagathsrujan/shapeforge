@@ -1,5 +1,5 @@
-# Dynamically generated Codex two-agent configuration for cad-agent-bridge
-# Generated from cad-agent-bridge.config.json to prevent model conflicts.
+# Dynamically generated Codex two-agent configuration for shapeforge
+# Generated from shapeforge.config.json to prevent model conflicts.
 # CAD Engineer model is intentionally left to the user unless explicitly configured.
 
 [agents.cad_engineer]

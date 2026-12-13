@@ -1,5 +1,5 @@
 /**
- * Dynamic environment discovery for cad-agent-bridge.
+ * Dynamic environment discovery for shapeforge.
  * Detects installed AI coding harnesses, browser capabilities, and available
  * local/cloud provider signals WITHOUT ever reading or exposing secret values.
  */
@@ -212,13 +212,13 @@ export function discoverEnvironment({ cwd = process.cwd(), home = os.homedir(), 
   const browser = detectBrowsers(harnesses);
   const providers = detectProviderAvailability(env);
 
-  const existingConfigPath = path.resolve(cwd, 'cad-agent-bridge.config.json');
+  const existingConfigPath = path.resolve(cwd, 'shapeforge.config.json');
   const existingConfig = fs.existsSync(existingConfigPath)
     ? JSON.parse(fs.readFileSync(existingConfigPath, 'utf8'))
     : null;
 
   return {
-    schema: 'cad-agent-discovery/v1',
+    schema: 'shapeforge-discovery/v1',
     discoveredAt: new Date().toISOString(),
     platform: process.platform,
     nodeVersion: process.version,
@@ -234,7 +234,7 @@ export function discoverEnvironment({ cwd = process.cwd(), home = os.homedir(), 
       operatorSelectionWorkflow: [
         '1. Confirm detected harness, preferred lab(s), and browser execution mode with the user (or ask if multiple labs are available).',
         '2. Search the web for current API pricing (input, cached input, output per 1M tokens) and visual/browser/computer-use benchmarks for the models available in this harness and lab.',
-        '3. Pass the researched candidate list JSON to `node src/cli.mjs select-operator --candidates <file.json> --save cad-agent-bridge.config.json` (or `node scripts/install.mjs --candidates <file.json>`) to pick the optimal Execution Layer model by cost-per-performance without overriding the CAD Engineer model.'
+        '3. Pass the researched candidate list JSON to `node src/cli.mjs select-operator --candidates <file.json> --save shapeforge.config.json` (or `node scripts/install.mjs --candidates <file.json>`) to pick the optimal Execution Layer model by cost-per-performance without overriding the CAD Engineer model.'
       ]
     }
   };

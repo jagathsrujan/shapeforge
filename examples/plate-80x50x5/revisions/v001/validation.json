@@ -6,7 +6,7 @@
   "revision": 1,
   "template": "mounting-plate",
   "partId": "P1-80-50-5-5-8",
-  "validatedAt": "2026-12-13T18:09:52.079Z",
+  "validatedAt": "2026-12-13T18:45:55.979Z",
   "tolerances": {
     "linearMm": 0.05,
     "volumePct": 0.5,
@@ -177,6 +177,86 @@
         "yMm": 42,
         "diameterMm": 5,
         "depthMm": 5
+      }
+    ],
+    "mateConnectors": [
+      {
+        "name": "MC_TOP_CENTER",
+        "originMm": [
+          40,
+          25,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_BOTTOM_CENTER",
+        "originMm": [
+          40,
+          25,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "name": "MC_HOLE_1",
+        "originMm": [
+          8,
+          8,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_2",
+        "originMm": [
+          72,
+          8,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_3",
+        "originMm": [
+          8,
+          42,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_4",
+        "originMm": [
+          72,
+          42,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
       }
     ]
   },

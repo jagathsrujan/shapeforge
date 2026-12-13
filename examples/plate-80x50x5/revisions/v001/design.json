@@ -1,11 +1,11 @@
 {
-  "schema": "cad-agent-design/v1",
+  "schema": "shapeforge-design/v1",
   "projectName": "plate-80x50x5",
   "engine": "onshape",
   "template": "mounting-plate",
   "revision": 1,
-  "createdAt": "2026-12-13T18:09:51.962Z",
-  "updatedAt": "2026-12-13T18:09:51.963Z",
+  "createdAt": "2026-12-13T18:45:55.862Z",
+  "updatedAt": "2026-12-13T18:45:55.863Z",
   "target": {
     "documentUrl": "https://cad.onshape.com/documents/f0d5cfeaa53d1f4dd75525be/w/6ef76d149fd59570243fd9b0/e/b6ad7bd55824dec83067c22b",
     "workspaceId": null,
@@ -24,6 +24,7 @@
     "toleranceMm": 0.05,
     "volumeTolerancePct": 0.5,
     "emitFullReport": true,
+    "emitMateConnectors": true,
     "fsVersion": 3149
   },
   "analyticalValidation": {
@@ -68,6 +69,86 @@
         "yMm": 42,
         "diameterMm": 5,
         "depthMm": 5
+      }
+    ],
+    "mateConnectors": [
+      {
+        "name": "MC_TOP_CENTER",
+        "originMm": [
+          40,
+          25,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_BOTTOM_CENTER",
+        "originMm": [
+          40,
+          25,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "name": "MC_HOLE_1",
+        "originMm": [
+          8,
+          8,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_2",
+        "originMm": [
+          72,
+          8,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_3",
+        "originMm": [
+          8,
+          42,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_4",
+        "originMm": [
+          72,
+          42,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
       }
     ]
   }

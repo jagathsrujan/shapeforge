@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * cad-agent-bridge Dynamic Installer (`scripts/install.mjs`)
+ * shapeforge Dynamic Installer (`scripts/install.mjs`)
  *
  * Works in TWO modes:
  *  1. Agent-Driven / Non-Interactive Mode (recommended when an AI coding agent runs setup):
@@ -21,7 +21,7 @@
  *     Auto-detects harness, browsers, and available provider/Ollama signals, asks
  *     clarifying questions, ranks candidates if supplied (or lets the user specify an
  *     Execution Layer model), leaves CAD Engineer model user-configurable (no model
- *     conflicts!), writes `cad-agent-bridge.config.json`, renders harness adapters,
+ *     conflicts!), writes `shapeforge.config.json`, renders harness adapters,
  *     and runs verification tests.
  */
 
@@ -61,7 +61,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`cad-agent-bridge Dynamic Installer
+  console.log(`shapeforge Dynamic Installer
 
 USAGE
   node scripts/install.mjs [options]
@@ -102,7 +102,7 @@ async function main() {
   const discovery = discoverEnvironment({ cwd: targetDir });
 
   if (!flags.json) {
-    console.log('=== cad-agent-bridge Dynamic Installer ===');
+    console.log('=== shapeforge Dynamic Installer ===');
     console.log(
       `Detected harness: ${discovery.primaryHarness} (all signals: ${discovery.detectedHarnesses.map((h) => h.id).join(', ') || 'none'})`
     );

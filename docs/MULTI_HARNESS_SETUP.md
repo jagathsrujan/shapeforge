@@ -1,6 +1,6 @@
 # Multi-Harness Setup & Dynamic Conflict-Free Installation Guide
 
-`cad-agent-bridge` has **zero external npm dependencies** (Node.js >= 18 only) and prevents model conflicts during installation by **never hardcoding your CAD Engineer model** and **dynamically selecting the Execution Layer (CAD Operator) model** from models verified available in your harness.
+`shapeforge` has **zero external npm dependencies** (Node.js >= 18 only) and prevents model conflicts during installation by **never hardcoding your CAD Engineer model** and **dynamically selecting the Execution Layer (CAD Operator) model** from models verified available in your harness.
 
 ## How Smart Installation Works
 
@@ -16,7 +16,7 @@
         ▼
   4. Score Cost-Per-Performance   `node scripts/install.mjs --non-interactive --candidates ...`
         │                         Picks optimal Execution Layer model + fallback, saves
-        ▼                         `cad-agent-bridge.config.json` & renders adapters cleanly
+        ▼                         `shapeforge.config.json` & renders adapters cleanly
   5. Verify                       Runs `npm test` & `node src/cli.mjs benchmark`
 ```
 
@@ -24,8 +24,8 @@
 
 ### Interactive Terminal Setup (Humans)
 ```bash
-git clone https://github.com/jagathsrujan/cad-agent-bridge.git
-cd cad-agent-bridge
+git clone https://github.com/jagathsrujan/shapeforge.git
+cd shapeforge
 npm run setup
 ```
 
@@ -59,13 +59,13 @@ See [`examples/operator-candidates.sample.json`](../examples/operator-candidates
 
 | Harness ID | Generated Files | How Model Conflicts Are Avoided |
 | --- | --- | --- |
-| `antigravity` | `.agent/skills/cad-agent-bridge/SKILL.md` + `cad-agent-bridge.config.json` | Engineer inherits active session; Operator uses scored available vision/browser model |
-| `codex` | `.codex/skills/cad-agent-bridge/SKILL.md`, `.codex/subagents.cad-agent-bridge.toml` | `cad_engineer` model line is commented out by default (`user_choice`); `cad_operator` binds only to verified available model |
-| `claude-code` | `CLAUDE.cad-agent-bridge.md`, `.claude/agents/cad-engineer.md`, `.claude/agents/cad-operator.md` | `cad-engineer.md` sets `model: inherit`; `cad-operator.md` sets scored available Operator model |
-| `gemini-cli` | `GEMINI.cad-agent-bridge.md` | Reads resolved config; Engineer stays user-controlled |
-| `grok-build` | `.grok/cad-agent-bridge.md` | Reads resolved config; Engineer stays user-controlled |
-| `cursor` | `.cursor/rules/cad-agent-bridge.mdc` | Engineer inherits active Composer/Agent model |
-| `ollama` | `ollama/Modelfile.cad-agent-bridge` | Uses user-selected local model from `ollama list` |
+| `antigravity` | `.agent/skills/shapeforge/SKILL.md` + `shapeforge.config.json` | Engineer inherits active session; Operator uses scored available vision/browser model |
+| `codex` | `.codex/skills/shapeforge/SKILL.md`, `.codex/subagents.shapeforge.toml` | `cad_engineer` model line is commented out by default (`user_choice`); `cad_operator` binds only to verified available model |
+| `claude-code` | `CLAUDE.shapeforge.md`, `.claude/agents/shapeforge-engineer.md`, `.claude/agents/shapeforge-operator.md` | `cad-engineer.md` sets `model: inherit`; `cad-operator.md` sets scored available Operator model |
+| `gemini-cli` | `GEMINI.shapeforge.md` | Reads resolved config; Engineer stays user-controlled |
+| `grok-build` | `.grok/shapeforge.md` | Reads resolved config; Engineer stays user-controlled |
+| `cursor` | `.cursor/rules/shapeforge.mdc` | Engineer inherits active Composer/Agent model |
+| `ollama` | `ollama/Modelfile.shapeforge` | Uses user-selected local model from `ollama list` |
 
 Install all harness templates at once (preview with `--dry-run` first):
 ```bash

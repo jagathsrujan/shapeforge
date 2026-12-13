@@ -65,7 +65,7 @@ export function initProject(projectDir, options = {}) {
   const validation = tpl.validate(initialParams);
 
   const design = {
-    schema: 'cad-agent-design/v1',
+    schema: 'shapeforge-design/v1',
     projectName: options.projectName || path.basename(paths.root),
     engine,
     template: templateId,

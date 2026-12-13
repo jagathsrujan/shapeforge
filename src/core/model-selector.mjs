@@ -3,7 +3,7 @@
  *
  * Design rules:
  *  1. Agent 1 (CAD Engineer) is ALWAYS left to the user (default: "user_choice" /
- *     inherit active session model) so installing cad-agent-bridge never causes
+ *     inherit active session model) so installing shapeforge never causes
  *     model conflicts or overrides the user's preferred engineering model.
  *  2. Agent 2 (Execution Layer / CAD Operator) is selected dynamically from the
  *     models ACTUALLY available in the user's harness & chosen lab, using
@@ -208,7 +208,7 @@ export function selectOperatorModel(candidates, options = {}) {
   const fallback = eligible[1] || null;
 
   return {
-    schema: 'cad-agent-operator-selection/v1',
+    schema: 'shapeforge-operator-selection/v1',
     selectedAt: new Date().toISOString(),
     mode,
     preferredLabs: preferredLabs.length > 0 ? preferredLabs : ['any'],
@@ -228,7 +228,7 @@ export function selectOperatorModel(candidates, options = {}) {
 }
 
 /**
- * Builds the canonical conflict-free cad-agent-bridge.config.json object.
+ * Builds the canonical conflict-free shapeforge.config.json object.
  */
 export function buildBridgeConfig({
   harness = 'generic',
@@ -250,7 +250,7 @@ export function buildBridgeConfig({
   const operatorLab = operatorLabOverride || chosenOp?.lab || (preferredLabs[0] || 'any');
 
   return {
-    schema: 'cad-agent-config/v1',
+    schema: 'shapeforge-config/v1',
     updatedAt: new Date().toISOString(),
     harness,
     executionMode: browserMode,

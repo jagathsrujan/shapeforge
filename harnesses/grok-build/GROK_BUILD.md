@@ -1,6 +1,6 @@
-# cad-agent-bridge — Grok Build Instructions
+# shapeforge — Grok Build Instructions
 
-## Resolved Configuration (`cad-agent-bridge.config.json`)
+## Resolved Configuration (`shapeforge.config.json`)
 - **Execution Mode:** `{{EXECUTION_MODE}}`
 - **CAD Engineer (Agent 1):** `{{ENGINEER_MODEL}}` *(user-configurable — never overridden by install)*
 - **Execution Layer (Agent 2):** `{{OPERATOR_MODEL}}` (lab: `{{OPERATOR_LAB}}`, fallback: `{{OPERATOR_FALLBACK}}`, reasoning: `{{OPERATOR_REASONING_DEFAULT}}` → `{{OPERATOR_REASONING_ESCALATE}}`)

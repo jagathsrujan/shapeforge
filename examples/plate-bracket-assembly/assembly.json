@@ -1,10 +1,10 @@
 {
-  "schema": "cad-agent-assembly/v1",
+  "schema": "shapeforge-assembly/v1",
   "assemblyId": "plate-bracket-assembly",
   "engine": "onshape",
   "revision": 4,
-  "createdAt": "2026-12-13T18:34:04.996Z",
-  "updatedAt": "2026-12-13T18:38:23.158Z",
+  "createdAt": "2026-12-13T18:45:56.040Z",
+  "updatedAt": "2026-12-13T18:45:56.325Z",
   "historyPolicy": {
     "separateFeatureStudioPerPart": true,
     "separateMateFeaturePerJoint": true,
@@ -36,8 +36,8 @@
         "MC_HOLE_4"
       ],
       "expectedVolumeMm3": 19607.300918301276,
-      "designSha256": "235cd52b9f46b20dbdc0dcc247c37bd0e9512e32eba732f08a6e10f3551493a0",
-      "modelSha256": "77b18d26cb7157afaa00d2df39619121b1176f0350a1316515d4f020051140c5"
+      "designSha256": "2cd476b63d94f57e1a4e086c0dcad3be7b1e3a6122f2e071895bf027dc40ca6f",
+      "modelSha256": "269ab91bb83b7a717a21a06db1610fb8a24bc9333d388bbc0f8eca87e78356a0"
     },
     "mount_bracket": {
       "partId": "mount_bracket",
@@ -58,8 +58,8 @@
         "MC_UPRIGHT_HOLE_2"
       ],
       "expectedVolumeMm3": 24488.761101961532,
-      "designSha256": "78d3d31e92d8237074bf1ef15da7ab29922b92e46ee804ac17810c17d024a9a8",
-      "modelSha256": "d1eaeec562816dd335f2e2c034c91ef9c911f77e4c3946ede9b1226952997706"
+      "designSha256": "a3a9705ccb450e35fd7ec6be1cee80533b1f63343ac46795a76bd1b71d7dfa60",
+      "modelSha256": "517742020741871f2059ba4740870251814fbfa6905832d7f024957f45da3fa2"
     }
   },
   "mates": [

@@ -1,4 +1,4 @@
-# Live Onshape Verification Report (`cad-agent-bridge`)
+# Live Onshape Verification Report (`shapeforge`)
 
 **Date:** December 13, 2026  
 **Architecture Exercised:** Two-Agent Split — Agent 1 (CAD Engineer, high-reasoning model) + Agent 2 (CAD Operator, `flash` visual browser subagent) + local zero-dependency Node.js CLI (`src/cli.mjs`)  

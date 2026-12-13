@@ -1,11 +1,11 @@
-# cad-agent-bridge — Claude Code Instructions
+# shapeforge — Claude Code Instructions
 
-This project uses `cad-agent-bridge` for zero-API-quota, token-optimized agentic CAD with Onshape (and pluggable FreeCAD/Fusion adapters).
+This project uses `shapeforge` for zero-API-quota, token-optimized agentic CAD with Onshape (and pluggable FreeCAD/Fusion adapters).
 
-## Resolved Configuration (`cad-agent-bridge.config.json`)
+## Resolved Configuration (`shapeforge.config.json`)
 - **Execution Mode:** `{{EXECUTION_MODE}}`
-- **CAD Engineer (`.claude/agents/cad-engineer.md`):** `{{ENGINEER_MODEL}}` *(inherits active user model by default — zero model conflicts)*
-- **Execution Layer (`.claude/agents/cad-operator.md`):** `{{OPERATOR_MODEL}}` (lab: `{{OPERATOR_LAB}}`, fallback: `{{OPERATOR_FALLBACK}}`)
+- **CAD Engineer (`.claude/agents/shapeforge-engineer.md`):** `{{ENGINEER_MODEL}}` *(inherits active user model by default — zero model conflicts)*
+- **Execution Layer (`.claude/agents/shapeforge-operator.md`):** `{{OPERATOR_MODEL}}` (lab: `{{OPERATOR_LAB}}`, fallback: `{{OPERATOR_FALLBACK}}`)
 
 ## Architecture
 - **Shared workspace:** `./CAD-Project/` (`design.json`, `model.fs`, `execution.json`, `measurements.json`, `validation.json`, `errors.log`, `screenshots/`, `revisions/`).

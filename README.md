@@ -1,10 +1,10 @@
-# cad-agent-bridge
+# ShapeForge (`shapeforge`)
 
-**Zero-API-quota, token-optimized, multi-harness agentic CAD for Onshape** — with native self-checking FeatureScript (`setFeatureComputedParameter()`), deterministic zero-dependency Node.js validation, 1,000+ local candidate sweeps, a two-agent **Engineer + Operator** architecture, an offline CAD preview studio, and pluggable FreeCAD / Fusion adapter stubs.
+**Zero-API-quota, token-optimized, multi-harness agentic CAD for Onshape** — with native self-checking FeatureScript (`setFeatureComputedParameter()`), modular history-preserving multi-part assemblies, deterministic zero-dependency Node.js validation, 1,000+ local candidate sweeps, a two-agent **Engineer + Operator** architecture, an offline CAD preview studio, and pluggable FreeCAD / Fusion adapter stubs. *(Easy to type as `shapeforge` or dictate via speech-to-text as **"Shape Forge"**.)*
 
 > **Important Onshape Notices**
 > - **0 Metered API Calls:** Local design sweeps, analytical validation, and native FeatureScript regeneration in Onshape Feature Studio do **not** consume your annual Onshape REST/MCP API quota (2,500 calls/yr on Free & Standard plans).
-> - **Terms of Use (Section 4):** Onshape's [Terms of Use](https://www.onshape.com/en/legal/terms-of-use) restrict unauthorized automated browser access. **`cad-agent-bridge` defaults to `assisted_manual` mode** (you paste/commit `CAD-Project/model.fs` in Feature Studio). Use `supervised_browser_operator` only in explicitly user-supervised or authorized sessions.
+> - **Terms of Use (Section 4):** Onshape's [Terms of Use](https://www.onshape.com/en/legal/terms-of-use) restrict unauthorized automated browser access. **`shapeforge` defaults to `assisted_manual` mode** (you paste/commit `CAD-Project/model.fs` in Feature Studio). Use `supervised_browser_operator` only in explicitly user-supervised or authorized sessions.
 > - **Free Plan Scope:** Onshape Free accounts are restricted to non-commercial use with public documents.
 
 ---
@@ -14,7 +14,7 @@
 Paste this into **Antigravity, OpenAI Codex, Claude Code, Gemini CLI, Grok Build, Cursor, or any CLI coding agent**. The installing agent automatically detects your harness, browser capability, and available models, asks for your preferred lab & browser mode, searches the live web for API pricing and visual/computer-use benchmarks, picks the highest cost-per-performance **Execution Layer** model, and **leaves the CAD Engineer model completely up to you** (zero model conflicts!):
 
 ```text
-Clone https://github.com/jagathsrujan/cad-agent-bridge.git, cd cad-agent-bridge, run `node src/cli.mjs discover --json`, and inspect which models and browser capabilities are available in this harness. Ask me which AI lab(s) I prefer and whether I want `assisted_manual` (default, ToS-safe) or `supervised_browser_operator` mode (explain Onshape Terms of Use Section 4 and Free-plan notices). Search the live web for current API pricing (input/cached/output per 1M tokens) and visual/browser performance benchmarks for the available models in my chosen lab(s), save a candidates JSON matching `examples/operator-candidates.sample.json`, and run `node scripts/install.mjs --non-interactive --harness <detected> --mode <mode> --lab <lab> --candidates <file.json> --engineer-model user_choice --target .` so the best cost-per-performance Execution Layer model is selected while the CAD Engineer model stays user-configurable with zero conflicts. Then run `npm test`, `node src/cli.mjs benchmark`, initialize `./CAD-Project`, run `examples/sweep-config.json`, show me the cost-per-performance table, and walk me through testing `./CAD-Project/model.fs` in Onshape.
+Clone https://github.com/jagathsrujan/shapeforge.git, cd shapeforge, run `node src/cli.mjs discover --json`, and inspect which models and browser capabilities are available in this harness. Ask me which AI lab(s) I prefer and whether I want `assisted_manual` (default, ToS-safe) or `supervised_browser_operator` mode (explain Onshape Terms of Use Section 4 and Free-plan notices). Search the live web for current API pricing (input/cached/output per 1M tokens) and visual/browser performance benchmarks for the available models in my chosen lab(s), save a candidates JSON matching `examples/operator-candidates.sample.json`, and run `node scripts/install.mjs --non-interactive --harness <detected> --mode <mode> --lab <lab> --candidates <file.json> --engineer-model user_choice --target .` so the best cost-per-performance Execution Layer model is selected while the CAD Engineer model stays user-configurable with zero conflicts. Then run `npm test`, `node src/cli.mjs benchmark`, initialize `./CAD-Project`, run `examples/sweep-config.json`, show me the cost-per-performance table, and walk me through testing `./CAD-Project/model.fs` in Onshape.
 ```
 
 Full prompts for each harness live in [`prompts/UNIVERSAL_SETUP_PROMPT.md`](./prompts/UNIVERSAL_SETUP_PROMPT.md) and [`prompts/HARNESS_PROMPTS.md`](./prompts/HARNESS_PROMPTS.md).
@@ -55,8 +55,8 @@ Full prompts for each harness live in [`prompts/UNIVERSAL_SETUP_PROMPT.md`](./pr
 ## Quickstart (Zero External Dependencies — Node.js >= 18)
 
 ```bash
-git clone https://github.com/jagathsrujan/cad-agent-bridge.git
-cd cad-agent-bridge
+git clone https://github.com/jagathsrujan/shapeforge.git
+cd shapeforge
 
 # 1. Run full automated multi-test verification suite
 npm test
@@ -91,7 +91,7 @@ npm run preview
 Run `npm run setup` (interactive) or let your agent run `node scripts/install.mjs --non-interactive --candidates <researched.json>` to:
 1. Auto-detect your active harness, browser support, and available provider/local models (`node src/cli.mjs discover --json`),
 2. Score available models using live web-researched API pricing + visual/computer-use benchmarks (`node src/cli.mjs select-operator`),
-3. Bind **only the Execution Layer (Agent 2)** to the highest cost-per-performance available model and write `cad-agent-bridge.config.json`,
+3. Bind **only the Execution Layer (Agent 2)** to the highest cost-per-performance available model and write `shapeforge.config.json`,
 4. Leave **Agent 1 (CAD Engineer)** as `user_choice` (inherits your active session model — **zero hardcoded model conflicts**!).
 
 | Harness | Install / Configure Command | Agent 1 (CAD Engineer) | Agent 2 (Execution Layer) |
@@ -114,7 +114,7 @@ Root [`AGENTS.md`](./AGENTS.md) also acts as a universal entrypoint across harne
 - **`l-bracket`** ([`featurescript/l_bracket_selfcheck.fs`](./featurescript/l_bracket_selfcheck.fs)): Parametric L-bracket with base & upright mounting holes, corner clearance checks, and 8 owned Mate Connectors.
 - **`enclosure-box`** ([`featurescript/enclosure_box_selfcheck.fs`](./featurescript/enclosure_box_selfcheck.fs)): Hollow electronics enclosure with wall/floor cavity checks and 3 owned Mate Connectors.
 - **`custom`** + [`featurescript/telemetry_harness.fs`](./featurescript/telemetry_harness.fs): Drop-in `runGeometrySelfCheck()` and `registerPartAndConnector()` helpers for arbitrary custom FeatureScript parts.
-- **Modular Assemblies & History Preservation** ([`docs/ASSEMBLIES_AND_HISTORY.md`](./docs/ASSEMBLIES_AND_HISTORY.md), [`assembly_mate_selfcheck.fs`](./featurescript/assembly_mate_selfcheck.fs), [`assembly_verify_selfcheck.fs`](./featurescript/assembly_verify_selfcheck.fs)): Build every part in its own Feature Studio with named owned Mate Connectors, mate them cleanly with separate `Assembly Mate (Self-Check)` features (`FASTENED`, `REVOLUTE`, `SLIDER`, `CYLINDRICAL`, `PLANAR`), retain full parametric history via incremental dirty-only updates (`cad-agent assembly patch-part`), and catch solid interference via native `evCollision()`.
+- **Modular Assemblies & History Preservation** ([`docs/ASSEMBLIES_AND_HISTORY.md`](./docs/ASSEMBLIES_AND_HISTORY.md), [`assembly_mate_selfcheck.fs`](./featurescript/assembly_mate_selfcheck.fs), [`assembly_verify_selfcheck.fs`](./featurescript/assembly_verify_selfcheck.fs)): Build every part in its own Feature Studio with named owned Mate Connectors, mate them cleanly with separate `Assembly Mate (Self-Check)` features (`FASTENED`, `REVOLUTE`, `SLIDER`, `CYLINDRICAL`, `PLANAR`), retain full parametric history via incremental dirty-only updates (`shapeforge assembly patch-part`), and catch solid interference via native `evCollision()`.
 
 ---
 

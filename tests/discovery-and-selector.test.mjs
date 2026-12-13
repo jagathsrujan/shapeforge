@@ -120,7 +120,7 @@ test('selectOperatorModel ranks by cost-per-performance, excludes unavailable/no
 });
 
 test('scripts/install.mjs renders conflict-free harness adapters across all harnesses with zero leftover placeholders', () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cad-agent-install-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shapeforge-install-'));
   try {
     const sampleCandidates = path.join(REPO_ROOT, 'examples/operator-candidates.sample.json');
     const rawOut = execFileSync(
@@ -149,7 +149,7 @@ test('scripts/install.mjs renders conflict-free harness adapters across all harn
     assert.equal(summary.config.engineer.model, 'user_choice');
     assert.equal(summary.config.operator.model, 'example-visual-fast-model');
     assert.equal(summary.config.operator.fallbackModel, 'example-flagship-expensive-model');
-    assert.ok(fs.existsSync(path.join(tmp, 'cad-agent-bridge.config.json')));
+    assert.ok(fs.existsSync(path.join(tmp, 'shapeforge.config.json')));
 
     // Verify ZERO unresolved template placeholders in every installed file
     for (const filePath of summary.installedFiles) {
@@ -158,19 +158,19 @@ test('scripts/install.mjs renders conflict-free harness adapters across all harn
     }
 
     // Verify conflict-free Engineer config in Codex TOML and Claude Code agent
-    const codexToml = fs.readFileSync(path.join(tmp, '.codex/subagents.cad-agent-bridge.toml'), 'utf8');
+    const codexToml = fs.readFileSync(path.join(tmp, '.codex/subagents.shapeforge.toml'), 'utf8');
     assert.ok(codexToml.includes('# model = "<set-your-preferred-engineer-model>"'));
     assert.ok(codexToml.includes('model = "example-visual-fast-model"'));
 
-    const claudeEng = fs.readFileSync(path.join(tmp, '.claude/agents/cad-engineer.md'), 'utf8');
+    const claudeEng = fs.readFileSync(path.join(tmp, '.claude/agents/shapeforge-engineer.md'), 'utf8');
     assert.ok(claudeEng.includes('model: inherit'));
 
-    const claudeOp = fs.readFileSync(path.join(tmp, '.claude/agents/cad-operator.md'), 'utf8');
+    const claudeOp = fs.readFileSync(path.join(tmp, '.claude/agents/shapeforge-operator.md'), 'utf8');
     assert.ok(claudeOp.includes('model: example-visual-fast-model'));
 
     // CLI discover & select-operator smoke check
     const discJson = JSON.parse(execFileSync(process.execPath, [CLI, 'discover', '--json'], { encoding: 'utf8' }));
-    assert.equal(discJson.schema, 'cad-agent-discovery/v1');
+    assert.equal(discJson.schema, 'shapeforge-discovery/v1');
 
     const selJson = JSON.parse(
       execFileSync(

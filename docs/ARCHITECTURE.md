@@ -1,9 +1,9 @@
-# Architecture — `cad-agent-bridge`
+# Architecture — `shapeforge`
 
 ## Why This Exists
 Onshape's official FeatureScript MCP (`https://fs-mcp.labs.onshape.app/mcp`) consumes metered REST API calls on every read/test/update loop (~19–22 API calls per full autonomous cycle). On Free, Education Student, and Standard plans (2,500 calls/year), that allowance provides only ~113–131 full iterations per year — easily exhausted in a single day of agentic CAD.
 
-`cad-agent-bridge` separates **engineering intelligence**, **deterministic local computation**, and **native CAD execution**:
+`shapeforge` separates **engineering intelligence**, **deterministic local computation**, and **native CAD execution**:
 
 ```text
                        USER REQUEST
@@ -68,11 +68,11 @@ CAD-Project/
     └── v003/
 ```
 
-## Compact JSON Handoff Protocol (`cad-agent-handoff/v1`)
+## Compact JSON Handoff Protocol (`shapeforge-handoff/v1`)
 Engineer → Operator (`execution.json` excerpt):
 ```json
 {
-  "protocol": "cad-agent-handoff/v1",
+  "protocol": "shapeforge-handoff/v1",
   "revision": 12,
   "action": "update_feature",
   "mode": "assisted_manual",

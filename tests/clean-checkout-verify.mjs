@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 
-const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'cad-agent-clean-verify-'));
+const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'shapeforge-clean-verify-'));
 const cloneDir = path.join(tmpBase, 'checkout');
 const harnessTarget = path.join(tmpBase, 'harness-test');
 

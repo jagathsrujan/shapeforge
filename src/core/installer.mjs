@@ -1,7 +1,7 @@
 /**
  * Conflict-free multi-harness adapter installer.
  * Dynamically renders harness skill/rule/subagent files using the user's resolved
- * `cad-agent-bridge.config.json`:
+ * `shapeforge.config.json`:
  *  - Agent 1 (CAD Engineer) is left user-configurable (inherits active session model
  *    by default so installation never creates model conflicts).
  *  - Agent 2 (Execution Layer / CAD Operator) is bound only to a verified available
@@ -21,8 +21,8 @@ export const HARNESS_MAP = {
     name: 'Google Antigravity',
     files: [
       {
-        src: 'harnesses/antigravity/skills/cad-agent-bridge/SKILL.md',
-        dest: '.agent/skills/cad-agent-bridge/SKILL.md'
+        src: 'harnesses/antigravity/skills/shapeforge/SKILL.md',
+        dest: '.agent/skills/shapeforge/SKILL.md'
       }
     ]
   },
@@ -30,12 +30,12 @@ export const HARNESS_MAP = {
     name: 'OpenAI Codex',
     files: [
       {
-        src: 'harnesses/codex/skills/cad-agent-bridge/SKILL.md',
-        dest: '.codex/skills/cad-agent-bridge/SKILL.md'
+        src: 'harnesses/codex/skills/shapeforge/SKILL.md',
+        dest: '.codex/skills/shapeforge/SKILL.md'
       },
       {
         src: 'harnesses/codex/subagents.example.toml',
-        dest: '.codex/subagents.cad-agent-bridge.toml'
+        dest: '.codex/subagents.shapeforge.toml'
       }
     ]
   },
@@ -44,15 +44,15 @@ export const HARNESS_MAP = {
     files: [
       {
         src: 'harnesses/claude-code/CLAUDE.md',
-        dest: 'CLAUDE.cad-agent-bridge.md'
+        dest: 'CLAUDE.shapeforge.md'
       },
       {
-        src: 'harnesses/claude-code/agents/cad-engineer.md',
-        dest: '.claude/agents/cad-engineer.md'
+        src: 'harnesses/claude-code/agents/shapeforge-engineer.md',
+        dest: '.claude/agents/shapeforge-engineer.md'
       },
       {
-        src: 'harnesses/claude-code/agents/cad-operator.md',
-        dest: '.claude/agents/cad-operator.md'
+        src: 'harnesses/claude-code/agents/shapeforge-operator.md',
+        dest: '.claude/agents/shapeforge-operator.md'
       }
     ]
   },
@@ -61,7 +61,7 @@ export const HARNESS_MAP = {
     files: [
       {
         src: 'harnesses/gemini-cli/GEMINI.md',
-        dest: 'GEMINI.cad-agent-bridge.md'
+        dest: 'GEMINI.shapeforge.md'
       }
     ]
   },
@@ -70,7 +70,7 @@ export const HARNESS_MAP = {
     files: [
       {
         src: 'harnesses/grok-build/GROK_BUILD.md',
-        dest: '.grok/cad-agent-bridge.md'
+        dest: '.grok/shapeforge.md'
       }
     ]
   },
@@ -78,8 +78,8 @@ export const HARNESS_MAP = {
     name: 'Cursor',
     files: [
       {
-        src: 'harnesses/cursor/rules/cad-agent-bridge.mdc',
-        dest: '.cursor/rules/cad-agent-bridge.mdc'
+        src: 'harnesses/cursor/rules/shapeforge.mdc',
+        dest: '.cursor/rules/shapeforge.mdc'
       }
     ]
   },
@@ -88,7 +88,7 @@ export const HARNESS_MAP = {
     files: [
       {
         src: 'harnesses/ollama/Modelfile.example',
-        dest: 'ollama/Modelfile.cad-agent-bridge'
+        dest: 'ollama/Modelfile.shapeforge'
       }
     ]
   }
@@ -158,7 +158,7 @@ export function renderHarnessTemplate(rawContent, config) {
 }
 
 export function loadExistingConfig(targetDir) {
-  const cfgPath = path.resolve(targetDir, 'cad-agent-bridge.config.json');
+  const cfgPath = path.resolve(targetDir, 'shapeforge.config.json');
   if (fs.existsSync(cfgPath)) {
     return JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   }
@@ -166,7 +166,7 @@ export function loadExistingConfig(targetDir) {
 }
 
 export function writeBridgeConfig(targetDir, config, { dryRun = false } = {}) {
-  const cfgPath = path.resolve(targetDir, 'cad-agent-bridge.config.json');
+  const cfgPath = path.resolve(targetDir, 'shapeforge.config.json');
   if (!dryRun) {
     fs.mkdirSync(path.dirname(cfgPath), { recursive: true });
     fs.writeFileSync(cfgPath, `${JSON.stringify(config, null, 2)}\n`, 'utf8');

@@ -1,5 +1,5 @@
 {
-  "protocol": "cad-agent-handoff/v1",
+  "protocol": "shapeforge-handoff/v1",
   "revision": 1,
   "action": "create_feature_studio",
   "mode": "assisted_manual",
@@ -9,7 +9,7 @@
     "isometric"
   ],
   "operatorReasoning": "low",
-  "createdAt": "2026-12-13T18:09:52.021Z",
+  "createdAt": "2026-12-13T18:45:55.922Z",
   "target": {
     "documentUrl": "https://cad.onshape.com/documents/f0d5cfeaa53d1f4dd75525be/w/6ef76d149fd59570243fd9b0/e/b6ad7bd55824dec83067c22b",
     "workspaceId": null,
@@ -22,7 +22,7 @@
     "forbidOperatorDimensionEdits": true,
     "preserveFullErrorsAndWarnings": true,
     "maxConsecutiveIdenticalFailures": 2,
-    "designSha256": "5a2f77b36aaa2103d15478971765efbb570c43bb36253faa01fc9cd07153df69",
-    "modelSha256": "387bf28a8aed97e9d089f980ef619130c5755ec59ace8a1d68724d3b3f0d79a9"
+    "designSha256": "34e31a36bbe528292904be05c876ea203168398b8723d3b08a634b2832a7d798",
+    "modelSha256": "46bbe0449b786c541a901f6e6ee7568b1a1fcf65a9c6c8107aee88f88a0d3d8f"
   }
 }

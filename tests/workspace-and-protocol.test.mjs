@@ -19,7 +19,7 @@ function mkTempDir(prefix) {
 }
 
 test('shared CAD-Project revisioning, lock guard, and successful verified handoff', () => {
-  const tmp = mkTempDir('cad-agent-ws-');
+  const tmp = mkTempDir('shapeforge-ws-');
   try {
     const projectDir = path.join(tmp, 'CAD-Project');
     initProject(projectDir, { template: 'mounting-plate' });
@@ -62,7 +62,7 @@ test('shared CAD-Project revisioning, lock guard, and successful verified handof
 });
 
 test('protocol rejects stale revision, unauthorized model.fs mutation, incomplete regen, and trips retry breaker', () => {
-  const tmp = mkTempDir('cad-agent-guard-');
+  const tmp = mkTempDir('shapeforge-guard-');
   try {
     const projectDir = path.join(tmp, 'CAD-Project');
     initProject(projectDir, { template: 'mounting-plate' });

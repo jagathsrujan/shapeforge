@@ -1,6 +1,6 @@
 # FeatureScript Telemetry & `setFeatureComputedParameter()` Specification
 
-Rather than clicking Onshape's interactive Measure tool or guessing dimensions from screenshots, every FeatureScript produced by `cad-agent-bridge` embeds native geometric evaluation directly inside the custom feature.
+Rather than clicking Onshape's interactive Measure tool or guessing dimensions from screenshots, every FeatureScript produced by `shapeforge` embeds native geometric evaluation directly inside the custom feature.
 
 ## 1. Native Evaluation Primitives Used
 - `evVolume(context, { "entities" : solidBodies })` — exact solid volume

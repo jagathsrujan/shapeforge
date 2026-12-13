@@ -76,7 +76,7 @@ export function initAssembly(projectDir, options = {}) {
   fs.mkdirSync(paths.revisionsDir, { recursive: true });
 
   const manifest = {
-    schema: 'cad-agent-assembly/v1',
+    schema: 'shapeforge-assembly/v1',
     assemblyId,
     engine,
     revision: 1,
@@ -151,7 +151,7 @@ export function addAssemblyPart(projectDir, partId, {
   fs.mkdirSync(revDir, { recursive: true });
 
   const design = {
-    schema: 'cad-agent-design/v1',
+    schema: 'shapeforge-design/v1',
     partId,
     engine: manifest.engine,
     template,
@@ -498,7 +498,7 @@ export function createAssemblyHandoff(projectDir, {
   ];
 
   const packet = {
-    protocol: 'cad-agent-assembly-handoff/v1',
+    protocol: 'shapeforge-assembly-handoff/v1',
     assemblyId: manifest.assemblyId,
     assemblyRevision: manifest.revision,
     mode,

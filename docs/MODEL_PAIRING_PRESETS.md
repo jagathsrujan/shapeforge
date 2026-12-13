@@ -1,6 +1,6 @@
 # Dynamic Model Pairing & Cost-Per-Performance Selection
 
-Instead of shipping stale hardcoded model names that can conflict with a user's harness, subscription, or preferred lab, `cad-agent-bridge` separates model ownership into two clear policies:
+Instead of shipping stale hardcoded model names that can conflict with a user's harness, subscription, or preferred lab, `shapeforge` separates model ownership into two clear policies:
 
 1. **Agent 1 — CAD Engineer (`engineer.model`):**
    - **Always left to the user** (defaults to `user_choice` / inherit active session model).

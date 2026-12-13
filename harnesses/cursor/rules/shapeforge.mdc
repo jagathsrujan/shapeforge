@@ -1,5 +1,5 @@
 ---
-description: cad-agent-bridge rules for zero-API-quota Onshape FeatureScript agentic CAD and deterministic validation
+description: shapeforge rules for zero-API-quota Onshape FeatureScript agentic CAD and deterministic validation
 globs:
   - "CAD-Project/**"
   - "featurescript/**"
@@ -7,7 +7,7 @@ globs:
 alwaysApply: false
 ---
 
-# cad-agent-bridge (Cursor Rule)
+# shapeforge (Cursor Rule)
 
 - **Execution Mode:** `{{EXECUTION_MODE}}`
 - **CAD Engineer (Agent 1):** `{{ENGINEER_MODEL}}` *(user-selected active model — zero conflicts)*
