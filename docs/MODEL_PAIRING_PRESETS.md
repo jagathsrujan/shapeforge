@@ -1,20 +1,39 @@
-# Model Pairing Presets & Token Economics
+# Dynamic Model Pairing & Cost-Per-Performance Selection
 
-Splitting a CAD workflow between a **high-reasoning Engineer** and a **fast visual Operator** — while offloading math, parameter sweeps, and telemetry validation to deterministic local Node.js scripts — preserves full engineering quality while substantially reducing total token spend.
+Instead of shipping stale hardcoded model names that can conflict with a user's harness, subscription, or preferred lab, `cad-agent-bridge` separates model ownership into two clear policies:
 
-## Recommended Presets Across Labs
+1. **Agent 1 — CAD Engineer (`engineer.model`):**
+   - **Always left to the user** (defaults to `user_choice` / inherit active session model).
+   - You can use whatever reasoning model you prefer at any time — switching your CAD Engineer model never requires reinstalling adapters or editing Operator configs.
 
-| Harness / Ecosystem | Agent 1 — CAD Engineer | Agent 2 — CAD Operator | Default Mode |
-| --- | --- | --- | --- |
-| **OpenAI Codex** | `gpt-6.3-astra` (High) | `gpt-6.1-terra` (Low → Medium; fallback `gpt-6.1-sol`) | `assisted_manual` / supervised browser |
-| **Google Antigravity** | Flagship / Pro (High) | Built-in `browser` subagent (`flash`) | `assisted_manual` / supervised browser |
-| **Anthropic Claude Code** | `claude-opus` (High) | `claude-sonnet` or `claude-haiku` | `assisted_manual` / MCP browser |
-| **Google Gemini CLI** | Gemini Pro (High) | Gemini Flash (Low) | `assisted_manual` |
-| **xAI Grok Build** | Grok flagship reasoning | Grok fast multimodal | `assisted_manual` / browser |
-| **Cursor** | Frontier reasoning model | Fast multimodal model | `assisted_manual` |
-| **Ollama (Local)** | `qwen2.5-coder:32b` / `deepseek-r1:32b` | User manual paste / local FreeCAD | `assisted_manual` / `local_engine` |
+2. **Agent 2 — Execution Layer / CAD Operator (`operator.model`):**
+   - **Selected dynamically at install time** from models **actually available in your harness and chosen lab**, using live web-researched API pricing and visual/computer-use benchmarks scored deterministically by [`src/core/model-selector.mjs`](../src/core/model-selector.mjs).
 
-Machine-readable definitions live in [`harnesses/presets.json`](../harnesses/presets.json).
+---
+
+## Cost-Per-Performance Scoring Formula
+
+For every candidate model available in the user's harness (`availableInHarness: true`):
+
+1. **Eligibility Filters:**
+   - Must exist in the active harness (prevents runtime model-not-found conflicts).
+   - Must match user-selected lab(s) if specified (`--lab`).
+   - If `mode === "supervised_browser_operator"`, must have `supportsVision: true`.
+   - Must meet optional `--max-cost` budget cap and minimum capability threshold.
+
+2. **Blended Operator Token Cost (`$/1M` tokens):**
+   Browser/UI execution workloads are heavily input-dominant (screenshots/DOM + cached context) with compact JSON output:
+   $$\text{blendedCost} = 0.65 \cdot C_{\text{input}} + 0.25 \cdot C_{\text{cached}} + 0.10 \cdot C_{\text{output}}$$
+
+3. **Operator Capability Score (0–100):**
+   - In `supervised_browser_operator` mode: `0.42 × computerUse + 0.28 × vision + 0.18 × reliability + 0.12 × speed`
+   - In `assisted_manual` / `local_engine` mode: `0.45 × reliability + 0.35 × speed + 0.20 × computerUse`
+
+4. **Cost-Per-Performance Value Score:**
+   `valueScore = ((performanceScore^2) / 100) / max(blendedCost, 0.15)^0.55`
+   Squaring performance prevents ultra-cheap but unreliable models from winning over genuinely capable visual operators, while the 0.15 USD floor allows free local models to compare fairly on quality.
+
+---
 
 ## Illustrative Credit Economics
 Suppose a single-agent interactive CAD session uses 100,000 tokens (45,000 engineering/coding/review + 55,000 browser navigation/reading):
@@ -22,8 +41,8 @@ Suppose a single-agent interactive CAD session uses 100,000 tokens (45,000 engin
 | Configuration | Operator Cost vs Engineer | Illustrative Relative Cost | Estimated Savings |
 | --- | --- | --- | --- |
 | Single high-reasoning agent | 100% | 100.0% | — |
-| Engineer + 4× cheaper fast operator (e.g., Sol / Sonnet) | 25% | ~59.7% | ~40.3% |
-| Engineer + 8× cheaper visual operator (e.g., Terra / Flash) | 12.5% | ~52.7% | ~47.3% |
-| Engineer + 8× cheaper visual operator + 50% leaner browser steps | 12.5% | ~49.3% | ~50.7% |
+| User's CAD Engineer + 4× cheaper fast Operator | 25% | ~59.7% | ~40.3% |
+| User's CAD Engineer + 8× cheaper visual Operator | 12.5% | ~52.7% | ~47.3% |
+| User's CAD Engineer + 8× cheaper visual Operator + 50% leaner steps | 12.5% | ~49.3% | ~50.7% |
 
-*(Includes ~1,500 tokens of compact JSON handoff overhead; run `node src/cli.mjs benchmark` to verify live numbers. Actual savings vary by screenshot density, reasoning tokens, and retries.)*
+Run `node src/cli.mjs benchmark` to reproduce live token-reduction and two-agent savings estimates locally.

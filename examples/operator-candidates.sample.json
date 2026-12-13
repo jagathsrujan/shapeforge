@@ -1,0 +1,57 @@
+{
+  "description": "Template schema for live web-researched model candidates passed to `cad-agent select-operator` or `scripts/install.mjs --candidates`. Always populate pricing & scores from current live web search results for the models actually available in the user's harness.",
+  "candidates": [
+    {
+      "id": "example-visual-fast-model",
+      "displayName": "Example Visual Operator (Fast)",
+      "lab": "google",
+      "availableInHarness": true,
+      "supportsVision": true,
+      "supportsComputerUse": true,
+      "inputCostPer1M": 0.30,
+      "cachedInputCostPer1M": 0.03,
+      "outputCostPer1M": 1.50,
+      "visionScore": 86,
+      "computerUseScore": 88,
+      "speedScore": 92,
+      "reliabilityScore": 86,
+      "reasoningEffortDefault": "low",
+      "reasoningEffortEscalate": "medium",
+      "sourceUrl": "https://example.com/live-pricing-and-benchmarks"
+    },
+    {
+      "id": "example-flagship-expensive-model",
+      "displayName": "Example Frontier Reasoning Model",
+      "lab": "google",
+      "availableInHarness": true,
+      "supportsVision": true,
+      "supportsComputerUse": true,
+      "inputCostPer1M": 2.50,
+      "cachedInputCostPer1M": 0.25,
+      "outputCostPer1M": 15.00,
+      "visionScore": 93,
+      "computerUseScore": 92,
+      "speedScore": 70,
+      "reliabilityScore": 94,
+      "reasoningEffortDefault": "low",
+      "reasoningEffortEscalate": "medium",
+      "sourceUrl": "https://example.com/live-pricing-and-benchmarks"
+    },
+    {
+      "id": "example-text-only-cheap-model",
+      "displayName": "Example Text-Only Budget Model",
+      "lab": "google",
+      "availableInHarness": true,
+      "supportsVision": false,
+      "supportsComputerUse": false,
+      "inputCostPer1M": 0.05,
+      "cachedInputCostPer1M": 0.01,
+      "outputCostPer1M": 0.20,
+      "visionScore": 0,
+      "computerUseScore": 10,
+      "speedScore": 98,
+      "reliabilityScore": 75,
+      "sourceUrl": "https://example.com/live-pricing-and-benchmarks"
+    }
+  ]
+}

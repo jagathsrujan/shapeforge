@@ -1,9 +1,10 @@
-# Example Ollama Modelfile for a local zero-cost CAD Engineer agent
+# Dynamically rendered Ollama Modelfile for a local zero-cost CAD Engineer agent
+# Configured base model: {{OLLAMA_BASE_MODEL}} (change FROM to any local Ollama model you prefer)
 # Usage:
 #   ollama create cad-engineer-local -f ollama/Modelfile.cad-agent-bridge
 #   ollama run cad-engineer-local
 
-FROM qwen2.5-coder:32b
+FROM {{OLLAMA_BASE_MODEL}}
 
 PARAMETER temperature 0.2
 PARAMETER num_ctx 16384

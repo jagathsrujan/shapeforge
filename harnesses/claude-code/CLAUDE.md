@@ -2,12 +2,14 @@
 
 This project uses `cad-agent-bridge` for zero-API-quota, token-optimized agentic CAD with Onshape (and pluggable FreeCAD/Fusion adapters).
 
+## Resolved Configuration (`cad-agent-bridge.config.json`)
+- **Execution Mode:** `{{EXECUTION_MODE}}`
+- **CAD Engineer (`.claude/agents/cad-engineer.md`):** `{{ENGINEER_MODEL}}` *(inherits active user model by default — zero model conflicts)*
+- **Execution Layer (`.claude/agents/cad-operator.md`):** `{{OPERATOR_MODEL}}` (lab: `{{OPERATOR_LAB}}`, fallback: `{{OPERATOR_FALLBACK}}`)
+
 ## Architecture
 - **Shared workspace:** `./CAD-Project/` (`design.json`, `model.fs`, `execution.json`, `measurements.json`, `validation.json`, `errors.log`, `screenshots/`, `revisions/`).
 - **Deterministic Node.js CLI (`node src/cli.mjs`):** Handles parameter patching, FeatureScript generation, 1,000+ candidate local sweeps, telemetry parsing, and compact `PASS`/`FAIL` validation with zero external dependencies.
-- **Subagents (`.claude/agents/`):**
-  - `cad-engineer`: High-reasoning engineering design, FeatureScript code, screenshot inspection.
-  - `cad-operator`: Fast/visual operator handling supervised UI handoff and collecting Onshape telemetry without altering engineering dimensions.
 
 ## Rules
 1. Always run `npm test` after modifying templates or validators.

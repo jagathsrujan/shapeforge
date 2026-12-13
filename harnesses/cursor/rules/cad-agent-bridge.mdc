@@ -9,6 +9,11 @@ alwaysApply: false
 
 # cad-agent-bridge (Cursor Rule)
 
+- **Execution Mode:** `{{EXECUTION_MODE}}`
+- **CAD Engineer (Agent 1):** `{{ENGINEER_MODEL}}` *(user-selected active model — zero conflicts)*
+- **Execution Layer (Agent 2):** `{{OPERATOR_MODEL}}` (lab: `{{OPERATOR_LAB}}`, fallback: `{{OPERATOR_FALLBACK}}`)
+
+## Workflow Rules
 - Keep engineering reasoning separate from deterministic validation: run `node src/cli.mjs` for parameter validation, parameter-only diffs (`patch`), 1,000+ candidate sweeps (`sweep`), and Onshape telemetry verification (`validate` / `record-result`).
 - Always generate self-checking FeatureScript that sets `setFeatureComputedParameter(context, id, { "name" : "validationStatus", "value" : ... })` and prints `CADREPORT|v1|...`.
 - Use compact revisioned handoffs (`CAD-Project/execution.json`) between Engineer and Operator roles.

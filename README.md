@@ -9,15 +9,15 @@
 
 ---
 
-## Copy-Paste Setup Prompt for Any AI Agent
+## Copy-Paste Setup Prompt for Any AI Agent (Dynamic Model Discovery + Live Pricing Selection)
 
-Paste this into **Antigravity, OpenAI Codex, Claude Code, Gemini CLI, Grok Build, Cursor, or any CLI coding agent** to install, verify, and run your first local + Onshape test:
+Paste this into **Antigravity, OpenAI Codex, Claude Code, Gemini CLI, Grok Build, Cursor, or any CLI coding agent**. The installing agent automatically detects your harness, browser capability, and available models, asks for your preferred lab & browser mode, searches the live web for API pricing and visual/computer-use benchmarks, picks the highest cost-per-performance **Execution Layer** model, and **leaves the CAD Engineer model completely up to you** (zero model conflicts!):
 
 ```text
-Clone https://github.com/jagathsrujan/cad-agent-bridge.git, cd cad-agent-bridge, run `npm test` and `node src/cli.mjs benchmark`, install the matching harness adapter via `node src/cli.mjs install-harness <harness-id> --target .`, initialize `./CAD-Project` with the 80x50x5 mm mounting plate template, run `examples/sweep-config.json` locally, explain the Onshape Terms of Use notices and browser workflow clearly, and walk me through validating `./CAD-Project/model.fs` in Onshape.
+Clone https://github.com/jagathsrujan/cad-agent-bridge.git, cd cad-agent-bridge, run `node src/cli.mjs discover --json`, and inspect which models and browser capabilities are available in this harness. Ask me which AI lab(s) I prefer and whether I want `assisted_manual` (default, ToS-safe) or `supervised_browser_operator` mode (explain Onshape Terms of Use Section 4 and Free-plan notices). Search the live web for current API pricing (input/cached/output per 1M tokens) and visual/browser performance benchmarks for the available models in my chosen lab(s), save a candidates JSON matching `examples/operator-candidates.sample.json`, and run `node scripts/install.mjs --non-interactive --harness <detected> --mode <mode> --lab <lab> --candidates <file.json> --engineer-model user_choice --target .` so the best cost-per-performance Execution Layer model is selected while the CAD Engineer model stays user-configurable with zero conflicts. Then run `npm test`, `node src/cli.mjs benchmark`, initialize `./CAD-Project`, run `examples/sweep-config.json`, show me the cost-per-performance table, and walk me through testing `./CAD-Project/model.fs` in Onshape.
 ```
 
-More harness-specific prompts live in [`prompts/HARNESS_PROMPTS.md`](./prompts/HARNESS_PROMPTS.md) and [`prompts/UNIVERSAL_SETUP_PROMPT.md`](./prompts/UNIVERSAL_SETUP_PROMPT.md).
+Full prompts for each harness live in [`prompts/UNIVERSAL_SETUP_PROMPT.md`](./prompts/UNIVERSAL_SETUP_PROMPT.md) and [`prompts/HARNESS_PROMPTS.md`](./prompts/HARNESS_PROMPTS.md).
 
 ---
 
@@ -86,19 +86,23 @@ npm run preview
 
 ---
 
-## Multi-Harness Support
+## Multi-Harness Support & Conflict-Free Dynamic Setup
 
-Install adapters cleanly with `node src/cli.mjs install-harness <id|all> --target <dir>`:
+Run `npm run setup` (interactive) or let your agent run `node scripts/install.mjs --non-interactive --candidates <researched.json>` to:
+1. Auto-detect your active harness, browser support, and available provider/local models (`node src/cli.mjs discover --json`),
+2. Score available models using live web-researched API pricing + visual/computer-use benchmarks (`node src/cli.mjs select-operator`),
+3. Bind **only the Execution Layer (Agent 2)** to the highest cost-per-performance available model and write `cad-agent-bridge.config.json`,
+4. Leave **Agent 1 (CAD Engineer)** as `user_choice` (inherits your active session model — **zero hardcoded model conflicts**!).
 
-| Harness | Command | Engineer Model Preset | Operator Model Preset |
+| Harness | Install / Configure Command | Agent 1 (CAD Engineer) | Agent 2 (Execution Layer) |
 | --- | --- | --- | --- |
-| **Google Antigravity** | `install-harness antigravity` | Flagship / Pro (High) | Built-in `browser` subagent (`flash`) |
-| **OpenAI Codex** | `install-harness codex` | `gpt-6.3-astra` (High) | `gpt-6.1-terra` (Low → Med; fallback `gpt-6.1-sol`) |
-| **Anthropic Claude Code** | `install-harness claude-code` | `claude-opus` (High) | `claude-sonnet` / `claude-haiku` |
-| **Google Gemini CLI** | `install-harness gemini-cli` | Gemini Pro (High) | Gemini Flash (Low) |
-| **xAI Grok Build** | `install-harness grok-build` | Grok flagship reasoning | Grok fast multimodal |
-| **Cursor** | `install-harness cursor` | Frontier reasoning | Fast multimodal |
-| **Ollama (Local)** | `install-harness ollama` | `qwen2.5-coder:32b` / `deepseek-r1:32b` | Assisted manual / local FreeCAD |
+| **Google Antigravity** | `node scripts/install.mjs --harness antigravity` | User-configured (active session) | Best cost/perf vision model available (e.g. `flash` browser subagent) |
+| **OpenAI Codex** | `node scripts/install.mjs --harness codex` | User-configured (unset in TOML by default) | Live-scored best cost/perf OpenAI/lab visual model |
+| **Anthropic Claude Code** | `node scripts/install.mjs --harness claude-code` | User-configured (`model: inherit`) | Live-scored best cost/perf available Operator model |
+| **Google Gemini CLI** | `node scripts/install.mjs --harness gemini-cli` | User-configured (active session) | Live-scored best cost/perf Gemini/lab model or `assisted_manual` |
+| **xAI Grok Build** | `node scripts/install.mjs --harness grok-build` | User-configured (active session) | Live-scored best cost/perf Grok/lab multimodal model |
+| **Cursor** | `node scripts/install.mjs --harness cursor` | User-configured (active Composer/Agent) | Live-scored best cost/perf model from enabled labs |
+| **Ollama (Local)** | `node scripts/install.mjs --harness ollama` | Any local model (`ollama list`) | `assisted_manual` / local FreeCAD (0 USD API cost) |
 
 Root [`AGENTS.md`](./AGENTS.md) also acts as a universal entrypoint across harnesses.
 
@@ -115,7 +119,7 @@ Root [`AGENTS.md`](./AGENTS.md) also acts as a universal entrypoint across harne
 
 ## Verification & Benchmarks
 
-- **Automated Test Suite (`npm test`):** 17/17 tests passing — verifies analytical geometry equations, FeatureScript generation (`FeatureScript 3149`), `CADREPORT|v1` + `PLATE|...|END` (including UI line-wrapped notices) telemetry parsing, tolerance rejection, 1,800-candidate local sweeping (<10 ms, 0 API calls), token reduction (~99%), two-agent protocol safeguards (stale revision rejection, SHA-256 immutability guard, `.operator.lock` concurrency lock, repeated-failure circuit breaker), CLI end-to-end workflows, and multi-harness installation.
+- **Automated Test Suite (`npm test`):** 20/20 tests passing — verifies environment discovery (zero secret leaks), cost-per-performance Execution Layer model selection, conflict-free dynamic harness rendering (`scripts/install.mjs`), analytical geometry equations, FeatureScript generation (`FeatureScript 3149`), `CADREPORT|v1` + `PLATE|...|END` (including UI line-wrapped notices) telemetry parsing, tolerance rejection, 1,800-candidate local sweeping (<10 ms, 0 API calls), token reduction (~99%), two-agent protocol safeguards (stale revision rejection, SHA-256 immutability guard, `.operator.lock` concurrency lock, repeated-failure circuit breaker), and CLI end-to-end workflows.
 - **Clean-Checkout Release Gate (`npm run verify:clean`):** Clones the repo into an isolated temporary directory and verifies zero dependencies, all tests, CLI commands, and benchmark execution from scratch.
 - **Live Onshape Verification (Dec 13, 2026):** Verified live on [`cad-agent-bridge-live-test`](https://cad.onshape.com/documents/f0d5cfeaa53d1f4dd75525be/w/6ef76d149fd59570243fd9b0/e/b6ad7bd55824dec83067c22b) with **0 compile errors**, **`Mounting Plate PASS`** / **`Mounting Plate FAIL_PARAMS`** rendered directly in Onshape's Feature Tree via `setFeatureComputedParameter()`, exact 16-digit volume (`19,607.300918301276 mm³`) & surface area (`9,457.079632679488 mm²`) match, and **0 metered Onshape API calls**. Full log in [`docs/LIVE_VERIFICATION.md`](./docs/LIVE_VERIFICATION.md).
 

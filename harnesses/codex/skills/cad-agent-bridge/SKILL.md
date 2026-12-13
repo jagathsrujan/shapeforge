@@ -1,30 +1,24 @@
 ---
 name: cad-agent-bridge
-description: Token-optimized, zero-API-quota agentic CAD workflow for OpenAI Codex using a two-agent Engineer (high reasoning) + Operator (visual/computer-use) split, shared CAD-Project files, and zero-dependency Node.js validation.
+description: Token-optimized, zero-API-quota agentic CAD workflow for OpenAI Codex using a dynamically configured Execution Layer Operator + user-selected CAD Engineer, shared CAD-Project files, and zero-dependency Node.js validation.
 ---
 
 # cad-agent-bridge — OpenAI Codex Skill
 
-## Recommended Two-Agent Pairing
-- **Agent 1 (CAD Engineer):** `gpt-6.3-astra` (reasoning: `high`) — math, FeatureScript generation, screenshot engineering review, redesign on failure.
-- **Agent 2 (CAD Operator):** `gpt-6.1-terra` (reasoning: `low`, escalate to `medium` on UI changes; fallback `gpt-6.1-sol`) — visual browser navigation, committing `model.fs`, collecting `CADREPORT|v1|...` telemetry and screenshots.
+## Resolved Two-Agent Configuration (`cad-agent-bridge.config.json`)
+- **Execution Mode:** `{{EXECUTION_MODE}}`
+- **Agent 1 (CAD Engineer):** `{{ENGINEER_MODEL}}` *(left to the user — never forces a conflicting model)*
+- **Agent 2 (Execution Layer / CAD Operator):** `{{OPERATOR_MODEL}}` (lab: `{{OPERATOR_LAB}}`, fallback: `{{OPERATOR_FALLBACK}}`, reasoning: `{{OPERATOR_REASONING_DEFAULT}}` → `{{OPERATOR_REASONING_ESCALATE}}`)
 - **Local Deterministic Tooling:** `node src/cli.mjs` (0 LLM tokens, 0 Onshape API calls).
+
+Re-run `node scripts/install.mjs` anytime to re-score available models using updated web pricing & performance benchmarks.
 
 ## Workflow Commands
 ```bash
-# 1. Initialize shared workspace
 node src/cli.mjs init ./CAD-Project --template mounting-plate
-
-# 2. Parameter-only update (avoids regenerating boilerplate)
 node src/cli.mjs patch ./CAD-Project '{"holeInsetMm":10}'
-
-# 3. Local 1,000+ candidate optimization sweep
 node src/cli.mjs sweep examples/sweep-config.json --out ./CAD-Project/sweep-results.json
-
-# 4. Emit compact JSON handoff packet with SHA-256 immutability guards
-node src/cli.mjs handoff ./CAD-Project --action update_feature --mode assisted_manual
-
-# 5. Record Onshape telemetry & validate (outputs 1-token PASS or concise FAIL)
+node src/cli.mjs handoff ./CAD-Project --action update_feature --mode {{EXECUTION_MODE}}
 node src/cli.mjs record-result ./CAD-Project --rev 2 --report "<CADREPORT or PLATE line>"
 ```
 

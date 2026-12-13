@@ -1,114 +1,58 @@
 {
-  "schema": "cad-agent-presets/v1",
+  "schema": "cad-agent-presets/v2",
+  "selectionPolicy": {
+    "engineerModel": "user_choice",
+    "operatorModel": "dynamic_web_cost_performance_selection",
+    "rationale": "Avoid hardcoded model conflicts during installation. The installing agent discovers the active harness, browser capability, and available models, searches live web pricing & visual/computer-use benchmarks for the user's preferred lab(s), runs `cad-agent select-operator` to pick the optimal Execution Layer model, and leaves the CAD Engineer model completely user-configurable."
+  },
   "defaultExecutionMode": "assisted_manual",
   "harnesses": {
     "antigravity": {
       "displayName": "Google Antigravity",
-      "engineer": {
-        "role": "CAD Engineer (Parent Agent)",
-        "modelRecommendation": "High-reasoning Pro / flagship model",
-        "reasoning": "high"
-      },
-      "operator": {
-        "role": "CAD Operator (Built-in browser subagent)",
-        "modelRecommendation": "flash",
-        "reasoning": "low_to_medium"
-      },
+      "engineerModelPolicy": "user_choice (inherits active Antigravity session model)",
+      "operatorSelectionCriteria": "Select highest cost-per-performance vision/browser model available in harness (typically fast multimodal tier such as `flash` for the built-in browser subagent).",
       "skillPath": ".agent/skills/cad-agent-bridge/SKILL.md",
       "browserSupport": "Built-in browser subagent (user signs in directly in browser pane)"
     },
     "codex": {
       "displayName": "OpenAI Codex",
-      "engineer": {
-        "role": "CAD Engineer",
-        "modelRecommendation": "gpt-6.3-astra",
-        "reasoning": "high",
-        "relativeTokenCost": 1.0
-      },
-      "operator": {
-        "role": "CAD Operator (Visual / Computer Use Subagent)",
-        "modelRecommendation": "gpt-6.1-terra",
-        "fallbackModel": "gpt-6.1-sol",
-        "reasoning": "low_to_medium",
-        "relativeTokenCost": 0.125
-      },
+      "engineerModelPolicy": "user_choice (left unset in subagents TOML unless explicitly specified by user)",
+      "operatorSelectionCriteria": "Research live Codex/OpenAI pricing & computer-use benchmarks across available visual models (e.g., Terra / Sol / fast vision tiers) and pick best cost-per-performance.",
       "skillPath": ".codex/skills/cad-agent-bridge/SKILL.md",
       "browserSupport": "Codex browser / computer-use subagent"
     },
     "claude-code": {
       "displayName": "Anthropic Claude Code",
-      "engineer": {
-        "role": "cad-engineer subagent",
-        "modelRecommendation": "claude-opus (high reasoning)",
-        "reasoning": "high"
-      },
-      "operator": {
-        "role": "cad-operator subagent",
-        "modelRecommendation": "claude-sonnet or claude-haiku",
-        "reasoning": "low_to_medium"
-      },
+      "engineerModelPolicy": "user_choice (`model: inherit` by default in `.claude/agents/cad-engineer.md`)",
+      "operatorSelectionCriteria": "Research live Anthropic pricing & vision/computer-use reliability across available models (e.g., Haiku / Sonnet tiers) and pick best cost-per-performance.",
       "skillPath": ".claude/agents/",
       "browserSupport": "Assisted manual default, or Playwright/Chrome DevTools MCP in supervised sessions"
     },
     "gemini-cli": {
       "displayName": "Google Gemini CLI",
-      "engineer": {
-        "role": "CAD Engineer",
-        "modelRecommendation": "Gemini Pro (high reasoning)",
-        "reasoning": "high"
-      },
-      "operator": {
-        "role": "CAD Operator",
-        "modelRecommendation": "Gemini Flash",
-        "reasoning": "low"
-      },
+      "engineerModelPolicy": "user_choice (inherits active Gemini CLI session model)",
+      "operatorSelectionCriteria": "Research live Gemini pricing & multimodal speed/accuracy across available Flash/Lite/Pro tiers.",
       "skillPath": "GEMINI.cad-agent-bridge.md",
       "browserSupport": "Assisted manual default or MCP browser extension"
     },
     "grok-build": {
       "displayName": "xAI Grok Build",
-      "engineer": {
-        "role": "CAD Engineer",
-        "modelRecommendation": "Grok flagship reasoning model",
-        "reasoning": "high"
-      },
-      "operator": {
-        "role": "CAD Operator",
-        "modelRecommendation": "Grok fast/multimodal model",
-        "reasoning": "low_to_medium"
-      },
+      "engineerModelPolicy": "user_choice (inherits active Grok Build model)",
+      "operatorSelectionCriteria": "Research live xAI pricing & multimodal/vision benchmarks across available Grok fast/vision tiers.",
       "skillPath": ".grok/cad-agent-bridge.md",
       "browserSupport": "Assisted manual default or Grok Build browser tool"
     },
     "cursor": {
       "displayName": "Cursor",
-      "engineer": {
-        "role": "CAD Engineer (Agent mode)",
-        "modelRecommendation": "Frontier reasoning model (Opus / Pro / Astra)",
-        "reasoning": "high"
-      },
-      "operator": {
-        "role": "CAD Operator",
-        "modelRecommendation": "Fast multimodal model (Flash / Terra / Sonnet)",
-        "reasoning": "low"
-      },
+      "engineerModelPolicy": "user_choice (active Composer/Agent model)",
+      "operatorSelectionCriteria": "Compare live pricing & vision benchmarks across whichever provider labs the user has enabled in Cursor.",
       "skillPath": ".cursor/rules/cad-agent-bridge.mdc",
       "browserSupport": "Assisted manual default or Cursor browser MCP"
     },
     "ollama": {
       "displayName": "Ollama / Local Open-Weight Models",
-      "engineer": {
-        "role": "Local CAD Engineer",
-        "modelRecommendation": "qwen2.5-coder:32b or deepseek-r1:32b",
-        "reasoning": "high",
-        "relativeTokenCost": 0.0
-      },
-      "operator": {
-        "role": "User Assisted Handoff / Local FreeCAD",
-        "modelRecommendation": "none (deterministic CLI + assisted manual paste)",
-        "reasoning": "none",
-        "relativeTokenCost": 0.0
-      },
+      "engineerModelPolicy": "user_choice (any installed local Ollama model from `ollama list`)",
+      "operatorSelectionCriteria": "Zero API cost ($0/1M); choose assisted_manual or local FreeCAD adapter, or a local vision model if browser automation is configured.",
       "skillPath": "ollama/Modelfile.cad-agent-bridge",
       "browserSupport": "Manual paste into Onshape or local FreeCAD adapter"
     }

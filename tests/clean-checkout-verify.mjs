@@ -32,12 +32,27 @@ try {
   console.log('[3/4] Running full test suite inside clean checkout...');
   execFileSync(process.execPath, ['tests/run-tests.mjs'], { cwd: cloneDir, stdio: 'inherit' });
 
-  console.log('[4/4] Running benchmark & multi-harness dry-run install inside clean checkout...');
+  console.log('[4/4] Running benchmark, discover, and dynamic installer inside clean checkout...');
   execFileSync(process.execPath, ['src/cli.mjs', 'benchmark'], { cwd: cloneDir, stdio: 'inherit' });
+  execFileSync(process.execPath, ['src/cli.mjs', 'discover'], { cwd: cloneDir, stdio: 'inherit' });
   fs.mkdirSync(harnessTarget, { recursive: true });
   execFileSync(
     process.execPath,
-    ['src/cli.mjs', 'install-harness', 'all', '--target', harnessTarget],
+    [
+      'scripts/install.mjs',
+      '--non-interactive',
+      '--harness',
+      'all',
+      '--mode',
+      'supervised_browser_operator',
+      '--lab',
+      'google',
+      '--candidates',
+      'examples/operator-candidates.sample.json',
+      '--target',
+      harnessTarget,
+      '--skip-tests'
+    ],
     { cwd: cloneDir, stdio: 'inherit' }
   );
 

@@ -24,7 +24,13 @@ import {
 import { validateMeasurements } from './core/validator.mjs';
 import { runParameterSweep } from './core/sweeper.mjs';
 import { computeReductionStats, estimateTwoAgentSavings } from './core/tokens.mjs';
-import { installHarness, HARNESS_MAP, REPO_ROOT } from './core/installer.mjs';
+import {
+  installHarness,
+  HARNESS_MAP,
+  REPO_ROOT
+} from './core/installer.mjs';
+import { discoverEnvironment } from './core/discovery.mjs';
+import { selectOperatorModel, buildBridgeConfig } from './core/model-selector.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -99,6 +105,23 @@ COMMANDS
   lock <dir> [--owner id]   Acquire browser operator lock (prevents concurrent edits)
   unlock <dir>              Release browser operator lock
   status <dir> [--json]     Inspect CAD-Project status & latest validation result
+  discover [--json]         Detect active harness, browsers, and available provider/local model signals
+  select-operator           Rank available models by live web-researched cost-per-performance for Execution Layer
+    --candidates <file>     JSON file of researched available models (see examples/operator-candidates.sample.json)
+    --lab <lab|any>         Filter to user-preferred lab(s) (comma-separated, e.g. openai, google, anthropic, xai)
+    --mode <mode>           supervised_browser_operator (default) | assisted_manual | local_engine
+    --max-cost <usd>        Optional blended USD/1M token cap
+    --engineer-model <id>   Optional CAD Engineer model (default: user_choice / no forced override)
+    --save <configPath>     Write resulting cad-agent-bridge.config.json
+  configure                 Write conflict-free cad-agent-bridge.config.json and render harness adapters
+    --harness <id|all>      Harness to install (auto-detected if omitted)
+    --mode <mode>           assisted_manual (default) | supervised_browser_operator | local_engine
+    --lab <lab|any>         Preferred lab(s)
+    --candidates <file>     Optional researched candidates JSON for cost-per-performance operator selection
+    --operator-model <id>   Explicit Execution Layer model override
+    --engineer-model <id>   Optional CAD Engineer model (default: user_choice)
+    --target <dir>          Destination directory (default: cwd)
+    --dry-run               Preview without writing files
   benchmark [--json]        Run deterministic token-reduction & two-agent savings benchmarks
   templates                 List available parametric templates
   engines                   List available CAD engine adapters & stubs
@@ -442,6 +465,118 @@ async function main() {
         break;
       }
 
+      case 'discover': {
+        const info = discoverEnvironment({
+          cwd: flags.cwd ? path.resolve(String(flags.cwd)) : process.cwd()
+        });
+        if (flags.json) {
+          console.log(JSON.stringify(info, null, 2));
+        } else {
+          console.log(`Primary harness:   ${info.primaryHarness}`);
+          console.log(
+            `Detected harnesses: ${info.detectedHarnesses.map((h) => `${h.id}(${h.confidence})`).join(', ') || 'none'}`
+          );
+          console.log(
+            `Browser support:   built-in=[${info.browser.harnessBuiltInBrowsers.join(', ') || 'none'}], system=[${info.browser.systemBrowsers.join(', ') || 'none'}]`
+          );
+          console.log(
+            `Provider signals:  [${info.providers.labsDetected.join(', ') || 'none'}]`
+          );
+          if (info.providers.localOllamaModels.length > 0) {
+            console.log(`Ollama models:     [${info.providers.localOllamaModels.join(', ')}]`);
+          }
+          console.log(`Engineer policy:   ${info.nextStepGuidance.engineerModelPolicy}`);
+        }
+        break;
+      }
+
+      case 'select-operator': {
+        if (!flags.candidates) {
+          throw new Error('Usage: cad-agent select-operator --candidates <file.json> [--lab <lab>] [--mode <mode>] [--save <configPath>]');
+        }
+        const raw = JSON.parse(fs.readFileSync(path.resolve(String(flags.candidates)), 'utf8'));
+        const candidates = Array.isArray(raw) ? raw : raw.candidates;
+        const mode = flags.mode || 'supervised_browser_operator';
+        const lab = flags.lab || 'any';
+        const engineerModel = flags['engineer-model'] || 'user_choice';
+
+        const selection = selectOperatorModel(candidates, {
+          mode,
+          lab,
+          maxBlendedCostPer1M: flags['max-cost'] !== undefined ? Number(flags['max-cost']) : null,
+          engineerModel
+        });
+
+        let savedConfigPath = null;
+        if (flags.save) {
+          const discovery = discoverEnvironment({ cwd: process.cwd() });
+          const cfg = buildBridgeConfig({
+            harness: flags.harness || discovery.primaryHarness,
+            browserMode: mode,
+            preferredLabs: String(lab).split(',').map((s) => s.trim()),
+            engineerModel,
+            operatorSelection: selection
+          });
+          savedConfigPath = path.resolve(String(flags.save));
+          fs.mkdirSync(path.dirname(savedConfigPath), { recursive: true });
+          fs.writeFileSync(savedConfigPath, `${JSON.stringify(cfg, null, 2)}\n`, 'utf8');
+        }
+
+        if (flags.json) {
+          console.log(JSON.stringify({ ...selection, savedConfigPath }, null, 2));
+        } else {
+          console.log(selection.rationale);
+          if (selection.selectedOperator) {
+            console.log(
+              `OPERATOR=${selection.selectedOperator.id} | LAB=${selection.selectedOperator.lab} | COST=$${selection.selectedOperator.blendedCostPer1M}/1M | PERF=${selection.selectedOperator.performanceScore}/100 | VALUE=${selection.selectedOperator.valueScore} | ENGINEER=${selection.engineerPolicy.model}`
+            );
+          }
+          if (savedConfigPath) console.log(`Saved config: ${savedConfigPath}`);
+        }
+        break;
+      }
+
+      case 'configure': {
+        const targetDir = flags.target ? path.resolve(String(flags.target)) : process.cwd();
+        const discovery = discoverEnvironment({ cwd: targetDir });
+        const harnessId =
+          flags.harness ||
+          (HARNESS_MAP[discovery.primaryHarness] ? discovery.primaryHarness : 'antigravity');
+        const mode = flags.mode || 'assisted_manual';
+        const lab = flags.lab || 'any';
+        const engineerModel = flags['engineer-model'] || 'user_choice';
+
+        let operatorSelection = null;
+        if (flags.candidates) {
+          const raw = JSON.parse(fs.readFileSync(path.resolve(String(flags.candidates)), 'utf8'));
+          const candidates = Array.isArray(raw) ? raw : raw.candidates;
+          operatorSelection = selectOperatorModel(candidates, {
+            mode,
+            lab,
+            maxBlendedCostPer1M: flags['max-cost'] !== undefined ? Number(flags['max-cost']) : null,
+            engineerModel
+          });
+        }
+
+        const config = buildBridgeConfig({
+          harness: harnessId,
+          browserMode: mode,
+          preferredLabs: String(lab).split(',').map((s) => s.trim()),
+          engineerModel,
+          operatorSelection,
+          operatorModelOverride: flags['operator-model'] || null
+        });
+
+        const res = installHarness(harnessId, {
+          targetDir,
+          dryRun: Boolean(flags['dry-run']),
+          config,
+          writeConfig: true
+        });
+        console.log(JSON.stringify({ ...res, operatorSelection }, null, 2));
+        break;
+      }
+
       case 'install-harness': {
         const id = positionals[1];
         if (!id) {
@@ -449,9 +584,21 @@ async function main() {
             `Specify harness id (${Object.keys(HARNESS_MAP).join(', ')}, or all)`
           );
         }
+        const targetDir = flags.target ? String(flags.target) : process.cwd();
+        let customConfig = null;
+        if (flags.mode || flags['operator-model'] || flags['engineer-model']) {
+          customConfig = buildBridgeConfig({
+            harness: id === 'all' ? 'multi' : id,
+            browserMode: flags.mode || 'assisted_manual',
+            engineerModel: flags['engineer-model'] || 'user_choice',
+            operatorModelOverride: flags['operator-model'] || null
+          });
+        }
         const res = installHarness(id, {
-          targetDir: flags.target ? String(flags.target) : process.cwd(),
-          dryRun: Boolean(flags['dry-run'])
+          targetDir,
+          dryRun: Boolean(flags['dry-run']),
+          config: customConfig,
+          writeConfig: Boolean(flags['write-config'] || customConfig)
         });
         console.log(JSON.stringify(res, null, 2));
         break;

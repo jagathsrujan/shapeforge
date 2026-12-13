@@ -11,6 +11,8 @@
     "cad-agent": "./src/cli.mjs"
   },
   "scripts": {
+    "setup": "node scripts/install.mjs",
+    "discover": "node src/cli.mjs discover",
     "test": "node tests/run-tests.mjs",
     "verify:clean": "node tests/clean-checkout-verify.mjs",
     "benchmark": "node src/cli.mjs benchmark",
