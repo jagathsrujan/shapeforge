@@ -110,23 +110,27 @@ Root [`AGENTS.md`](./AGENTS.md) also acts as a universal entrypoint across harne
 
 ## Built-In Parametric Templates & Universal Self-Check Harness
 
-- **`mounting-plate`** ([`featurescript/mounting_plate_selfcheck.fs`](./featurescript/mounting_plate_selfcheck.fs)): Verified 4-hole mounting plate (`80 × 50 × 5 mm`, 4× `Ø5 mm` through-holes, `8 mm` inset → `19,607.30 mm³`, 1 solid body) with `setFeatureComputedParameter()`, `CADREPORT|v1`, and backward-compatible `PLATE|...|END`.
-- **`l-bracket`** ([`featurescript/l_bracket_selfcheck.fs`](./featurescript/l_bracket_selfcheck.fs)): Parametric L-bracket with base & upright mounting holes and corner clearance validation.
-- **`enclosure-box`** ([`featurescript/enclosure_box_selfcheck.fs`](./featurescript/enclosure_box_selfcheck.fs)): Hollow electronics enclosure with wall/floor thickness & cavity validation.
-- **`custom`** + [`featurescript/telemetry_harness.fs`](./featurescript/telemetry_harness.fs): Drop-in `runGeometrySelfCheck()` wrapper for arbitrary custom FeatureScript parts.
+- **`mounting-plate`** ([`featurescript/mounting_plate_selfcheck.fs`](./featurescript/mounting_plate_selfcheck.fs)): Verified 4-hole mounting plate (`80 × 50 × 5 mm`, 4× `Ø5 mm` through-holes, `8 mm` inset → `19,607.30 mm³`, 1 solid body) with owned Mate Connectors, `setFeatureComputedParameter()`, `CADREPORT|v1`, and `PLATE|...|END`.
+- **`l-bracket`** ([`featurescript/l_bracket_selfcheck.fs`](./featurescript/l_bracket_selfcheck.fs)): Parametric L-bracket with base & upright mounting holes, corner clearance checks, and 8 owned Mate Connectors.
+- **`enclosure-box`** ([`featurescript/enclosure_box_selfcheck.fs`](./featurescript/enclosure_box_selfcheck.fs)): Hollow electronics enclosure with wall/floor cavity checks and 3 owned Mate Connectors.
+- **`custom`** + [`featurescript/telemetry_harness.fs`](./featurescript/telemetry_harness.fs): Drop-in `runGeometrySelfCheck()` and `registerPartAndConnector()` helpers for arbitrary custom FeatureScript parts.
+- **Modular Assemblies & History Preservation** ([`docs/ASSEMBLIES_AND_HISTORY.md`](./docs/ASSEMBLIES_AND_HISTORY.md), [`assembly_mate_selfcheck.fs`](./featurescript/assembly_mate_selfcheck.fs), [`assembly_verify_selfcheck.fs`](./featurescript/assembly_verify_selfcheck.fs)): Build every part in its own Feature Studio with named owned Mate Connectors, mate them cleanly with separate `Assembly Mate (Self-Check)` features (`FASTENED`, `REVOLUTE`, `SLIDER`, `CYLINDRICAL`, `PLANAR`), retain full parametric history via incremental dirty-only updates (`cad-agent assembly patch-part`), and catch solid interference via native `evCollision()`.
 
 ---
 
 ## Verification & Benchmarks
 
-- **Automated Test Suite (`npm test`):** 20/20 tests passing — verifies environment discovery (zero secret leaks), cost-per-performance Execution Layer model selection, conflict-free dynamic harness rendering (`scripts/install.mjs`), analytical geometry equations, FeatureScript generation (`FeatureScript 3149`), `CADREPORT|v1` + `PLATE|...|END` (including UI line-wrapped notices) telemetry parsing, tolerance rejection, 1,800-candidate local sweeping (<10 ms, 0 API calls), token reduction (~99%), two-agent protocol safeguards (stale revision rejection, SHA-256 immutability guard, `.operator.lock` concurrency lock, repeated-failure circuit breaker), and CLI end-to-end workflows.
+- **Automated Test Suite (`npm test`):** 22/22 tests passing — verifies environment discovery (zero secret leaks), cost-per-performance Execution Layer model selection, conflict-free dynamic harness rendering (`scripts/install.mjs`), modular assembly DAG + history-preserving incremental updates + clash validation, analytical geometry equations, FeatureScript generation (`FeatureScript 3149`), `CADREPORT|v1` + `ASMREPORT|v1` + `PLATE|...|END` telemetry parsing, 1,800-candidate local sweeping (<10 ms, 0 API calls), token reduction (~99%), two-agent protocol safeguards, and CLI end-to-end workflows.
 - **Clean-Checkout Release Gate (`npm run verify:clean`):** Clones the repo into an isolated temporary directory and verifies zero dependencies, all tests, CLI commands, and benchmark execution from scratch.
-- **Live Onshape Verification (Dec 13, 2026):** Verified live on [`cad-agent-bridge-live-test`](https://cad.onshape.com/documents/f0d5cfeaa53d1f4dd75525be/w/6ef76d149fd59570243fd9b0/e/b6ad7bd55824dec83067c22b) with **0 compile errors**, **`Mounting Plate PASS`** / **`Mounting Plate FAIL_PARAMS`** rendered directly in Onshape's Feature Tree via `setFeatureComputedParameter()`, exact 16-digit volume (`19,607.300918301276 mm³`) & surface area (`9,457.079632679488 mm²`) match, and **0 metered Onshape API calls**. Full log in [`docs/LIVE_VERIFICATION.md`](./docs/LIVE_VERIFICATION.md).
+- **Live Onshape Verification (Dec 13, 2026):**
+  - Single-part self-check verified on [`cad-agent-bridge-live-test`](https://cad.onshape.com/documents/f0d5cfeaa53d1f4dd75525be/w/6ef76d149fd59570243fd9b0/e/b6ad7bd55824dec83067c22b) (`Mounting Plate PASS` / `FAIL_PARAMS`, exact 16-digit volume & surface area match).
+  - Modular 2-part mated assembly, upstream history retention (`5 mm → 10 mm` thickness cascade with `errMm = 1.73e-15 mm`), and live `evCollision()` clash detection (`-2 mm` → `CLASH` / `interferePairs=1`) verified on [`cad-agent-bridge-assembly-test`](https://cad.onshape.com/documents/cdde36cc965591a76974ed44/w/37945372d3980f1fbeffed52/e/57a64cce496cfd33865a2b6c). Full log in [`docs/LIVE_VERIFICATION.md`](./docs/LIVE_VERIFICATION.md).
 
 ---
 
 ## Documentation Map
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Two-agent architecture, shared `CAD-Project/` layout, pluggable engines
+- [`docs/ASSEMBLIES_AND_HISTORY.md`](./docs/ASSEMBLIES_AND_HISTORY.md) — Modular multi-part assemblies, owned Mate Connectors, FeatureScript mating, history preservation, and `evCollision()` clash detection
 - [`docs/BROWSER_WORKFLOW_AND_NOTICES.md`](./docs/BROWSER_WORKFLOW_AND_NOTICES.md) — Assisted manual vs supervised operator flow, 9 safeguards, Onshape ToS notices
 - [`docs/MULTI_HARNESS_SETUP.md`](./docs/MULTI_HARNESS_SETUP.md) — Detailed setup for every supported harness
 - [`docs/MODEL_PAIRING_PRESETS.md`](./docs/MODEL_PAIRING_PRESETS.md) — Cross-lab model pairings & credit-savings estimates

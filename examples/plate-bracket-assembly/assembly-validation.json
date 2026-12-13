@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "status": "PASS",
+  "compactToken": "PASS",
+  "assemblyId": "plate-bracket-assembly",
+  "assemblyRevision": 4,
+  "validatedAt": "2026-12-13T18:38:23.158Z",
+  "failures": [],
+  "partResults": {
+    "base_plate": {
+      "passed": true,
+      "compactToken": "PASS",
+      "failures": []
+    },
+    "mount_bracket": {
+      "passed": true,
+      "compactToken": "PASS",
+      "failures": []
+    }
+  },
+  "mateResults": {
+    "plate_to_bracket": {
+      "passed": true,
+      "clash": "TOUCH",
+      "errMm": 2.6020852139652106e-15,
+      "failures": []
+    }
+  },
+  "summaryResult": {
+    "passed": true,
+    "summary": {
+      "format": "asmreport-v1",
+      "kind": "summary",
+      "assemblyId": "plate-bracket-assembly",
+      "status": "PASS",
+      "partsCount": 2,
+      "boundingBoxMm": {
+        "x": 80,
+        "y": 50,
+        "z": 55.00000000000001
+      },
+      "volumeMm3": 44096.06202026279,
+      "interferePairs": 0,
+      "touchPairs": 1,
+      "issues": [],
+      "rawLine": "ASMREPORT|v1|summary|plate-bracket-assembly|PASS|parts=2|box=80x50x55.00000000000001|vol=44096.06202026279|interferePairs=0|touchPairs=1|issues=NONE"
+    },
+    "failures": []
+  }
+}

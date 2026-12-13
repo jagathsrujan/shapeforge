@@ -42,6 +42,9 @@ export const parametricLBracket = defineFeature(function(context is Context, id 
 
         annotation { "Name" : "Tolerance" }
         isLength(definition.tolerance, LB_TOL_BOUNDS);
+
+        annotation { "Name" : "Emit Assembly Mate Connectors", "Default" : true }
+        definition.emitMateConnectors is boolean;
     }
     {
         const L = definition.baseLength;
@@ -102,9 +105,41 @@ export const parametricLBracket = defineFeature(function(context is Context, id 
             "operationType" : BooleanOperationType.SUBTRACTION
         });
 
-        // 3. Evaluate geometry natively
+        // 3. Evaluate geometry natively & attach assembly metadata / Mate Connectors
         const solids = qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID);
         const solidCount = size(evaluateQuery(context, solids));
+        if (solidCount > 0)
+        {
+            setProperty(context, {
+                "entities" : solids,
+                "propertyType" : PropertyType.NAME,
+                "value" : definition.partId
+            });
+            setAttribute(context, {
+                "entities" : solids,
+                "name" : "cadAgentPart",
+                "attribute" : definition.partId
+            });
+            if (definition.emitMateConnectors)
+            {
+                emitTaggedMateConnector(context, id + "mcBaseBottom", definition.partId, "MC_BASE_BOTTOM",
+                    coordSystem(vector(L / 2, W / 2, 0 * mm), vector(1, 0, 0), vector(0, 0, -1)), solids);
+                emitTaggedMateConnector(context, id + "mcBaseTop", definition.partId, "MC_BASE_TOP",
+                    coordSystem(vector(L / 2, W / 2, t), vector(1, 0, 0), vector(0, 0, 1)), solids);
+                emitTaggedMateConnector(context, id + "mcUprightBack", definition.partId, "MC_UPRIGHT_BACK",
+                    coordSystem(vector(0 * mm, W / 2, H / 2), vector(0, 1, 0), vector(-1, 0, 0)), solids);
+                emitTaggedMateConnector(context, id + "mcUprightFront", definition.partId, "MC_UPRIGHT_FRONT",
+                    coordSystem(vector(t, W / 2, H / 2), vector(0, 1, 0), vector(1, 0, 0)), solids);
+                emitTaggedMateConnector(context, id + "mcBaseHole1", definition.partId, "MC_BASE_HOLE_1",
+                    coordSystem(vector(baseX, yCoords[0], 0 * mm), vector(1, 0, 0), vector(0, 0, -1)), solids);
+                emitTaggedMateConnector(context, id + "mcBaseHole2", definition.partId, "MC_BASE_HOLE_2",
+                    coordSystem(vector(baseX, yCoords[1], 0 * mm), vector(1, 0, 0), vector(0, 0, -1)), solids);
+                emitTaggedMateConnector(context, id + "mcUpHole1", definition.partId, "MC_UPRIGHT_HOLE_1",
+                    coordSystem(vector(0 * mm, yCoords[0], upZ), vector(0, 1, 0), vector(-1, 0, 0)), solids);
+                emitTaggedMateConnector(context, id + "mcUpHole2", definition.partId, "MC_UPRIGHT_HOLE_2",
+                    coordSystem(vector(0 * mm, yCoords[1], upZ), vector(0, 1, 0), vector(-1, 0, 0)), solids);
+            }
+        }
         const bbox = evBox3d(context, { "topology" : solids, "tight" : true });
         const measL = (bbox.maxCorner[0] - bbox.minCorner[0]) / mm;
         const measW = (bbox.maxCorner[1] - bbox.minCorner[1]) / mm;
@@ -147,6 +182,25 @@ export const parametricLBracket = defineFeature(function(context is Context, id 
             "|holes=" ~ holeCount ~
             "|issues=" ~ issueStr);
     });
+
+function emitTaggedMateConnector(context is Context, mcId is Id, partId is string, mcName is string, cSys is CoordSystem, ownerBody is Query)
+{
+    opMateConnector(context, mcId, {
+        "coordSystem" : cSys,
+        "owner" : ownerBody
+    });
+    const mcBody = qCreatedBy(mcId, EntityType.BODY);
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMC",
+        "attribute" : partId ~ ":" ~ mcName
+    });
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMCOwner",
+        "attribute" : partId
+    });
+}
 
 function joinStrings(items is array, sep is string) returns string
 {

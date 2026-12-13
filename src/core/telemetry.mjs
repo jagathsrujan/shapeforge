@@ -174,3 +174,117 @@ export function parseTelemetry(rawText) {
     rawLines: [chosen.rawLine]
   };
 }
+
+export function parseAsmReportLine(line) {
+  const trimmed = line.trim();
+  const idx = trimmed.indexOf('ASMREPORT|v1|');
+  if (idx === -1) return null;
+
+  const payload = trimmed.slice(idx);
+  const parts = payload.split('|');
+  if (parts.length < 6) return null;
+
+  const kind = parts[2]; // "mate" | "summary"
+  const id = parts[3];
+  const status = parts[4];
+  const kv = {};
+  for (let i = 5; i < parts.length; i += 1) {
+    const eq = parts[i].indexOf('=');
+    if (eq === -1) continue;
+    kv[parts[i].slice(0, eq).trim()] = parts[i].slice(eq + 1).trim();
+  }
+
+  const issues =
+    !kv.issues || kv.issues === 'NONE'
+      ? []
+      : kv.issues
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+  if (kind === 'mate') {
+    return {
+      format: 'asmreport-v1',
+      kind: 'mate',
+      mateId: id,
+      status,
+      mateType: kv.type || null,
+      movingPartId: kv.moving || null,
+      fixedPartId: kv.fixed || null,
+      errMm: kv.errMm !== undefined ? Number(kv.errMm) : null,
+      clash: kv.clash || 'UNKNOWN',
+      issues,
+      rawLine: payload
+    };
+  }
+
+  if (kind === 'summary') {
+    let boundingBoxMm = null;
+    if (kv.box) {
+      const dims = kv.box.split('x').map(Number);
+      if (dims.length === 3 && dims.every(Number.isFinite)) {
+        boundingBoxMm = { x: dims[0], y: dims[1], z: dims[2] };
+      }
+    }
+    return {
+      format: 'asmreport-v1',
+      kind: 'summary',
+      assemblyId: id,
+      status,
+      partsCount: kv.parts !== undefined ? Number(kv.parts) : null,
+      boundingBoxMm,
+      volumeMm3: kv.vol !== undefined ? Number(kv.vol) : null,
+      interferePairs: kv.interferePairs !== undefined ? Number(kv.interferePairs) : null,
+      touchPairs: kv.touchPairs !== undefined ? Number(kv.touchPairs) : null,
+      issues,
+      rawLine: payload
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Parses multi-part assembly FeatureScript Notices containing any mix of:
+ *  - CADREPORT|v1|<template>|<partId>|...
+ *  - PLATE|<partId>|...|END
+ *  - ASMREPORT|v1|mate|<mateId>|...
+ *  - ASMREPORT|v1|summary|<assemblyId>|...
+ */
+export function parseAssemblyTelemetry(rawText) {
+  if (typeof rawText !== 'string' || !rawText.trim()) {
+    throw new Error('Assembly telemetry input is empty');
+  }
+  const lines = rawText.split(/\r?\n/);
+  const parts = {};
+  const mates = {};
+  let summary = null;
+
+  for (const line of lines) {
+    const cr = parseCadReportLine(line);
+    if (cr) {
+      parts[cr.partId] = { ...(parts[cr.partId] || {}), ...cr };
+    }
+    const lp = parseLegacyPlateLine(line);
+    if (lp) {
+      parts[lp.partId] = { ...(parts[lp.partId] || {}), ...lp, holes: lp.holes };
+    }
+    const asm = parseAsmReportLine(line);
+    if (asm) {
+      if (asm.kind === 'mate') mates[asm.mateId] = asm;
+      if (asm.kind === 'summary') summary = asm;
+    }
+  }
+
+  if (Object.keys(parts).length === 0 && Object.keys(mates).length === 0 && !summary) {
+    throw new Error('No CADREPORT|v1 or ASMREPORT|v1 lines found in assembly telemetry input');
+  }
+
+  return {
+    parts: Object.values(parts),
+    partsById: parts,
+    mates: Object.values(mates),
+    matesById: mates,
+    summary
+  };
+}

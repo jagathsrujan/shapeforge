@@ -74,9 +74,14 @@ export function computeCustomGeometry(rawParams) {
     template: 'custom',
     partId: p.partId,
     expectedSolids: p.expectedSolids,
+    expectedBoxMm: { ...p.expectedBoxMm },
     boundingBoxMm: { ...p.expectedBoxMm },
     expectedVolumeMm3: p.expectedVolumeMm3,
-    expectedHoleCount: p.expectedHoleCount
+    expectedHoleCount: p.expectedHoleCount,
+    mateConnectors: [
+      { name: 'MC_ORIGIN', originMm: [0, 0, 0], normal: [0, 0, 1] },
+      { name: 'MC_TOP_CENTER', originMm: [p.expectedBoxMm.x / 2, p.expectedBoxMm.y / 2, p.expectedBoxMm.z], normal: [0, 0, 1] }
+    ]
   };
 }
 
@@ -109,6 +114,26 @@ ${p.geometryBodySnippet}
         const mm3 = millimeter * millimeter * millimeter;
         const solids = qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID);
         const solidCount = size(evaluateQuery(context, solids));
+        if (solidCount > 0)
+        {
+            setProperty(context, {
+                "entities" : solids,
+                "propertyType" : PropertyType.NAME,
+                "value" : definition.partId
+            });
+            setAttribute(context, {
+                "entities" : solids,
+                "name" : "cadAgentPart",
+                "attribute" : definition.partId
+            });
+            const cBox = evBox3d(context, { "topology" : solids, "tight" : true });
+            const cx = (cBox.minCorner[0] + cBox.maxCorner[0]) / 2;
+            const cy = (cBox.minCorner[1] + cBox.maxCorner[1]) / 2;
+            emitTaggedMateConnector(context, id + "mcOrigin", definition.partId, "MC_ORIGIN",
+                coordSystem(vector(0, 0, 0) * mm, vector(1, 0, 0), vector(0, 0, 1)), solids);
+            emitTaggedMateConnector(context, id + "mcTopCenter", definition.partId, "MC_TOP_CENTER",
+                coordSystem(vector(cx, cy, cBox.maxCorner[2]), vector(1, 0, 0), vector(0, 0, 1)), solids);
+        }
         const bbox = evBox3d(context, { "topology" : solids, "tight" : true });
         const measX = (bbox.maxCorner[0] - bbox.minCorner[0]) / mm;
         const measY = (bbox.maxCorner[1] - bbox.minCorner[1]) / mm;
@@ -144,6 +169,25 @@ ${p.geometryBodySnippet}
             "|holes=" ~ cylCount ~
             "|issues=" ~ issueStr);
     });
+
+function emitTaggedMateConnector(context is Context, mcId is Id, partId is string, mcName is string, cSys is CoordSystem, ownerBody is Query)
+{
+    opMateConnector(context, mcId, {
+        "coordSystem" : cSys,
+        "owner" : ownerBody
+    });
+    const mcBody = qCreatedBy(mcId, EntityType.BODY);
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMC",
+        "attribute" : partId ~ ":" ~ mcName
+    });
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMCOwner",
+        "attribute" : partId
+    });
+}
 
 function joinStrings(items is array, sep is string) returns string
 {

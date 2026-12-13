@@ -1,0 +1,148 @@
+{
+  "schema": "cad-agent-design/v1",
+  "partId": "base_plate",
+  "engine": "onshape",
+  "template": "mounting-plate",
+  "revision": 1,
+  "updatedAt": "2026-12-13T18:34:05.056Z",
+  "parameters": {
+    "partId": "base_plate",
+    "widthMm": 80,
+    "heightMm": 50,
+    "thicknessMm": 5,
+    "holeDiameterMm": 5,
+    "holeInsetMm": 8,
+    "minEdgeClearanceMm": 1.5,
+    "minHoleSpacingMm": 2,
+    "toleranceMm": 0.05,
+    "volumeTolerancePct": 0.5,
+    "emitFullReport": true,
+    "emitMateConnectors": true,
+    "fsVersion": 3149
+  },
+  "analyticalValidation": {
+    "valid": true,
+    "errors": []
+  },
+  "expectedGeometry": {
+    "template": "mounting-plate",
+    "partId": "base_plate",
+    "expectedSolids": 1,
+    "boundingBoxMm": {
+      "x": 80,
+      "y": 50,
+      "z": 5
+    },
+    "grossVolumeMm3": 20000,
+    "expectedVolumeMm3": 19607.300918301276,
+    "expectedSurfaceAreaMm2": 9457.07963267949,
+    "edgeClearanceMm": 5.5,
+    "minClearanceMm": 5.5,
+    "holes": [
+      {
+        "xMm": 8,
+        "yMm": 8,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      {
+        "xMm": 72,
+        "yMm": 8,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      {
+        "xMm": 8,
+        "yMm": 42,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      {
+        "xMm": 72,
+        "yMm": 42,
+        "diameterMm": 5,
+        "depthMm": 5
+      }
+    ],
+    "mateConnectors": [
+      {
+        "name": "MC_TOP_CENTER",
+        "originMm": [
+          40,
+          25,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_BOTTOM_CENTER",
+        "originMm": [
+          40,
+          25,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "name": "MC_HOLE_1",
+        "originMm": [
+          8,
+          8,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_2",
+        "originMm": [
+          72,
+          8,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_3",
+        "originMm": [
+          8,
+          42,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_HOLE_4",
+        "originMm": [
+          72,
+          42,
+          5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

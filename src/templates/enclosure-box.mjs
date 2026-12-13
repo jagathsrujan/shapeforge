@@ -14,6 +14,7 @@ export const DEFAULT_ENCLOSURE_PARAMS = {
   minCavityMm: 10,
   toleranceMm: 0.05,
   volumeTolerancePct: 0.5,
+  emitMateConnectors: true,
   fsVersion: DEFAULT_FS_VERSION
 };
 
@@ -35,6 +36,7 @@ export function normalizeEnclosureParams(raw = {}) {
   if (!params.partId) {
     params.partId = `ENC-${params.outerLengthMm}-${params.outerWidthMm}-${params.outerHeightMm}-W${params.wallThicknessMm}`;
   }
+  params.emitMateConnectors = params.emitMateConnectors !== false;
   return params;
 }
 
@@ -90,7 +92,12 @@ export function computeEnclosureGeometry(rawParams) {
     cavityMm: { x: innerL, y: innerW, z: innerH },
     expectedVolumeMm3,
     minClearanceMm: Math.min(p.wallThicknessMm, p.floorThicknessMm),
-    expectedHoleCount: 0
+    expectedHoleCount: 0,
+    mateConnectors: [
+      { name: 'MC_BOTTOM_CENTER', originMm: [p.outerLengthMm / 2, p.outerWidthMm / 2, 0], normal: [0, 0, -1] },
+      { name: 'MC_TOP_RIM_CENTER', originMm: [p.outerLengthMm / 2, p.outerWidthMm / 2, p.outerHeightMm], normal: [0, 0, 1] },
+      { name: 'MC_INNER_FLOOR', originMm: [p.outerLengthMm / 2, p.outerWidthMm / 2, p.floorThicknessMm], normal: [0, 0, 1] }
+    ]
   };
 }
 
@@ -138,6 +145,9 @@ export const parametricEnclosureBox = defineFeature(function(context is Context,
 
         annotation { "Name" : "Tolerance" }
         isLength(definition.tolerance, ENC_TOL_BOUNDS);
+
+        annotation { "Name" : "Emit Assembly Mate Connectors", "Default" : ${p.emitMateConnectors ? 'true' : 'false'} }
+        definition.emitMateConnectors is boolean;
     }
     {
         const L = definition.outerLength;
@@ -172,6 +182,28 @@ export const parametricEnclosureBox = defineFeature(function(context is Context,
 
         const solids = qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID);
         const solidCount = size(evaluateQuery(context, solids));
+        if (solidCount > 0)
+        {
+            setProperty(context, {
+                "entities" : solids,
+                "propertyType" : PropertyType.NAME,
+                "value" : definition.partId
+            });
+            setAttribute(context, {
+                "entities" : solids,
+                "name" : "cadAgentPart",
+                "attribute" : definition.partId
+            });
+            if (definition.emitMateConnectors)
+            {
+                emitTaggedMateConnector(context, id + "mcBottom", definition.partId, "MC_BOTTOM_CENTER",
+                    coordSystem(vector(L / 2, W / 2, 0 * mm), vector(1, 0, 0), vector(0, 0, -1)), solids);
+                emitTaggedMateConnector(context, id + "mcTopRim", definition.partId, "MC_TOP_RIM_CENTER",
+                    coordSystem(vector(L / 2, W / 2, H), vector(1, 0, 0), vector(0, 0, 1)), solids);
+                emitTaggedMateConnector(context, id + "mcInnerFloor", definition.partId, "MC_INNER_FLOOR",
+                    coordSystem(vector(L / 2, W / 2, ft), vector(1, 0, 0), vector(0, 0, 1)), solids);
+            }
+        }
         const bbox = evBox3d(context, { "topology" : solids, "tight" : true });
         const measL = (bbox.maxCorner[0] - bbox.minCorner[0]) / mm;
         const measW = (bbox.maxCorner[1] - bbox.minCorner[1]) / mm;
@@ -212,6 +244,25 @@ export const parametricEnclosureBox = defineFeature(function(context is Context,
             "|holes=0" ~
             "|issues=" ~ issueStr);
     });
+
+function emitTaggedMateConnector(context is Context, mcId is Id, partId is string, mcName is string, cSys is CoordSystem, ownerBody is Query)
+{
+    opMateConnector(context, mcId, {
+        "coordSystem" : cSys,
+        "owner" : ownerBody
+    });
+    const mcBody = qCreatedBy(mcId, EntityType.BODY);
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMC",
+        "attribute" : partId ~ ":" ~ mcName
+    });
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMCOwner",
+        "attribute" : partId
+    });
+}
 
 function joinStrings(items is array, sep is string) returns string
 {

@@ -1,0 +1,146 @@
+{
+  "schema": "cad-agent-design/v1",
+  "partId": "mount_bracket",
+  "engine": "onshape",
+  "template": "l-bracket",
+  "revision": 1,
+  "updatedAt": "2026-12-13T18:34:05.113Z",
+  "parameters": {
+    "partId": "mount_bracket",
+    "baseLengthMm": 60,
+    "uprightHeightMm": 50,
+    "widthMm": 40,
+    "thicknessMm": 6,
+    "holeDiameterMm": 5,
+    "holeEdgeInsetMm": 10,
+    "minClearanceMm": 2,
+    "toleranceMm": 0.05,
+    "volumeTolerancePct": 0.5,
+    "emitMateConnectors": true,
+    "fsVersion": 3149
+  },
+  "analyticalValidation": {
+    "valid": true,
+    "errors": []
+  },
+  "expectedGeometry": {
+    "template": "l-bracket",
+    "partId": "mount_bracket",
+    "expectedSolids": 1,
+    "boundingBoxMm": {
+      "x": 60,
+      "y": 40,
+      "z": 50
+    },
+    "expectedVolumeMm3": 24488.761101961532,
+    "edgeClearanceMm": 7.5,
+    "minClearanceMm": 7.5,
+    "expectedHoleCount": 4,
+    "mateConnectors": [
+      {
+        "name": "MC_BASE_BOTTOM",
+        "originMm": [
+          30,
+          20,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "name": "MC_BASE_TOP",
+        "originMm": [
+          30,
+          20,
+          6
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_UPRIGHT_BACK",
+        "originMm": [
+          0,
+          20,
+          25
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "MC_UPRIGHT_FRONT",
+        "originMm": [
+          6,
+          20,
+          25
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "MC_BASE_HOLE_1",
+        "originMm": [
+          50,
+          10,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "name": "MC_BASE_HOLE_2",
+        "originMm": [
+          50,
+          30,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "name": "MC_UPRIGHT_HOLE_1",
+        "originMm": [
+          0,
+          10,
+          40
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "MC_UPRIGHT_HOLE_2",
+        "originMm": [
+          0,
+          30,
+          40
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

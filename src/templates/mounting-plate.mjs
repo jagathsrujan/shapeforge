@@ -19,6 +19,7 @@ export const DEFAULT_MOUNTING_PLATE_PARAMS = {
   toleranceMm: 0.05,
   volumeTolerancePct: 0.5,
   emitFullReport: true,
+  emitMateConnectors: true,
   fsVersion: DEFAULT_FS_VERSION
 };
 
@@ -43,6 +44,7 @@ export function normalizeMountingPlateParams(raw = {}) {
     params[field] = Number(params[field]);
   }
   params.emitFullReport = Boolean(params.emitFullReport);
+  params.emitMateConnectors = params.emitMateConnectors !== false;
   if (!params.partId) {
     params.partId = `P1-${trimNum(params.widthMm)}-${trimNum(params.heightMm)}-${trimNum(params.thicknessMm)}-${trimNum(params.holeDiameterMm)}-${trimNum(params.holeInsetMm)}`;
   }
@@ -142,7 +144,15 @@ export function computeMountingPlateGeometry(rawParams) {
     expectedSurfaceAreaMm2,
     edgeClearanceMm,
     minClearanceMm: Math.min(edgeClearanceMm, xWebMm, yWebMm),
-    holes
+    holes,
+    mateConnectors: [
+      { name: 'MC_TOP_CENTER', originMm: [p.widthMm / 2, p.heightMm / 2, p.thicknessMm], normal: [0, 0, 1] },
+      { name: 'MC_BOTTOM_CENTER', originMm: [p.widthMm / 2, p.heightMm / 2, 0], normal: [0, 0, -1] },
+      { name: 'MC_HOLE_1', originMm: [p.holeInsetMm, p.holeInsetMm, p.thicknessMm], normal: [0, 0, 1] },
+      { name: 'MC_HOLE_2', originMm: [p.widthMm - p.holeInsetMm, p.holeInsetMm, p.thicknessMm], normal: [0, 0, 1] },
+      { name: 'MC_HOLE_3', originMm: [p.holeInsetMm, p.heightMm - p.holeInsetMm, p.thicknessMm], normal: [0, 0, 1] },
+      { name: 'MC_HOLE_4', originMm: [p.widthMm - p.holeInsetMm, p.heightMm - p.holeInsetMm, p.thicknessMm], normal: [0, 0, 1] }
+    ]
   };
 }
 
@@ -201,6 +211,9 @@ export const parametricMountingPlate = defineFeature(function(context is Context
 
         annotation { "Name" : "Emit Full Legacy PLATE Report", "Default" : ${p.emitFullReport ? 'true' : 'false'} }
         definition.emitFullReport is boolean;
+
+        annotation { "Name" : "Emit Assembly Mate Connectors", "Default" : ${p.emitMateConnectors ? 'true' : 'false'} }
+        definition.emitMateConnectors is boolean;
     }
     {
         const w = definition.width;
@@ -265,6 +278,34 @@ export const parametricMountingPlate = defineFeature(function(context is Context
         // 4. Native Onshape geometry evaluation (zero REST API calls)
         const solidBodies = qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID);
         const solidCount = size(evaluateQuery(context, solidBodies));
+
+        // 4b. Name part, tag with stable cadAgentPart attribute, and emit owned Mate Connectors
+        if (solidCount > 0)
+        {
+            setProperty(context, {
+                "entities" : solidBodies,
+                "propertyType" : PropertyType.NAME,
+                "value" : definition.partId
+            });
+            setAttribute(context, {
+                "entities" : solidBodies,
+                "name" : "cadAgentPart",
+                "attribute" : definition.partId
+            });
+            if (definition.emitMateConnectors)
+            {
+                emitTaggedMateConnector(context, id + "mcTopCenter", definition.partId, "MC_TOP_CENTER",
+                    coordSystem(vector(w / 2, h / 2, t), vector(1, 0, 0), vector(0, 0, 1)), solidBodies);
+                emitTaggedMateConnector(context, id + "mcBottomCenter", definition.partId, "MC_BOTTOM_CENTER",
+                    coordSystem(vector(w / 2, h / 2, 0 * mm), vector(1, 0, 0), vector(0, 0, -1)), solidBodies);
+                for (var i = 0; i < size(holeCenters); i += 1)
+                {
+                    const hc = holeCenters[i];
+                    emitTaggedMateConnector(context, id + ("mcHole" ~ (i + 1)), definition.partId, "MC_HOLE_" ~ (i + 1),
+                        coordSystem(vector(hc[0], hc[1], t), vector(1, 0, 0), vector(0, 0, 1)), solidBodies);
+                }
+            }
+        }
         const bbox = evBox3d(context, {
             "topology" : solidBodies,
             "tight" : true
@@ -378,6 +419,25 @@ export const parametricMountingPlate = defineFeature(function(context is Context
             println(legacy);
         }
     });
+
+function emitTaggedMateConnector(context is Context, mcId is Id, partId is string, mcName is string, cSys is CoordSystem, ownerBody is Query)
+{
+    opMateConnector(context, mcId, {
+        "coordSystem" : cSys,
+        "owner" : ownerBody
+    });
+    const mcBody = qCreatedBy(mcId, EntityType.BODY);
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMC",
+        "attribute" : partId ~ ":" ~ mcName
+    });
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMCOwner",
+        "attribute" : partId
+    });
+}
 
 function joinStrings(items is array, sep is string) returns string
 {

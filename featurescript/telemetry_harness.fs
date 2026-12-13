@@ -127,3 +127,38 @@ function joinTelemetryStrings(items is array, sep is string) returns string
     }
     return out;
 }
+
+/**
+ * Helper to register a part's name, persistent `cadAgentPart` attribute, and
+ * owned Mate Connectors (`cadAgentMC` + `cadAgentMCOwner`) so custom parts plug
+ * directly into `Assembly Mate (Self-Check)` without breaking feature history.
+ */
+export function registerPartAndConnector(context is Context, mcId is Id, partId is string, mcName is string, cSys is CoordSystem, ownerBody is Query)
+{
+    setProperty(context, {
+        "entities" : ownerBody,
+        "propertyType" : PropertyType.NAME,
+        "value" : partId
+    });
+    setAttribute(context, {
+        "entities" : ownerBody,
+        "name" : "cadAgentPart",
+        "attribute" : partId
+    });
+    opMateConnector(context, mcId, {
+        "coordSystem" : cSys,
+        "owner" : ownerBody
+    });
+    const mcBody = qCreatedBy(mcId, EntityType.BODY);
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMC",
+        "attribute" : partId ~ ":" ~ mcName
+    });
+    setAttribute(context, {
+        "entities" : mcBody,
+        "name" : "cadAgentMCOwner",
+        "attribute" : partId
+    });
+}
+

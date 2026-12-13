@@ -1,0 +1,86 @@
+{
+  "schema": "cad-agent-assembly/v1",
+  "assemblyId": "plate-bracket-assembly",
+  "engine": "onshape",
+  "revision": 4,
+  "createdAt": "2026-12-13T18:34:04.996Z",
+  "updatedAt": "2026-12-13T18:38:23.158Z",
+  "historyPolicy": {
+    "separateFeatureStudioPerPart": true,
+    "separateMateFeaturePerJoint": true,
+    "neverOverwriteUnchangedParts": true,
+    "nativeAssemblyTabNote": "FeatureScript executes inside Master Part Studios with owned opMateConnector entities; those connectors transfer directly into Onshape native Assembly tabs for dynamic kinematic simulation or BOMs."
+  },
+  "target": {
+    "documentUrl": "https://cad.onshape.com/documents/cdde36cc965591a76974ed44/w/37945372d3980f1fbeffed52/e/57a64cce496cfd33865a2b6c",
+    "workspaceId": null,
+    "masterPartStudioName": "Part Studio 1",
+    "mateFeatureStudioName": "FS_assembly_mate",
+    "verifyFeatureStudioName": "FS_assembly_verify"
+  },
+  "parts": {
+    "base_plate": {
+      "partId": "base_plate",
+      "template": "mounting-plate",
+      "revision": 1,
+      "grounded": true,
+      "featureStudioName": "FS_base_plate",
+      "relativeDir": "parts/base_plate",
+      "dirty": false,
+      "mateConnectors": [
+        "MC_TOP_CENTER",
+        "MC_BOTTOM_CENTER",
+        "MC_HOLE_1",
+        "MC_HOLE_2",
+        "MC_HOLE_3",
+        "MC_HOLE_4"
+      ],
+      "expectedVolumeMm3": 19607.300918301276,
+      "designSha256": "235cd52b9f46b20dbdc0dcc247c37bd0e9512e32eba732f08a6e10f3551493a0",
+      "modelSha256": "77b18d26cb7157afaa00d2df39619121b1176f0350a1316515d4f020051140c5"
+    },
+    "mount_bracket": {
+      "partId": "mount_bracket",
+      "template": "l-bracket",
+      "revision": 1,
+      "grounded": false,
+      "featureStudioName": "FS_mount_bracket",
+      "relativeDir": "parts/mount_bracket",
+      "dirty": false,
+      "mateConnectors": [
+        "MC_BASE_BOTTOM",
+        "MC_BASE_TOP",
+        "MC_UPRIGHT_BACK",
+        "MC_UPRIGHT_FRONT",
+        "MC_BASE_HOLE_1",
+        "MC_BASE_HOLE_2",
+        "MC_UPRIGHT_HOLE_1",
+        "MC_UPRIGHT_HOLE_2"
+      ],
+      "expectedVolumeMm3": 24488.761101961532,
+      "designSha256": "78d3d31e92d8237074bf1ef15da7ab29922b92e46ee804ac17810c17d024a9a8",
+      "modelSha256": "d1eaeec562816dd335f2e2c034c91ef9c911f77e4c3946ede9b1226952997706"
+    }
+  },
+  "mates": [
+    {
+      "mateId": "plate_to_bracket",
+      "mateType": "FASTENED",
+      "movingPartId": "mount_bracket",
+      "movingConnector": "MC_BASE_BOTTOM",
+      "fixedPartId": "base_plate",
+      "fixedConnector": "MC_TOP_CENTER",
+      "flipZ": true,
+      "rotationDeg": 0,
+      "offsetXMm": 0,
+      "offsetYMm": 0,
+      "offsetZMm": 0,
+      "allowTouch": true,
+      "toleranceMm": 0.05,
+      "fsVersion": 3149,
+      "dirty": false
+    }
+  ],
+  "mateEngineDirty": false,
+  "verifyEngineDirty": false
+}

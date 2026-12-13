@@ -31,6 +31,17 @@ import {
 } from './core/installer.mjs';
 import { discoverEnvironment } from './core/discovery.mjs';
 import { selectOperatorModel, buildBridgeConfig } from './core/model-selector.mjs';
+import { generateAssemblyMateFeatureScript } from './templates/assembly-mate.mjs';
+import { generateAssemblyVerifyFeatureScript } from './templates/assembly-verify.mjs';
+import {
+  initAssembly,
+  addAssemblyPart,
+  patchAssemblyPart,
+  addAssemblyMate,
+  createAssemblyHandoff,
+  validateAssemblyTelemetry,
+  getAssemblyStatus
+} from './core/assembly.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -105,6 +116,14 @@ COMMANDS
   lock <dir> [--owner id]   Acquire browser operator lock (prevents concurrent edits)
   unlock <dir>              Release browser operator lock
   status <dir> [--json]     Inspect CAD-Project status & latest validation result
+  assembly <subcmd> ...     Modular multi-part assembly & history-preserving mating workflow:
+    assembly init <dir> [--name <id>] [--doc-url <url>]
+    assembly add-part <dir> <partId> --template <id> [--params '<json>'] [--grounded]
+    assembly patch-part <dir> <partId> '<json>'
+    assembly add-mate <dir> <mateId> --moving <part:mc> --fixed <part:mc> [--type FASTENED|REVOLUTE|SLIDER|CYLINDRICAL|PLANAR] [--flip-z true|false] [--angle <deg>] [--offset-z <mm>]
+    assembly handoff <dir> [--mode assisted_manual|supervised_browser_operator]
+    assembly validate <dir> (--report "<notices>" | --report-file <path>) [--json]
+    assembly status <dir> [--json]
   discover [--json]         Detect active harness, browsers, and available provider/local model signals
   select-operator           Rank available models by live web-researched cost-per-performance for Execution Layer
     --candidates <file>     JSON file of researched available models (see examples/operator-candidates.sample.json)
@@ -166,6 +185,14 @@ function buildFsLibrary() {
     {
       file: 'custom_part_selfcheck_template.fs',
       content: getTemplate('custom').generateFeatureScript({})
+    },
+    {
+      file: 'assembly_mate_selfcheck.fs',
+      content: generateAssemblyMateFeatureScript({})
+    },
+    {
+      file: 'assembly_verify_selfcheck.fs',
+      content: generateAssemblyVerifyFeatureScript({})
     }
   ];
 
@@ -462,6 +489,96 @@ async function main() {
 
       case 'engines': {
         console.log(JSON.stringify(listEngines(), null, 2));
+        break;
+      }
+
+      case 'assembly': {
+        const sub = positionals[1];
+        const dir = positionals[2];
+        if (!sub || !dir) {
+          throw new Error('Usage: cad-agent assembly <init|add-part|patch-part|add-mate|handoff|validate|status> <dir> ...');
+        }
+        switch (sub) {
+          case 'init': {
+            const res = initAssembly(dir, {
+              name: flags.name || undefined,
+              documentUrl: flags['doc-url'] || null,
+              engine: flags.engine || 'onshape'
+            });
+            if (flags.json) console.log(JSON.stringify(res.manifest, null, 2));
+            else console.log(`ASM_INIT ${res.paths.root} | id=${res.manifest.assemblyId}`);
+            break;
+          }
+          case 'add-part': {
+            const partId = positionals[3];
+            if (!partId) throw new Error('Usage: cad-agent assembly add-part <dir> <partId> --template <id>');
+            const params = flags.params ? JSON.parse(String(flags.params)) : {};
+            const res = addAssemblyPart(dir, partId, {
+              template: flags.template || 'mounting-plate',
+              parameters: params,
+              grounded: Boolean(flags.grounded),
+              featureStudioName: flags['feature-studio'] || null
+            });
+            if (flags.json) console.log(JSON.stringify(res, null, 2));
+            else console.log(`ADDED part=${res.part.partId} fs=${res.part.featureStudioName} grounded=${res.part.grounded} mcs=${res.part.mateConnectors.join(',')}`);
+            break;
+          }
+          case 'patch-part': {
+            const partId = positionals[3];
+            const rawPatch = positionals[4];
+            if (!partId || !rawPatch) throw new Error('Usage: cad-agent assembly patch-part <dir> <partId> \'<json>\'');
+            const res = patchAssemblyPart(dir, partId, JSON.parse(rawPatch));
+            if (flags.json) console.log(JSON.stringify(res, null, 2));
+            else console.log(res.compactToken);
+            break;
+          }
+          case 'add-mate': {
+            const mateId = positionals[3];
+            if (!mateId || !flags.moving || !flags.fixed) {
+              throw new Error('Usage: cad-agent assembly add-mate <dir> <mateId> --moving <part:mc> --fixed <part:mc>');
+            }
+            const res = addAssemblyMate(dir, mateId, {
+              moving: String(flags.moving),
+              fixed: String(flags.fixed),
+              mateType: flags.type || 'FASTENED',
+              flipZ: parseBool(flags['flip-z'], true),
+              rotationDeg: flags.angle !== undefined ? Number(flags.angle) : 0,
+              offsetXMm: flags['offset-x'] !== undefined ? Number(flags['offset-x']) : 0,
+              offsetYMm: flags['offset-y'] !== undefined ? Number(flags['offset-y']) : 0,
+              offsetZMm: flags['offset-z'] !== undefined ? Number(flags['offset-z']) : 0,
+              allowTouch: parseBool(flags['allow-touch'], true)
+            });
+            if (flags.json) console.log(JSON.stringify(res, null, 2));
+            else console.log(`MATED ${mateId}: ${res.mate.movingPartId}:${res.mate.movingConnector} -> ${res.mate.fixedPartId}:${res.mate.fixedConnector} (${res.mate.mateType})`);
+            break;
+          }
+          case 'handoff': {
+            const views = flags.views ? String(flags.views).split(',').map((s) => s.trim()) : ['isometric'];
+            const packet = createAssemblyHandoff(dir, {
+              mode: flags.mode || 'assisted_manual',
+              views
+            });
+            console.log(JSON.stringify(packet, null, 2));
+            break;
+          }
+          case 'validate': {
+            const rawReport = readReportInput(flags);
+            if (!rawReport) throw new Error('Provide --report "<notices>" or --report-file <path>');
+            const res = validateAssemblyTelemetry(dir, rawReport);
+            if (flags.json) console.log(JSON.stringify(res, null, 2));
+            else console.log(res.compactToken);
+            if (!res.passed) process.exitCode = 1;
+            break;
+          }
+          case 'status': {
+            const st = getAssemblyStatus(dir);
+            if (flags.json) console.log(JSON.stringify(st, null, 2));
+            else console.log(`${st.assemblyId} | rev=${st.revision} | parts=${st.partsCount} | mates=${st.matesCount} | dirty=[${st.dirtyParts.join(',')}] | validation=${st.lastValidation}`);
+            break;
+          }
+          default:
+            throw new Error(`Unknown assembly subcommand "${sub}"`);
+        }
         break;
       }
 

@@ -22,6 +22,13 @@ When a user asks you to install or set up `cad-agent-bridge`:
 - **Onshape Free Plan:** Non-commercial use only; all documents are public.
 - **Zero Credential / Bot Bypass:** Users sign in directly in their own browser. Never ask for passwords, never spoof sessions, and never solve or bypass CAPTCHAs/bot challenges.
 
+## Modular Multi-Part Assemblies & History Preservation
+For multi-part assemblies, **never** collapse separate parts into one monolithic FeatureScript. Use `cad-agent assembly`:
+- Author each part in its own directory (`parts/<partId>/`) and its own Feature Studio (`FS_<partId>`) with named owned `opMateConnector` entities (`cadAgentPart`, `cadAgentMC`, `cadAgentMCOwner`).
+- Mate parts using separate downstream `Assembly Mate (Self-Check)` features (`featurescript/assembly_mate_selfcheck.fs`) and audit pairwise clashes with `Assembly Verifier (Self-Check)` (`featurescript/assembly_verify_selfcheck.fs`).
+- When modifying a part, use `cad-agent assembly patch-part` and `cad-agent assembly handoff` so ONLY dirty Feature Studios are updated and untouched parts retain 100% intact Feature Tree history.
+- See `docs/ASSEMBLIES_AND_HISTORY.md` for full details.
+
 ## Mandatory Verification Before Claiming Success
 Before confirming to a user that the setup works, ALWAYS run:
 ```bash
