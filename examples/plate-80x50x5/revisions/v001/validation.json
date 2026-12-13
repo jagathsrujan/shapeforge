@@ -1,0 +1,234 @@
+{
+  "passed": true,
+  "status": "PASS",
+  "compactToken": "PASS",
+  "compactSummary": "PASS",
+  "revision": 1,
+  "template": "mounting-plate",
+  "partId": "P1-80-50-5-5-8",
+  "validatedAt": "2026-12-13T18:09:52.079Z",
+  "tolerances": {
+    "linearMm": 0.05,
+    "volumePct": 0.5,
+    "volumeMm3": 98.0365
+  },
+  "failures": [],
+  "checks": [
+    {
+      "name": "solid_count",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "bbox_x",
+      "expected": 80,
+      "actual": 80,
+      "deltaMm": 0,
+      "toleranceMm": 0.05,
+      "pass": true
+    },
+    {
+      "name": "bbox_y",
+      "expected": 50,
+      "actual": 50,
+      "deltaMm": 0,
+      "toleranceMm": 0.05,
+      "pass": true
+    },
+    {
+      "name": "bbox_z",
+      "expected": 5,
+      "actual": 5,
+      "deltaMm": 0,
+      "toleranceMm": 0.05,
+      "pass": true
+    },
+    {
+      "name": "volume_mm3",
+      "expected": 19607.300918,
+      "actual": 19607.300918,
+      "deltaMm3": 0,
+      "toleranceMm3": 98.036505,
+      "pass": true
+    },
+    {
+      "name": "hole_count",
+      "expected": 4,
+      "actual": 4,
+      "pass": true
+    },
+    {
+      "name": "hole_1",
+      "actual": {
+        "index": 1,
+        "xMm": 8,
+        "yMm": 8,
+        "diameterMm": 5.000000000000001,
+        "depthMm": 5
+      },
+      "matchedExpected": {
+        "xMm": 8,
+        "yMm": 8,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      "posErrorMm": 0,
+      "diameterErrorMm": 0,
+      "depthErrorMm": 0,
+      "pass": true
+    },
+    {
+      "name": "hole_2",
+      "actual": {
+        "index": 2,
+        "xMm": 72.00000000000001,
+        "yMm": 8,
+        "diameterMm": 5.000000000000004,
+        "depthMm": 5
+      },
+      "matchedExpected": {
+        "xMm": 72,
+        "yMm": 8,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      "posErrorMm": 0,
+      "diameterErrorMm": 0,
+      "depthErrorMm": 0,
+      "pass": true
+    },
+    {
+      "name": "hole_3",
+      "actual": {
+        "index": 3,
+        "xMm": 8,
+        "yMm": 42,
+        "diameterMm": 5.000000000000001,
+        "depthMm": 5
+      },
+      "matchedExpected": {
+        "xMm": 8,
+        "yMm": 42,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      "posErrorMm": 0,
+      "diameterErrorMm": 0,
+      "depthErrorMm": 0,
+      "pass": true
+    },
+    {
+      "name": "hole_4",
+      "actual": {
+        "index": 4,
+        "xMm": 72.00000000000001,
+        "yMm": 42,
+        "diameterMm": 5.000000000000004,
+        "depthMm": 5
+      },
+      "matchedExpected": {
+        "xMm": 72,
+        "yMm": 42,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      "posErrorMm": 0,
+      "diameterErrorMm": 0,
+      "depthErrorMm": 0,
+      "pass": true
+    }
+  ],
+  "expected": {
+    "template": "mounting-plate",
+    "partId": "P1-80-50-5-5-8",
+    "expectedSolids": 1,
+    "boundingBoxMm": {
+      "x": 80,
+      "y": 50,
+      "z": 5
+    },
+    "grossVolumeMm3": 20000,
+    "expectedVolumeMm3": 19607.300918301276,
+    "expectedSurfaceAreaMm2": 9457.07963267949,
+    "edgeClearanceMm": 5.5,
+    "minClearanceMm": 5.5,
+    "holes": [
+      {
+        "xMm": 8,
+        "yMm": 8,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      {
+        "xMm": 72,
+        "yMm": 8,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      {
+        "xMm": 8,
+        "yMm": 42,
+        "diameterMm": 5,
+        "depthMm": 5
+      },
+      {
+        "xMm": 72,
+        "yMm": 42,
+        "diameterMm": 5,
+        "depthMm": 5
+      }
+    ]
+  },
+  "measured": {
+    "format": "combined",
+    "template": "mounting-plate",
+    "partId": "P1-80-50-5-5-8",
+    "selfCheckStatus": "PASS",
+    "solids": 1,
+    "boundingBoxMm": {
+      "x": 80,
+      "y": 50,
+      "z": 5
+    },
+    "volumeMm3": 19607.300918301276,
+    "surfaceAreaMm2": 9457.079632679488,
+    "holeCount": 4,
+    "holes": [
+      {
+        "index": 1,
+        "xMm": 8,
+        "yMm": 8,
+        "diameterMm": 5.000000000000001,
+        "depthMm": 5
+      },
+      {
+        "index": 2,
+        "xMm": 72.00000000000001,
+        "yMm": 8,
+        "diameterMm": 5.000000000000004,
+        "depthMm": 5
+      },
+      {
+        "index": 3,
+        "xMm": 8,
+        "yMm": 42,
+        "diameterMm": 5.000000000000001,
+        "depthMm": 5
+      },
+      {
+        "index": 4,
+        "xMm": 72.00000000000001,
+        "yMm": 42,
+        "diameterMm": 5.000000000000004,
+        "depthMm": 5
+      }
+    ],
+    "issues": [],
+    "rawLine": "CADREPORT|v1|mounting-plate|P1-80-50-5-5-8|PASS|solids=1|box=80x50x5|vol=19607.300918301276|area=9457.079632679488|holes=4|issues=NONE",
+    "rawLines": [
+      "CADREPORT|v1|mounting-plate|P1-80-50-5-5-8|PASS|solids=1|box=80x50x5|vol=19607.300918301276|area=9457.079632679488|holes=4|issues=NONE",
+      "PLATE|P1-80-50-5-5-8|1|80|50|5|19607.300918301276|4|8|8|5.000000000000001|5|72.00000000000001|8|5.000000000000004|5|8|42|5.000000000000001|5|72.00000000000001|42|5.000000000000004|5|END"
+    ]
+  }
+}

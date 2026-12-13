@@ -1,0 +1,13 @@
+{
+  "revision": 1,
+  "status": "PASS",
+  "compactToken": "PASS",
+  "solids": 1,
+  "errors": 0,
+  "warnings": 0,
+  "escalateToEngineer": false,
+  "repeatedFailureDetected": false,
+  "measurements": "measurements.json",
+  "validation": "validation.json",
+  "views": []
+}

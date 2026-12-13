@@ -1,0 +1,21 @@
+{
+  "template": "mounting-plate",
+  "material": "aluminum_6061",
+  "objective": "min_volume",
+  "topN": 10,
+  "baseParameters": {
+    "minEdgeClearanceMm": 1.5,
+    "minHoleSpacingMm": 2.0
+  },
+  "grid": {
+    "widthMm": { "min": 60, "max": 105, "step": 5 },
+    "heightMm": { "min": 40, "max": 60, "step": 5 },
+    "thicknessMm": [3, 4, 5, 6],
+    "holeDiameterMm": [4, 5, 6],
+    "holeInsetMm": [6, 8, 10]
+  },
+  "constraints": {
+    "minClearanceMm": 3.0,
+    "maxMassGrams": 75.0
+  }
+}

@@ -1,0 +1,16 @@
+---
+description: cad-agent-bridge rules for zero-API-quota Onshape FeatureScript agentic CAD and deterministic validation
+globs:
+  - "CAD-Project/**"
+  - "featurescript/**"
+  - "src/**"
+alwaysApply: false
+---
+
+# cad-agent-bridge (Cursor Rule)
+
+- Keep engineering reasoning separate from deterministic validation: run `node src/cli.mjs` for parameter validation, parameter-only diffs (`patch`), 1,000+ candidate sweeps (`sweep`), and Onshape telemetry verification (`validate` / `record-result`).
+- Always generate self-checking FeatureScript that sets `setFeatureComputedParameter(context, id, { "name" : "validationStatus", "value" : ... })` and prints `CADREPORT|v1|...`.
+- Use compact revisioned handoffs (`CAD-Project/execution.json`) between Engineer and Operator roles.
+- Default to `assisted_manual` handoff mode; remind the user of Onshape Terms of Use (Section 4) and Free-plan public/non-commercial limits before any browser workflow.
+- Run `npm test` before confirming changes work.

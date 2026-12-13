@@ -1,0 +1,28 @@
+{
+  "protocol": "cad-agent-handoff/v1",
+  "revision": 1,
+  "action": "create_feature_studio",
+  "mode": "assisted_manual",
+  "source": "model.fs",
+  "verify": true,
+  "views": [
+    "isometric"
+  ],
+  "operatorReasoning": "low",
+  "createdAt": "2026-12-13T18:09:52.021Z",
+  "target": {
+    "documentUrl": "https://cad.onshape.com/documents/f0d5cfeaa53d1f4dd75525be/w/6ef76d149fd59570243fd9b0/e/b6ad7bd55824dec83067c22b",
+    "workspaceId": null,
+    "featureStudioName": "Feature Studio 1",
+    "partStudioName": "Part Studio 1"
+  },
+  "safeguards": {
+    "verifyTargetBeforeEdit": true,
+    "requireRegenerationComplete": true,
+    "forbidOperatorDimensionEdits": true,
+    "preserveFullErrorsAndWarnings": true,
+    "maxConsecutiveIdenticalFailures": 2,
+    "designSha256": "5a2f77b36aaa2103d15478971765efbb570c43bb36253faa01fc9cd07153df69",
+    "modelSha256": "387bf28a8aed97e9d089f980ef619130c5755ec59ace8a1d68724d3b3f0d79a9"
+  }
+}

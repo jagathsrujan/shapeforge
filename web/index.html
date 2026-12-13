@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cad-agent-bridge — Offline Parametric CAD & Telemetry Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">CB</div>
+      <div>
+        <h1>cad-agent-bridge</h1>
+        <p class="subtitle">Offline Parametric Preview, Self-Checking FeatureScript Generator & Telemetry Validator</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge badge-ok">0 Onshape API Calls</span>
+      <span class="badge badge-info">0 External Dependencies</span>
+      <span id="paramStatusBadge" class="badge badge-ok">PARAMS VALID</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left panel: Template & Parameters -->
+    <section class="card controls-panel">
+      <div class="card-header">
+        <h2>Design Parameters</h2>
+        <select id="templateSelect" aria-label="CAD Template">
+          <option value="mounting-plate">4-Hole Mounting Plate</option>
+          <option value="l-bracket">L-Bracket (4-Hole)</option>
+          <option value="enclosure-box">Enclosure Box</option>
+        </select>
+      </div>
+
+      <div id="paramControls" class="param-grid"></div>
+
+      <div class="material-row">
+        <label for="materialSelect">Material Density</label>
+        <select id="materialSelect">
+          <option value="2.7">Aluminum 6061 (2.70 g/cm³)</option>
+          <option value="1.24">PLA 3D Print (1.24 g/cm³)</option>
+          <option value="7.87">Steel 1018 (7.87 g/cm³)</option>
+          <option value="4.43">Titanium Ti-6Al-4V (4.43 g/cm³)</option>
+        </select>
+      </div>
+
+      <div id="paramErrors" class="alert-box hidden"></div>
+
+      <div class="metrics-grid" id="metricsGrid"></div>
+
+      <div class="actions-row">
+        <button id="resetBtn" class="btn btn-secondary">Reset Verified Defaults</button>
+        <button id="copyPatchBtn" class="btn btn-secondary">Copy Patch JSON</button>
+        <button id="runSweepBtn" class="btn btn-primary">Run 1,000-Candidate Local Sweep</button>
+      </div>
+    </section>
+
+    <!-- Center/Right: Live CAD Blueprint + FeatureScript + Telemetry Validator -->
+    <section class="workspace-col">
+      <div class="card preview-card">
+        <div class="card-header">
+          <h2>Orthographic & Isometric Preview</h2>
+          <span id="partIdLabel" class="mono-pill">P1-80-50-5-5-8</span>
+        </div>
+        <div class="canvas-wrap">
+          <svg id="cadSvg" viewBox="0 0 760 320" role="img" aria-label="Parametric CAD preview"></svg>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>Onshape Telemetry Validator</h2>
+            <button id="loadSampleReportBtn" class="btn btn-small btn-secondary">Load Verified Sample</button>
+          </div>
+          <p class="hint">Paste Onshape FeatureScript Notices output (<code>CADREPORT|v1|...</code> or <code>PLATE|...|END</code>):</p>
+          <textarea id="telemetryInput" rows="4" spellcheck="false" placeholder="PLATE|P1-80-50-5-5-8|1|80|50|5|19607.300918301276|4|..."></textarea>
+          <div class="actions-row compact">
+            <button id="validateTelemetryBtn" class="btn btn-primary">Validate Locally</button>
+            <span id="compactTokenOut" class="mono-pill">Awaiting report</span>
+            <span id="tokenSavingsOut" class="muted"></span>
+          </div>
+          <div id="validationDetails" class="validation-details"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Local Sweep Results (0 API / 0 LLM Tokens)</h2>
+            <span id="sweepSummary" class="muted">Click "Run 1,000-Candidate Local Sweep"</span>
+          </div>
+          <div class="table-wrap">
+            <table id="sweepTable">
+              <thead>
+                <tr>
+                  <th>Part ID</th>
+                  <th>Volume (mm³)</th>
+                  <th>Mass (g)</th>
+                  <th>Min Clear (mm)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" class="muted center">No sweep executed yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Self-Checking FeatureScript (with <code>setFeatureComputedParameter</code>)</h2>
+          <div class="actions-row compact">
+            <button id="copyFsBtn" class="btn btn-primary btn-small">Copy FeatureScript</button>
+            <button id="downloadFsBtn" class="btn btn-secondary btn-small">Download .fs</button>
+          </div>
+        </div>
+        <pre id="fsOutput" class="code-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>Notice:</strong> Local modeling, sweeping, and validation consume <strong>0 Onshape API calls</strong> and <strong>0 LLM tokens</strong>.
+    When transferring generated FeatureScript into Onshape, default to manual paste/commit in Feature Studio.
+    Onshape Terms of Use (Section 4) prohibit unauthorized automated browser access, and Onshape Free plans are restricted to non-commercial use with public documents.
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

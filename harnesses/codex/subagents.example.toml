@@ -1,0 +1,16 @@
+# Example OpenAI Codex two-agent configuration for cad-agent-bridge
+# Adapt keys to match your active Codex CLI / app subagent config syntax.
+
+[agents.cad_engineer]
+description = "Chief CAD Engineer: requirements, math, FeatureScript authoring, visual inspection, redesign."
+model = "gpt-6.3-astra"
+reasoning_effort = "high"
+instructions_file = "prompts/ENGINEER_AGENT_PROMPT.md"
+
+[agents.cad_operator]
+description = "CAD Operator: supervised Onshape browser execution, commit/regeneration verification, telemetry & screenshot capture."
+model = "gpt-6.1-terra"
+fallback_model = "gpt-6.1-sol"
+reasoning_effort = "low"
+escalate_reasoning_effort = "medium"
+instructions_file = "prompts/OPERATOR_AGENT_PROMPT.md"
