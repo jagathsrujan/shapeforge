@@ -1,0 +1,429 @@
+{
+  "benchmarkId": "assembly-01-pillow-block-5part",
+  "armA": {
+    "lead": {
+      "label": "Arm A Lead (FreeCAD)",
+      "conversationId": "5ef20a85-a5ee-4fbf-8d60-fbf241f7c6dd",
+      "turns": 26,
+      "models": {
+        "gemini-4-neon-xhigh": 26
+      },
+      "freshInputTokens": 112057,
+      "cacheReadTokens": 1858687,
+      "outputTokens": 45699,
+      "freshPlusOutputTokens": 157756,
+      "toolCallsTotal": 41,
+      "toolCallsByName": {
+        "read_file": 17,
+        "run_command": 7,
+        "call_mcp_tool": 7,
+        "invoke_subagent": 5,
+        "edit_file": 3,
+        "write_file": 1,
+        "send_message": 1
+      },
+      "systemErrors": 0,
+      "startUtc": "2026-12-14T06:19:47+00:00",
+      "endUtc": "2026-12-14T06:29:17+00:00",
+      "elapsedSeconds": 570.0
+    },
+    "partsParallel": {
+      "agentCount": 5,
+      "turns": 31,
+      "models": {
+        "gemini-4-neon-xhigh": 31
+      },
+      "freshInputTokens": 258294,
+      "cacheReadTokens": 1069910,
+      "outputTokens": 96753,
+      "freshPlusOutputTokens": 355047,
+      "toolCallsTotal": 29,
+      "toolCallsByName": {
+        "call_mcp_tool": 9,
+        "read_file": 8,
+        "send_message": 6,
+        "write_file": 5,
+        "edit_file": 1
+      },
+      "systemErrors": 0,
+      "sumSerialSeconds": 746.0,
+      "parallelWallSeconds": 258.0
+    },
+    "partsDetail": [
+      {
+        "label": "A: base_plate",
+        "conversationId": "960ba162-6ebf-4493-b712-4c9d264e36a0",
+        "turns": 5,
+        "models": {
+          "gemini-4-neon-xhigh": 5
+        },
+        "freshInputTokens": 43718,
+        "cacheReadTokens": 136958,
+        "outputTokens": 11311,
+        "freshPlusOutputTokens": 55029,
+        "toolCallsTotal": 5,
+        "toolCallsByName": {
+          "read_file": 2,
+          "write_file": 1,
+          "call_mcp_tool": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:21:46+00:00",
+        "endUtc": "2026-12-14T06:23:14+00:00",
+        "elapsedSeconds": 88.0
+      },
+      {
+        "label": "A: left_pillow_block",
+        "conversationId": "5af780c2-89a5-4100-ad6c-b44b90eaa442",
+        "turns": 6,
+        "models": {
+          "gemini-4-neon-xhigh": 6
+        },
+        "freshInputTokens": 55435,
+        "cacheReadTokens": 205029,
+        "outputTokens": 23524,
+        "freshPlusOutputTokens": 78959,
+        "toolCallsTotal": 5,
+        "toolCallsByName": {
+          "call_mcp_tool": 2,
+          "read_file": 1,
+          "write_file": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:21:46+00:00",
+        "endUtc": "2026-12-14T06:24:47+00:00",
+        "elapsedSeconds": 181.0
+      },
+      {
+        "label": "A: right_pillow_block",
+        "conversationId": "7d75b936-4419-4161-a6b3-aaf080b400f3",
+        "turns": 10,
+        "models": {
+          "gemini-4-neon-xhigh": 10
+        },
+        "freshInputTokens": 68677,
+        "cacheReadTokens": 453451,
+        "outputTokens": 34323,
+        "freshPlusOutputTokens": 103000,
+        "toolCallsTotal": 10,
+        "toolCallsByName": {
+          "call_mcp_tool": 4,
+          "read_file": 2,
+          "send_message": 2,
+          "write_file": 1,
+          "edit_file": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:21:46+00:00",
+        "endUtc": "2026-12-14T06:26:04+00:00",
+        "elapsedSeconds": 258.0
+      },
+      {
+        "label": "A: drive_shaft",
+        "conversationId": "06d36e6f-a9f7-4653-bbca-bcb63cb2cb64",
+        "turns": 5,
+        "models": {
+          "gemini-4-neon-xhigh": 5
+        },
+        "freshInputTokens": 46883,
+        "cacheReadTokens": 140530,
+        "outputTokens": 15145,
+        "freshPlusOutputTokens": 62028,
+        "toolCallsTotal": 5,
+        "toolCallsByName": {
+          "read_file": 2,
+          "write_file": 1,
+          "call_mcp_tool": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:21:46+00:00",
+        "endUtc": "2026-12-14T06:23:53+00:00",
+        "elapsedSeconds": 127.0
+      },
+      {
+        "label": "A: hub_collar",
+        "conversationId": "8836c7c0-52a1-418d-872d-8a1ae99fd72e",
+        "turns": 5,
+        "models": {
+          "gemini-4-neon-xhigh": 5
+        },
+        "freshInputTokens": 43581,
+        "cacheReadTokens": 133942,
+        "outputTokens": 12450,
+        "freshPlusOutputTokens": 56031,
+        "toolCallsTotal": 4,
+        "toolCallsByName": {
+          "read_file": 1,
+          "write_file": 1,
+          "call_mcp_tool": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:21:46+00:00",
+        "endUtc": "2026-12-14T06:23:18+00:00",
+        "elapsedSeconds": 92.0
+      }
+    ],
+    "combinedAllAgents": {
+      "agentCount": 6,
+      "turns": 57,
+      "models": {
+        "gemini-4-neon-xhigh": 57
+      },
+      "freshInputTokens": 370351,
+      "cacheReadTokens": 2928597,
+      "outputTokens": 142452,
+      "freshPlusOutputTokens": 512803,
+      "toolCallsTotal": 70,
+      "toolCallsByName": {
+        "read_file": 25,
+        "call_mcp_tool": 16,
+        "run_command": 7,
+        "send_message": 7,
+        "write_file": 6,
+        "invoke_subagent": 5,
+        "edit_file": 4
+      },
+      "systemErrors": 0,
+      "sumSerialSeconds": 1316.0,
+      "parallelWallSeconds": 570.0
+    }
+  },
+  "armB": {
+    "lead": {
+      "label": "Arm B Lead (ShapeForge)",
+      "conversationId": "fe9b3b5b-711e-4365-aa2c-cc292898909f",
+      "turns": 26,
+      "models": {
+        "gemini-4-neon-xhigh": 26
+      },
+      "freshInputTokens": 145082,
+      "cacheReadTokens": 2113306,
+      "outputTokens": 44241,
+      "freshPlusOutputTokens": 189323,
+      "toolCallsTotal": 49,
+      "toolCallsByName": {
+        "read_file": 16,
+        "update_focus": 10,
+        "run_command": 7,
+        "invoke_subagent": 6,
+        "update_steps": 5,
+        "send_message": 4,
+        "write_file": 1
+      },
+      "systemErrors": 0,
+      "startUtc": "2026-12-14T06:19:47+00:00",
+      "endUtc": "2026-12-14T06:44:58+00:00",
+      "elapsedSeconds": 1511.0
+    },
+    "partsParallel": {
+      "agentCount": 5,
+      "turns": 25,
+      "models": {
+        "gemini-4-neon-xhigh": 25
+      },
+      "freshInputTokens": 230220,
+      "cacheReadTokens": 958134,
+      "outputTokens": 116799,
+      "freshPlusOutputTokens": 347019,
+      "toolCallsTotal": 26,
+      "toolCallsByName": {
+        "read_file": 15,
+        "write_file": 5,
+        "send_message": 5,
+        "run_command": 1
+      },
+      "systemErrors": 0,
+      "sumSerialSeconds": 813.0,
+      "parallelWallSeconds": 174.0
+    },
+    "partsDetail": [
+      {
+        "label": "B: base_plate",
+        "conversationId": "11312cd2-4ac2-4575-9d86-1619cf634d12",
+        "turns": 5,
+        "models": {
+          "gemini-4-neon-xhigh": 5
+        },
+        "freshInputTokens": 60187,
+        "cacheReadTokens": 175338,
+        "outputTokens": 22842,
+        "freshPlusOutputTokens": 83029,
+        "toolCallsTotal": 5,
+        "toolCallsByName": {
+          "read_file": 3,
+          "write_file": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:22:03+00:00",
+        "endUtc": "2026-12-14T06:24:41+00:00",
+        "elapsedSeconds": 158.0
+      },
+      {
+        "label": "B: left_pillow_block",
+        "conversationId": "8b581de6-6359-44ee-91f1-329b4af76f4f",
+        "turns": 5,
+        "models": {
+          "gemini-4-neon-xhigh": 5
+        },
+        "freshInputTokens": 64002,
+        "cacheReadTokens": 178304,
+        "outputTokens": 24792,
+        "freshPlusOutputTokens": 88794,
+        "toolCallsTotal": 6,
+        "toolCallsByName": {
+          "read_file": 3,
+          "write_file": 1,
+          "run_command": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:22:03+00:00",
+        "endUtc": "2026-12-14T06:24:51+00:00",
+        "elapsedSeconds": 168.0
+      },
+      {
+        "label": "B: right_pillow_block",
+        "conversationId": "9d7495a5-aa01-4089-9390-bd99e8d8237c",
+        "turns": 5,
+        "models": {
+          "gemini-4-neon-xhigh": 5
+        },
+        "freshInputTokens": 36416,
+        "cacheReadTokens": 204529,
+        "outputTokens": 24433,
+        "freshPlusOutputTokens": 60849,
+        "toolCallsTotal": 5,
+        "toolCallsByName": {
+          "read_file": 3,
+          "write_file": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:22:03+00:00",
+        "endUtc": "2026-12-14T06:24:57+00:00",
+        "elapsedSeconds": 174.0
+      },
+      {
+        "label": "B: drive_shaft",
+        "conversationId": "a308b3d1-38c0-4e34-be2a-28bf6cbdc00a",
+        "turns": 5,
+        "models": {
+          "gemini-4-neon-xhigh": 5
+        },
+        "freshInputTokens": 34564,
+        "cacheReadTokens": 202557,
+        "outputTokens": 23153,
+        "freshPlusOutputTokens": 57717,
+        "toolCallsTotal": 5,
+        "toolCallsByName": {
+          "read_file": 3,
+          "write_file": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:22:03+00:00",
+        "endUtc": "2026-12-14T06:24:45+00:00",
+        "elapsedSeconds": 162.0
+      },
+      {
+        "label": "B: hub_collar",
+        "conversationId": "8e1b318d-171c-4285-beed-7d250c6a968a",
+        "turns": 5,
+        "models": {
+          "gemini-4-neon-xhigh": 5
+        },
+        "freshInputTokens": 35051,
+        "cacheReadTokens": 197406,
+        "outputTokens": 21579,
+        "freshPlusOutputTokens": 56630,
+        "toolCallsTotal": 5,
+        "toolCallsByName": {
+          "read_file": 3,
+          "write_file": 1,
+          "send_message": 1
+        },
+        "systemErrors": 0,
+        "startUtc": "2026-12-14T06:22:03+00:00",
+        "endUtc": "2026-12-14T06:24:34+00:00",
+        "elapsedSeconds": 151.0
+      }
+    ],
+    "engineerTierCombined": {
+      "agentCount": 6,
+      "turns": 51,
+      "models": {
+        "gemini-4-neon-xhigh": 51
+      },
+      "freshInputTokens": 375302,
+      "cacheReadTokens": 3071440,
+      "outputTokens": 161040,
+      "freshPlusOutputTokens": 536342,
+      "toolCallsTotal": 75,
+      "toolCallsByName": {
+        "read_file": 31,
+        "update_focus": 10,
+        "send_message": 9,
+        "run_command": 8,
+        "invoke_subagent": 6,
+        "write_file": 6,
+        "update_steps": 5
+      },
+      "systemErrors": 0,
+      "sumSerialSeconds": 2324.0,
+      "parallelWallSeconds": 1511.0
+    },
+    "operatorFlash": {
+      "label": "B: Flash Browser Operator",
+      "conversationId": "35e9f7cc-7376-40fb-9958-034223711973",
+      "turns": 36,
+      "models": {
+        "gemini-4-hydrogen-tiered-high": 36
+      },
+      "freshInputTokens": 283351,
+      "cacheReadTokens": 2614965,
+      "outputTokens": 88906,
+      "freshPlusOutputTokens": 372257,
+      "toolCallsTotal": 52,
+      "toolCallsByName": {
+        "read_file": 25,
+        "webview_browser": 24,
+        "send_message": 3
+      },
+      "systemErrors": 0,
+      "startUtc": "2026-12-14T06:26:17+00:00",
+      "endUtc": "2026-12-14T06:43:54+00:00",
+      "elapsedSeconds": 1057.0
+    },
+    "combinedAllAgents": {
+      "agentCount": 7,
+      "turns": 87,
+      "models": {
+        "gemini-4-neon-xhigh": 51,
+        "gemini-4-hydrogen-tiered-high": 36
+      },
+      "freshInputTokens": 658653,
+      "cacheReadTokens": 5686405,
+      "outputTokens": 249946,
+      "freshPlusOutputTokens": 908599,
+      "toolCallsTotal": 127,
+      "toolCallsByName": {
+        "read_file": 56,
+        "webview_browser": 24,
+        "send_message": 12,
+        "update_focus": 10,
+        "run_command": 8,
+        "invoke_subagent": 6,
+        "write_file": 6,
+        "update_steps": 5
+      },
+      "systemErrors": 0,
+      "sumSerialSeconds": 3381.0,
+      "parallelWallSeconds": 1511.0
+    }
+  }
+}

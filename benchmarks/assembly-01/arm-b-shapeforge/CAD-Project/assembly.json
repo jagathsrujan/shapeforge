@@ -1,0 +1,25 @@
+{
+  "schema": "shapeforge-assembly/v1",
+  "assemblyId": "pillow-block-assembly",
+  "engine": "onshape",
+  "revision": 1,
+  "createdAt": "2026-12-14T06:20:46.441Z",
+  "updatedAt": "2026-12-14T06:20:46.442Z",
+  "historyPolicy": {
+    "separateFeatureStudioPerPart": true,
+    "separateMateFeaturePerJoint": true,
+    "neverOverwriteUnchangedParts": true,
+    "nativeAssemblyTabNote": "FeatureScript executes inside Master Part Studios with owned opMateConnector entities; those connectors transfer directly into Onshape native Assembly tabs for dynamic kinematic simulation or BOMs."
+  },
+  "target": {
+    "documentUrl": null,
+    "workspaceId": null,
+    "masterPartStudioName": "Part Studio 1",
+    "mateFeatureStudioName": "FS_assembly_mate",
+    "verifyFeatureStudioName": "FS_assembly_verify"
+  },
+  "parts": {},
+  "mates": [],
+  "mateEngineDirty": true,
+  "verifyEngineDirty": true
+}

@@ -1,0 +1,124 @@
+{
+  "benchmarkId": "assembly-01-pillow-block-5part",
+  "arm": "arm-b-shapeforge",
+  "assemblyName": "pillow-block-assembly",
+  "cadSystem": "ShapeForge + Onshape (FeatureScript 3149)",
+  "onshapeDocumentName": "shapeforge-bench-assembly-01",
+  "onshapeDocumentUrl": "https://cad.onshape.com/documents/2dffe9d47ffc85bc3a8764a6/w/af8438c7b07174a281eab6d2/e/c87be33eb3d83820b25f653c",
+  "onshapeApiCalls": 0,
+  "featureStudiosUntouchedInPhase2": true,
+  "compileRetries": 0,
+  "regenRetries": 0,
+  "subagents": {
+    "armLead": "fe9b3b5b-711e-4365-aa2c-cc292898909f",
+    "parallelPartEngineers": {
+      "base_plate": "11312cd2-4ac2-4575-9d86-1619cf634d12",
+      "left_pillow_block": "8b581de6-6359-44ee-91f1-329b4af76f4f",
+      "right_pillow_block": "9d7495a5-aa01-4089-9390-bd99e8d8237c",
+      "drive_shaft": "a308b3d1-38c0-4e34-be2a-28bf6cbdc00a",
+      "hub_collar": "8e1b318d-171c-4285-beed-7d250c6a968a"
+    },
+    "flashBrowserOperator": "35e9f7cc-7376-40fb-9958-034223711973"
+  },
+  "featureStudios": [
+    { "tabName": "FS_base_plate", "compileErrors": 0, "compileWarnings": 0 },
+    { "tabName": "FS_left_pillow_block", "compileErrors": 0, "compileWarnings": 0 },
+    { "tabName": "FS_right_pillow_block", "compileErrors": 0, "compileWarnings": 0 },
+    { "tabName": "FS_drive_shaft", "compileErrors": 0, "compileWarnings": 0 },
+    { "tabName": "FS_hub_collar", "compileErrors": 0, "compileWarnings": 0 },
+    { "tabName": "FS_assembly_mate", "compileErrors": 0, "compileWarnings": 0 },
+    { "tabName": "FS_assembly_verify", "compileErrors": 0, "compileWarnings": 0 }
+  ],
+  "rev1": {
+    "baseThicknessMm": 8.0,
+    "status": "PASS",
+    "parts": 5,
+    "globalBoxMm": [120.0, 80.0, 64.0],
+    "totalVolumeMm3": 200094.84330716074,
+    "interferePairs": 0,
+    "touchPairs": 5,
+    "perPartVolumesMm3": {
+      "base_plate": 65591.36293856405,
+      "left_pillow_block": 40906.83216986588,
+      "right_pillow_block": 42226.30107687438,
+      "drive_shaft": 32087.736180487598,
+      "hub_collar": 19282.61094136876
+    },
+    "perPartAreasMm2": {
+      "base_plate": 21672.60165573643,
+      "left_pillow_block": 9728.593034203168,
+      "right_pillow_block": 10256.380601348728,
+      "drive_shaft": 7865.801178641298,
+      "hub_collar": 8143.841717912683
+    },
+    "verbatimReports": [
+      "CADREPORT|v1|assembly-part|base_plate|PASS|solids=1|box=120x80x8|vol=65591.36293856405|area=21672.60165573643|issues=NONE",
+      "CADREPORT|v1|assembly-part|left_pillow_block|PASS|solids=1|box=24x56x52.00000000000001|vol=40906.83216986588|area=9728.593034203168|issues=NONE",
+      "CADREPORT|v1|assembly-part|right_pillow_block|PASS|solids=1|box=28x56x52.00000000000001|vol=42226.30107687438|area=10256.380601348728|issues=NONE",
+      "CADREPORT|v1|assembly-part|drive_shaft|PASS|solids=1|box=22x22x116|vol=32087.736180487598|area=7865.801178641298|issues=NONE",
+      "CADREPORT|v1|assembly-part|hub_collar|PASS|solids=1|box=44x44x20|vol=19282.61094136876|area=8143.841717912683|issues=NONE",
+      "ASMREPORT|v1|mate|mate_left_block|PASS|type=FASTENED|moving=left_pillow_block|fixed=base_plate|errMm=0|clash=TOUCH|issues=NONE",
+      "ASMREPORT|v1|mate|mate_right_block|PASS|type=FASTENED|moving=right_pillow_block|fixed=base_plate|errMm=0|clash=TOUCH|issues=NONE",
+      "ASMREPORT|v1|mate|mate_shaft|PASS|type=REVOLUTE|moving=drive_shaft|fixed=left_pillow_block|errMm=0|clash=TOUCH|issues=NONE",
+      "ASMREPORT|v1|mate|mate_hub|PASS|type=FASTENED|moving=hub_collar|fixed=drive_shaft|errMm=0|clash=TOUCH|issues=NONE",
+      "ASMREPORT|v1|summary|pillow-block-assembly|PASS|parts=5|box=120x80x64|vol=200094.84330716074|interferePairs=0|touchPairs=5|issues=NONE"
+    ],
+    "screenshots": {
+      "iso": "benchmarks/assembly-01/arm-b-shapeforge/rev1_iso.png",
+      "front": "benchmarks/assembly-01/arm-b-shapeforge/rev1_front.png",
+      "top": "benchmarks/assembly-01/arm-b-shapeforge/rev1_top.png"
+    }
+  },
+  "rev2Eco": {
+    "editedPartOnly": "base_plate",
+    "baseThicknessMm": 12.0,
+    "phase2BrowserTurns": 1,
+    "phase2DurationSecondsApprox": 26,
+    "status": "PASS",
+    "parts": 5,
+    "globalBoxMm": [120.0, 80.0, 68.0],
+    "zCascadeDeltaMm": 4.0,
+    "totalVolumeMm3": 232890.52477644267,
+    "volumeDeltaMm3": 32795.68146928193,
+    "interferePairs": 0,
+    "touchPairs": 5,
+    "perPartVolumesMm3": {
+      "base_plate": 98387.0444078461,
+      "left_pillow_block": 40906.83216986588,
+      "right_pillow_block": 42226.301076874384,
+      "drive_shaft": 32087.73618048759,
+      "hub_collar": 19282.61094136876
+    },
+    "perPartAreasMm2": {
+      "base_plate": 24309.982116284136,
+      "left_pillow_block": 9728.593034203168,
+      "right_pillow_block": 10256.380601348728,
+      "drive_shaft": 7865.801178641298,
+      "hub_collar": 8143.841717912683
+    },
+    "verbatimReports": [
+      "CADREPORT|v1|assembly-part|base_plate|PASS|solids=1|box=120x80x12|vol=98387.0444078461|area=24309.982116284136|issues=NONE",
+      "CADREPORT|v1|assembly-part|left_pillow_block|PASS|solids=1|box=24x56x52.00000000000001|vol=40906.83216986588|area=9728.593034203168|issues=NONE",
+      "CADREPORT|v1|assembly-part|right_pillow_block|PASS|solids=1|box=28x56x52.00000000000001|vol=42226.301076874384|area=10256.380601348728|issues=NONE",
+      "CADREPORT|v1|assembly-part|drive_shaft|PASS|solids=1|box=22x22x116|vol=32087.73618048759|area=7865.801178641298|issues=NONE",
+      "CADREPORT|v1|assembly-part|hub_collar|PASS|solids=1|box=44x44x20|vol=19282.61094136876|area=8143.841717912683|issues=NONE",
+      "ASMREPORT|v1|mate|mate_left_block|PASS|type=FASTENED|moving=left_pillow_block|fixed=base_plate|errMm=0|clash=TOUCH|issues=NONE",
+      "ASMREPORT|v1|mate|mate_right_block|PASS|type=FASTENED|moving=right_pillow_block|fixed=base_plate|errMm=0|clash=TOUCH|issues=NONE",
+      "ASMREPORT|v1|mate|mate_shaft|PASS|type=REVOLUTE|moving=drive_shaft|fixed=left_pillow_block|errMm=0|clash=TOUCH|issues=NONE",
+      "ASMREPORT|v1|mate|mate_hub|PASS|type=FASTENED|moving=hub_collar|fixed=drive_shaft|errMm=0|clash=TOUCH|issues=NONE",
+      "ASMREPORT|v1|summary|pillow-block-assembly|PASS|parts=5|box=120x80x68|vol=232890.52477644267|interferePairs=0|touchPairs=5|issues=NONE"
+    ],
+    "screenshots": {
+      "iso": "benchmarks/assembly-01/arm-b-shapeforge/rev2_iso.png",
+      "front": "benchmarks/assembly-01/arm-b-shapeforge/rev2_front.png",
+      "top": "benchmarks/assembly-01/arm-b-shapeforge/rev2_top.png"
+    }
+  },
+  "optimizationFindings": [
+    "5-way parallel FeatureScript 3149 part authoring completed in ~60 s wall clock with 0 compile errors and 0 regen retries across all 7 Feature Studios.",
+    "Zero .fs source code pasted inline into browser send_message (staged via head browser_sandbox/references/ for direct read_file access).",
+    "Phase 2 incremental ECO completed in 1 batched browser turn (~26 s) by double-clicking only ASM01 Base Plate in Part Studio 1; 0 Feature Studio tabs opened or modified.",
+    "Nested-subagent note: browser read_file sandbox checks the head conversation's browser_sandbox/references/ directory (not an intermediate subagent's artifact dir).",
+    "Playbook refinement opportunities discovered: page.keyboard.insertText takes ~10-15 s for 200-line .fs files (using Ace editor setValue or clipboard paste would speed up commits dramatically); mate toast alerts (span.osx-bubble-message) can occlude .ns-dialog-button-ok (resolved via { force: true })."
+  ]
+}

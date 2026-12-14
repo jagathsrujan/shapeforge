@@ -1,0 +1,55 @@
+{
+  "benchmarkId": "assembly-01-pillow-block-5part",
+  "assemblyName": "pillow-block-assembly",
+  "units": "mm",
+  "parts": [
+    "base_plate",
+    "left_pillow_block",
+    "right_pillow_block",
+    "drive_shaft",
+    "hub_collar"
+  ],
+  "mates": [
+    {
+      "id": "mate_left_block",
+      "type": "FASTENED",
+      "moving": "left_pillow_block:MC_BASE_BOTTOM",
+      "fixed": "base_plate:MC_LEFT_MOUNT",
+      "flipZ": true
+    },
+    {
+      "id": "mate_right_block",
+      "type": "FASTENED",
+      "moving": "right_pillow_block:MC_BASE_BOTTOM",
+      "fixed": "base_plate:MC_RIGHT_MOUNT",
+      "flipZ": true
+    },
+    {
+      "id": "mate_shaft",
+      "type": "REVOLUTE",
+      "moving": "drive_shaft:MC_LEFT_JOURNAL",
+      "fixed": "left_pillow_block:MC_BORE_CENTER",
+      "flipZ": false
+    },
+    {
+      "id": "mate_hub",
+      "type": "FASTENED",
+      "moving": "hub_collar:MC_BORE_CENTER",
+      "fixed": "drive_shaft:MC_HUB_MOUNT",
+      "flipZ": false
+    }
+  ],
+  "rev1": {
+    "baseThicknessMm": 8.0,
+    "expectedParts": 5,
+    "expectedInterferePairs": 0,
+    "expectedGlobalBoxMm": [120.0, 80.0, 64.0]
+  },
+  "rev2Eco": {
+    "editedPartOnly": "base_plate",
+    "baseThicknessMm": 12.0,
+    "expectedParts": 5,
+    "expectedInterferePairs": 0,
+    "expectedGlobalBoxMm": [120.0, 80.0, 68.0]
+  }
+}

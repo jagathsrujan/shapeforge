@@ -1,0 +1,1180 @@
+{
+  "benchmarkId": "assembly-01-pillow-block-5part",
+  "arm": "arm-a-freecad",
+  "tool": "FreeCAD MCP",
+  "documentName": "Assembly01_FreeCAD",
+  "leadConversationId": "5ef20a85-a5ee-4fbf-8d60-fbf241f7c6dd",
+  "timing": {
+    "leadTaskReceivedUtc": "2026-12-14T06:19:47Z",
+    "workspaceInitUtc": "2026-12-14T06:20:31Z",
+    "parallelStageStartUtc": "2026-12-14T06:21:46.218773+00:00",
+    "parallelStageEndUtc": "2026-12-14T06:25:55Z",
+    "parallelStageWallSec": 248.8,
+    "rev2EcoStartUtc": "2026-12-14T06:27:35.678558+00:00",
+    "rev2EcoEndUtc": "2026-12-14T06:27:57.129769+00:00",
+    "rev2EcoWallSec": 21.45,
+    "completedUtc": "2026-12-14T06:28:47.511256+00:00",
+    "totalLeadWallSec": 540.51
+  },
+  "parallelSubagents": {
+    "spawnMode": "5 concurrent self subagents (Model: inherit) launched in one parallel turn",
+    "parts": {
+      "base_plate": {
+        "conversationId": "960ba162-6ebf-4493-b712-4c9d264e36a0",
+        "role": "Base Plate Author",
+        "filePath": "benchmarks/assembly-01/arm-a-freecad/parts/base_plate.py",
+        "status": "PASS",
+        "wallSec": 88.0,
+        "reportedAtUtc": "2026-12-14T06:23:14Z",
+        "freecadExecTotalSec": 0.196477,
+        "mcpAttempts": 1,
+        "mcpErrors": 0,
+        "mcpRetries": 0,
+        "lockQueueErrors": 0,
+        "lockFrictionNotes": "Succeeded on attempt 1 (06:22:59.792Z..06:22:59.988Z); zero RPC errors or retries."
+      },
+      "left_pillow_block": {
+        "conversationId": "5af780c2-89a5-4100-ad6c-b44b90eaa442",
+        "role": "Left Pillow Block Author",
+        "filePath": "benchmarks/assembly-01/arm-a-freecad/parts/left_pillow_block.py",
+        "status": "PASS",
+        "wallSec": 181.0,
+        "reportedAtUtc": "2026-12-14T06:24:47Z",
+        "freecadExecTotalSec": 0.1836,
+        "mcpAttempts": 2,
+        "mcpErrors": 0,
+        "mcpRetries": 0,
+        "lockQueueErrors": 0,
+        "lockFrictionNotes": "Both execute_code calls (06:24:03.323Z, 06:24:23.254Z) succeeded on first try with zero RPC errors or retries."
+      },
+      "right_pillow_block": {
+        "conversationId": "7d75b936-4419-4161-a6b3-aaf080b400f3",
+        "role": "Right Pillow Block Author",
+        "filePath": "benchmarks/assembly-01/arm-a-freecad/parts/right_pillow_block.py",
+        "status": "PASS",
+        "wallSec": 249.0,
+        "reportedAtUtc": "2026-12-14T06:25:55Z",
+        "freecadExecTotalSec": 0.65098,
+        "mcpAttempts": 4,
+        "mcpErrors": 0,
+        "mcpRetries": 0,
+        "lockQueueErrors": 0,
+        "lockFrictionNotes": "All 4 execute_code calls (06:24:00.738Z, 06:24:24.653Z, BOPCheck diagnostic, 06:25:34.274Z) succeeded on first try with zero RPC errors or retries."
+      },
+      "drive_shaft": {
+        "conversationId": "06d36e6f-a9f7-4653-bbca-bcb63cb2cb64",
+        "role": "Drive Shaft Author",
+        "filePath": "benchmarks/assembly-01/arm-a-freecad/parts/drive_shaft.py",
+        "status": "PASS",
+        "wallSec": 127.0,
+        "reportedAtUtc": "2026-12-14T06:23:53Z",
+        "freecadExecTotalSec": 0.086603,
+        "mcpAttempts": 1,
+        "mcpErrors": 0,
+        "mcpRetries": 0,
+        "lockQueueErrors": 0,
+        "lockFrictionNotes": "Succeeded on attempt 1 (06:23:19.167Z..06:23:19.254Z); clean RPC queue serialization with zero lock errors or retries."
+      },
+      "hub_collar": {
+        "conversationId": "8836c7c0-52a1-418d-872d-8a1ae99fd72e",
+        "role": "Hub Collar Author",
+        "filePath": "benchmarks/assembly-01/arm-a-freecad/parts/hub_collar.py",
+        "status": "PASS",
+        "wallSec": 92.0,
+        "reportedAtUtc": "2026-12-14T06:23:18Z",
+        "freecadExecTotalSec": 0.140879,
+        "mcpAttempts": 1,
+        "mcpErrors": 0,
+        "mcpRetries": 0,
+        "lockQueueErrors": 0,
+        "lockFrictionNotes": "Succeeded on attempt 1 (06:23:00.728Z..06:23:00.869Z); zero RPC errors or retries."
+      }
+    },
+    "aggregateMcpConcurrency": {
+      "parallelSubagentMcpCalls": 9,
+      "leadMcpCalls": 7,
+      "totalMcpCalls": 16,
+      "totalMcpErrors": 0,
+      "totalMcpRetries": 0,
+      "totalLockTimeouts": 0,
+      "summary": "All 5 parallel subagents executed 9 FreeCAD MCP execute_code calls concurrently against the single Assembly01_FreeCAD document with 0 RPC lock errors, 0 timeouts, and 0 retries. Natural LLM code-authoring stagger (0.7 s to 20 s between arrivals) plus fast pure-OCCT execution (87-201 ms per call) meant FreeCAD's single-threaded RPC queue serialized all calls transparently without observable blocking friction. One subtle OCCT/FreeCAD API quirk required Lead diagnostics (2 extra calls): rotated Shape.BoundBox returned triangulation-mesh chord undershoot (zMax=63.991028 mm on hub_collar), resolved cleanly by using Shape.optimalBoundingBox(useTriangulation=False, useShapeTolerance=False) for exact analytic B-Rep bounds (64.000000 mm / 68.000000 mm)."
+    }
+  },
+  "rev1": {
+    "revision": "Rev1",
+    "partsCount": 5,
+    "allValid": true,
+    "totalVolumeMm3": 199990.294972,
+    "totalAreaMm2": 57684.906385,
+    "globalBbox": {
+      "xMin": 0.0,
+      "xMax": 120.0,
+      "yMin": 0.0,
+      "yMax": 80.0,
+      "zMin": 0.0,
+      "zMax": 64.0,
+      "xLen": 120.0,
+      "yLen": 80.0,
+      "zLen": 64.0
+    },
+    "clashAudit": {
+      "totalPairs": 10,
+      "interferePairs": 0,
+      "touchPairs": 5,
+      "clearPairs": 5,
+      "pairs": [
+        {
+          "pair": [
+            "base_plate",
+            "left_pillow_block"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 0.0,
+          "status": "TOUCH"
+        },
+        {
+          "pair": [
+            "base_plate",
+            "right_pillow_block"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 0.0,
+          "status": "TOUCH"
+        },
+        {
+          "pair": [
+            "base_plate",
+            "drive_shaft"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 23.0,
+          "status": "CLEAR"
+        },
+        {
+          "pair": [
+            "base_plate",
+            "hub_collar"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 15.16180835,
+          "status": "CLEAR"
+        },
+        {
+          "pair": [
+            "left_pillow_block",
+            "right_pillow_block"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 52.0,
+          "status": "CLEAR"
+        },
+        {
+          "pair": [
+            "left_pillow_block",
+            "drive_shaft"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 0.0,
+          "status": "TOUCH"
+        },
+        {
+          "pair": [
+            "left_pillow_block",
+            "hub_collar"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 16.0,
+          "status": "CLEAR"
+        },
+        {
+          "pair": [
+            "right_pillow_block",
+            "drive_shaft"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 0.0,
+          "status": "TOUCH"
+        },
+        {
+          "pair": [
+            "right_pillow_block",
+            "hub_collar"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 16.0,
+          "status": "CLEAR"
+        },
+        {
+          "pair": [
+            "drive_shaft",
+            "hub_collar"
+          ],
+          "commonVolumeMm3": 0.0,
+          "minDistanceMm": 0.0,
+          "status": "TOUCH"
+        }
+      ]
+    },
+    "mates": [
+      {
+        "id": "mate_left_block",
+        "type": "FASTENED",
+        "moving": "left_pillow_block:MC_BASE_BOTTOM",
+        "fixed": "base_plate:MC_LEFT_MOUNT",
+        "flipZ": true,
+        "translationMm": [
+          22.0,
+          40.0,
+          8.0
+        ],
+        "fixedWorldOriginMm": [
+          22.0,
+          40.0,
+          8.0
+        ],
+        "propagatedMovingOriginMm": [
+          22.0,
+          40.0,
+          8.0
+        ]
+      },
+      {
+        "id": "mate_right_block",
+        "type": "FASTENED",
+        "moving": "right_pillow_block:MC_BASE_BOTTOM",
+        "fixed": "base_plate:MC_RIGHT_MOUNT",
+        "flipZ": true,
+        "translationMm": [
+          98.0,
+          40.0,
+          8.0
+        ],
+        "fixedWorldOriginMm": [
+          98.0,
+          40.0,
+          8.0
+        ],
+        "propagatedMovingOriginMm": [
+          98.0,
+          40.0,
+          8.0
+        ]
+      },
+      {
+        "id": "mate_shaft",
+        "type": "REVOLUTE",
+        "moving": "drive_shaft:MC_LEFT_JOURNAL",
+        "fixed": "left_pillow_block:MC_BORE_CENTER",
+        "flipZ": false,
+        "translationMm": [
+          22.0,
+          40.0,
+          42.0
+        ],
+        "fixedWorldOriginMm": [
+          22.0,
+          40.0,
+          42.0
+        ],
+        "propagatedMovingOriginMm": [
+          22.0,
+          40.0,
+          42.0
+        ]
+      },
+      {
+        "id": "mate_hub",
+        "type": "FASTENED",
+        "moving": "hub_collar:MC_BORE_CENTER",
+        "fixed": "drive_shaft:MC_HUB_MOUNT",
+        "flipZ": false,
+        "translationMm": [
+          60.0,
+          40.0,
+          42.0
+        ],
+        "fixedWorldOriginMm": [
+          60.0,
+          40.0,
+          42.0
+        ],
+        "propagatedMovingOriginMm": [
+          60.0,
+          40.0,
+          42.0
+        ]
+      }
+    ],
+    "parts": {
+      "base_plate": {
+        "solids": 1,
+        "isValid": true,
+        "volumeMm3": 65591.362939,
+        "areaMm2": 21672.601656,
+        "worldBbox": {
+          "xMin": 0.0,
+          "xMax": 120.0,
+          "yMin": 0.0,
+          "yMax": 80.0,
+          "zMin": 0.0,
+          "zMax": 8.0,
+          "xLen": 120.0,
+          "yLen": 80.0,
+          "zLen": 8.0
+        },
+        "placementTranslationMm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worldConnectors": {
+          "MC_LEFT_MOUNT": {
+            "origin": [
+              22.0,
+              40.0,
+              8.0
+            ],
+            "zAxis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "xAxis": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "MC_RIGHT_MOUNT": {
+            "origin": [
+              98.0,
+              40.0,
+              8.0
+            ],
+            "zAxis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "xAxis": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "MC_ORIGIN": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "zAxis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "xAxis": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "left_pillow_block": {
+        "solids": 1,
+        "isValid": true,
+        "volumeMm3": 40854.61687,
+        "areaMm2": 9737.480116,
+        "worldBbox": {
+          "xMin": 10.0,
+          "xMax": 34.0,
+          "yMin": 12.0,
+          "yMax": 68.0,
+          "zMin": 8.0,
+          "zMax": 60.0,
+          "xLen": 24.0,
+          "yLen": 56.0,
+          "zLen": 52.0
+        },
+        "placementTranslationMm": [
+          22.0,
+          40.0,
+          8.0
+        ],
+        "worldConnectors": {
+          "MC_BASE_BOTTOM": {
+            "origin": [
+              22.0,
+              40.0,
+              8.0
+            ],
+            "zAxis": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "xAxis": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "MC_BORE_CENTER": {
+            "origin": [
+              22.0,
+              40.0,
+              42.0
+            ],
+            "zAxis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "xAxis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "right_pillow_block": {
+        "solids": 1,
+        "isValid": true,
+        "volumeMm3": 42174.217612,
+        "areaMm2": 10265.27712,
+        "worldBbox": {
+          "xMin": 86.0,
+          "xMax": 114.0,
+          "yMin": 12.0,
+          "yMax": 68.0,
+          "zMin": 8.0,
+          "zMax": 60.0,
+          "xLen": 28.0,
+          "yLen": 56.0,
+          "zLen": 52.0
+        },
+        "placementTranslationMm": [
+          98.0,
+          40.0,
+          8.0
+        ],
+        "worldConnectors": {
+          "MC_BASE_BOTTOM": {
+            "origin": [
+              98.0,
+              40.0,
+              8.0
+            ],
+            "zAxis": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "xAxis": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "MC_BORE_CENTER": {
+            "origin": [
+              98.0,
+              40.0,
+              42.0
+            ],
+            "zAxis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "xAxis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "drive_shaft": {
+        "solids": 1,
+        "isValid": true,
+        "volumeMm3": 32087.582015,
+        "areaMm2": 7865.756612,
+        "worldBbox": {
+          "xMin": 4.0,
+          "xMax": 120.0,
+          "yMin": 29.0,
+          "yMax": 51.0,
+          "zMin": 31.0,
+          "zMax": 53.0,
+          "xLen": 116.0,
+          "yLen": 22.0,
+          "zLen": 22.0
+        },
+        "placementTranslationMm": [
+          22.0,
+          40.0,
+          42.0
+        ],
+        "worldConnectors": {
+          "MC_LEFT_JOURNAL": {
+            "origin": [
+              22.0,
+              40.0,
+              42.0
+            ],
+            "zAxis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "xAxis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "MC_HUB_MOUNT": {
+            "origin": [
+              60.0,
+              40.0,
+              42.0
+            ],
+            "zAxis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "xAxis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "hub_collar": {
+        "solids": 1,
+        "isValid": true,
+        "volumeMm3": 19282.515535,
+        "areaMm2": 8143.790882,
+        "worldBbox": {
+          "xMin": 50.0,
+          "xMax": 70.0,
+          "yMin": 18.0,
+          "yMax": 62.0,
+          "zMin": 20.0,
+          "zMax": 64.0,
+          "xLen": 20.0,
+          "yLen": 44.0,
+          "zLen": 44.0
+        },
+        "placementTranslationMm": [
+          60.0,
+          40.0,
+          42.0
+        ],
+        "worldConnectors": {
+          "MC_BORE_CENTER": {
+            "origin": [
+              60.0,
+              40.0,
+              42.0
+            ],
+            "zAxis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "xAxis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "exports": {
+      "fcstd": "benchmarks/assembly-01/arm-a-freecad/Assembly01_Rev1.FCStd",
+      "fcstdBytes": 97109,
+      "step": "benchmarks/assembly-01/arm-a-freecad/Assembly01_Rev1.step",
+      "stepBytes": 202138
+    },
+    "renders": {
+      "iso": "benchmarks/assembly-01/arm-a-freecad/rev1_iso.png",
+      "front": "benchmarks/assembly-01/arm-a-freecad/rev1_front.png",
+      "top": "benchmarks/assembly-01/arm-a-freecad/rev1_top.png"
+    },
+    "elapsedSec": 3.8251
+  },
+  "rev2Eco": {
+    "editedPartOnly": "base_plate",
+    "baseThicknessBeforeMm": 8.0,
+    "baseThicknessAfterMm": 12.0,
+    "partSha256BeforeEco": {
+      "base_plate.py": "65816933e705364ed8fb61a5d8ffd8b4a050d0ee337046db975e7baead4f043b",
+      "left_pillow_block.py": "e567b04cae726f1aa43fa0a3095a562e9511c439aea75b74f1cf280ea10ee460",
+      "right_pillow_block.py": "eb7ab333c4ac82f50620a5f8b4531021a6d91531c7ae1b126d0072aa66f77b39",
+      "drive_shaft.py": "ed30ec46d6c296c928f5526d5ba3efacae2ad37ca21a7c390b8bbcb21e365851",
+      "hub_collar.py": "5e85afa3097b47696dbf5d791c790958671887e90db21065e9ce6e8bc8c56958"
+    },
+    "partSha256AfterEco": {
+      "base_plate.py": "1cd0eb7ffbd419705b7e21a69fb5e0fc2110aa89ccde4693e93f212d873b56a5",
+      "left_pillow_block.py": "e567b04cae726f1aa43fa0a3095a562e9511c439aea75b74f1cf280ea10ee460",
+      "right_pillow_block.py": "eb7ab333c4ac82f50620a5f8b4531021a6d91531c7ae1b126d0072aa66f77b39",
+      "drive_shaft.py": "ed30ec46d6c296c928f5526d5ba3efacae2ad37ca21a7c390b8bbcb21e365851",
+      "hub_collar.py": "5e85afa3097b47696dbf5d791c790958671887e90db21065e9ce6e8bc8c56958"
+    },
+    "untouchedSiblingPartFiles": [
+      "left_pillow_block.py",
+      "right_pillow_block.py",
+      "drive_shaft.py",
+      "hub_collar.py"
+    ],
+    "cascadeCheck": {
+      "base_plate": {
+        "placementDeltaZMm": 0.0,
+        "worldBboxZMaxDeltaMm": 4.0,
+        "volumeDeltaMm3": 32795.681469
+      },
+      "left_pillow_block": {
+        "placementDeltaZMm": 4.0,
+        "worldBboxZMaxDeltaMm": 4.0,
+        "volumeDeltaMm3": 0.0
+      },
+      "right_pillow_block": {
+        "placementDeltaZMm": 4.0,
+        "worldBboxZMaxDeltaMm": 4.0,
+        "volumeDeltaMm3": 0.0
+      },
+      "drive_shaft": {
+        "placementDeltaZMm": 4.0,
+        "worldBboxZMaxDeltaMm": 4.0,
+        "volumeDeltaMm3": 0.0
+      },
+      "hub_collar": {
+        "placementDeltaZMm": 4.0,
+        "worldBboxZMaxDeltaMm": 4.0,
+        "volumeDeltaMm3": 0.0
+      }
+    },
+    "summary": {
+      "revision": "Rev2",
+      "partsCount": 5,
+      "allValid": true,
+      "totalVolumeMm3": 232785.976441,
+      "totalAreaMm2": 60322.286845,
+      "globalBbox": {
+        "xMin": 0.0,
+        "xMax": 120.0,
+        "yMin": 0.0,
+        "yMax": 80.0,
+        "zMin": 0.0,
+        "zMax": 68.0,
+        "xLen": 120.0,
+        "yLen": 80.0,
+        "zLen": 68.0
+      },
+      "clashAudit": {
+        "totalPairs": 10,
+        "interferePairs": 0,
+        "touchPairs": 5,
+        "clearPairs": 5,
+        "pairs": [
+          {
+            "pair": [
+              "base_plate",
+              "left_pillow_block"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 0.0,
+            "status": "TOUCH"
+          },
+          {
+            "pair": [
+              "base_plate",
+              "right_pillow_block"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 0.0,
+            "status": "TOUCH"
+          },
+          {
+            "pair": [
+              "base_plate",
+              "drive_shaft"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 23.0,
+            "status": "CLEAR"
+          },
+          {
+            "pair": [
+              "base_plate",
+              "hub_collar"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 15.16180835,
+            "status": "CLEAR"
+          },
+          {
+            "pair": [
+              "left_pillow_block",
+              "right_pillow_block"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 52.0,
+            "status": "CLEAR"
+          },
+          {
+            "pair": [
+              "left_pillow_block",
+              "drive_shaft"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 0.0,
+            "status": "TOUCH"
+          },
+          {
+            "pair": [
+              "left_pillow_block",
+              "hub_collar"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 16.0,
+            "status": "CLEAR"
+          },
+          {
+            "pair": [
+              "right_pillow_block",
+              "drive_shaft"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 0.0,
+            "status": "TOUCH"
+          },
+          {
+            "pair": [
+              "right_pillow_block",
+              "hub_collar"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 16.0,
+            "status": "CLEAR"
+          },
+          {
+            "pair": [
+              "drive_shaft",
+              "hub_collar"
+            ],
+            "commonVolumeMm3": 0.0,
+            "minDistanceMm": 0.0,
+            "status": "TOUCH"
+          }
+        ]
+      },
+      "mates": [
+        {
+          "id": "mate_left_block",
+          "type": "FASTENED",
+          "moving": "left_pillow_block:MC_BASE_BOTTOM",
+          "fixed": "base_plate:MC_LEFT_MOUNT",
+          "flipZ": true,
+          "translationMm": [
+            22.0,
+            40.0,
+            12.0
+          ],
+          "fixedWorldOriginMm": [
+            22.0,
+            40.0,
+            12.0
+          ],
+          "propagatedMovingOriginMm": [
+            22.0,
+            40.0,
+            12.0
+          ]
+        },
+        {
+          "id": "mate_right_block",
+          "type": "FASTENED",
+          "moving": "right_pillow_block:MC_BASE_BOTTOM",
+          "fixed": "base_plate:MC_RIGHT_MOUNT",
+          "flipZ": true,
+          "translationMm": [
+            98.0,
+            40.0,
+            12.0
+          ],
+          "fixedWorldOriginMm": [
+            98.0,
+            40.0,
+            12.0
+          ],
+          "propagatedMovingOriginMm": [
+            98.0,
+            40.0,
+            12.0
+          ]
+        },
+        {
+          "id": "mate_shaft",
+          "type": "REVOLUTE",
+          "moving": "drive_shaft:MC_LEFT_JOURNAL",
+          "fixed": "left_pillow_block:MC_BORE_CENTER",
+          "flipZ": false,
+          "translationMm": [
+            22.0,
+            40.0,
+            46.0
+          ],
+          "fixedWorldOriginMm": [
+            22.0,
+            40.0,
+            46.0
+          ],
+          "propagatedMovingOriginMm": [
+            22.0,
+            40.0,
+            46.0
+          ]
+        },
+        {
+          "id": "mate_hub",
+          "type": "FASTENED",
+          "moving": "hub_collar:MC_BORE_CENTER",
+          "fixed": "drive_shaft:MC_HUB_MOUNT",
+          "flipZ": false,
+          "translationMm": [
+            60.0,
+            40.0,
+            46.0
+          ],
+          "fixedWorldOriginMm": [
+            60.0,
+            40.0,
+            46.0
+          ],
+          "propagatedMovingOriginMm": [
+            60.0,
+            40.0,
+            46.0
+          ]
+        }
+      ],
+      "parts": {
+        "base_plate": {
+          "solids": 1,
+          "isValid": true,
+          "volumeMm3": 98387.044408,
+          "areaMm2": 24309.982116,
+          "worldBbox": {
+            "xMin": 0.0,
+            "xMax": 120.0,
+            "yMin": 0.0,
+            "yMax": 80.0,
+            "zMin": 0.0,
+            "zMax": 12.0,
+            "xLen": 120.0,
+            "yLen": 80.0,
+            "zLen": 12.0
+          },
+          "placementTranslationMm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worldConnectors": {
+            "MC_LEFT_MOUNT": {
+              "origin": [
+                22.0,
+                40.0,
+                12.0
+              ],
+              "zAxis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "xAxis": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "MC_RIGHT_MOUNT": {
+              "origin": [
+                98.0,
+                40.0,
+                12.0
+              ],
+              "zAxis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "xAxis": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "MC_ORIGIN": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "zAxis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "xAxis": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "left_pillow_block": {
+          "solids": 1,
+          "isValid": true,
+          "volumeMm3": 40854.61687,
+          "areaMm2": 9737.480116,
+          "worldBbox": {
+            "xMin": 10.0,
+            "xMax": 34.0,
+            "yMin": 12.0,
+            "yMax": 68.0,
+            "zMin": 12.0,
+            "zMax": 64.0,
+            "xLen": 24.0,
+            "yLen": 56.0,
+            "zLen": 52.0
+          },
+          "placementTranslationMm": [
+            22.0,
+            40.0,
+            12.0
+          ],
+          "worldConnectors": {
+            "MC_BASE_BOTTOM": {
+              "origin": [
+                22.0,
+                40.0,
+                12.0
+              ],
+              "zAxis": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "xAxis": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "MC_BORE_CENTER": {
+              "origin": [
+                22.0,
+                40.0,
+                46.0
+              ],
+              "zAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "xAxis": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "right_pillow_block": {
+          "solids": 1,
+          "isValid": true,
+          "volumeMm3": 42174.217612,
+          "areaMm2": 10265.27712,
+          "worldBbox": {
+            "xMin": 86.0,
+            "xMax": 114.0,
+            "yMin": 12.0,
+            "yMax": 68.0,
+            "zMin": 12.0,
+            "zMax": 64.0,
+            "xLen": 28.0,
+            "yLen": 56.0,
+            "zLen": 52.0
+          },
+          "placementTranslationMm": [
+            98.0,
+            40.0,
+            12.0
+          ],
+          "worldConnectors": {
+            "MC_BASE_BOTTOM": {
+              "origin": [
+                98.0,
+                40.0,
+                12.0
+              ],
+              "zAxis": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "xAxis": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "MC_BORE_CENTER": {
+              "origin": [
+                98.0,
+                40.0,
+                46.0
+              ],
+              "zAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "xAxis": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "drive_shaft": {
+          "solids": 1,
+          "isValid": true,
+          "volumeMm3": 32087.582015,
+          "areaMm2": 7865.756612,
+          "worldBbox": {
+            "xMin": 4.0,
+            "xMax": 120.0,
+            "yMin": 29.0,
+            "yMax": 51.0,
+            "zMin": 35.0,
+            "zMax": 57.0,
+            "xLen": 116.0,
+            "yLen": 22.0,
+            "zLen": 22.0
+          },
+          "placementTranslationMm": [
+            22.0,
+            40.0,
+            46.0
+          ],
+          "worldConnectors": {
+            "MC_LEFT_JOURNAL": {
+              "origin": [
+                22.0,
+                40.0,
+                46.0
+              ],
+              "zAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "xAxis": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "MC_HUB_MOUNT": {
+              "origin": [
+                60.0,
+                40.0,
+                46.0
+              ],
+              "zAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "xAxis": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "hub_collar": {
+          "solids": 1,
+          "isValid": true,
+          "volumeMm3": 19282.515535,
+          "areaMm2": 8143.790882,
+          "worldBbox": {
+            "xMin": 50.0,
+            "xMax": 70.0,
+            "yMin": 18.0,
+            "yMax": 62.0,
+            "zMin": 24.0,
+            "zMax": 68.0,
+            "xLen": 20.0,
+            "yLen": 44.0,
+            "zLen": 44.0
+          },
+          "placementTranslationMm": [
+            60.0,
+            40.0,
+            46.0
+          ],
+          "worldConnectors": {
+            "MC_BORE_CENTER": {
+              "origin": [
+                60.0,
+                40.0,
+                46.0
+              ],
+              "zAxis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "xAxis": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          }
+        }
+      },
+      "exports": {
+        "fcstd": "benchmarks/assembly-01/arm-a-freecad/Assembly01_Rev2.FCStd",
+        "fcstdBytes": 97161,
+        "step": "benchmarks/assembly-01/arm-a-freecad/Assembly01_Rev2.step",
+        "stepBytes": 202281
+      },
+      "renders": {
+        "iso": "benchmarks/assembly-01/arm-a-freecad/rev2_iso.png",
+        "front": "benchmarks/assembly-01/arm-a-freecad/rev2_front.png",
+        "top": "benchmarks/assembly-01/arm-a-freecad/rev2_top.png"
+      },
+      "elapsedSec": 3.56
+    }
+  },
+  "engineeringNotes": [
+    "Both pillow block authors independently observed that the Dia 5.00 foot mounting holes at Y=+/-20 (inner edge Y=+/-17.5) overlap the upright tower wall at Y=+/-18.0 by 0.5 mm and cut them full-THRU along Z so vertical fasteners pass unobstructed without a blind overhang shelf at Z=10.",
+    "Boolean difference check between left_pillow_block and right_pillow_block core (X<=12) confirmed 0.000000 mm^3 symmetric difference; the 0.1318 mm^3 volume spread between right_core and left is OCCT numerical surface quadrature tolerance on curved cylinder-cylinder intersections.",
+    "FreeCAD Shape.BoundBox uses display triangulation cache when rotated (giving zMax=63.991028 mm on hub_collar); assemble.py uses Shape.optimalBoundingBox(False, False) for exact analytic OCCT B-Rep bounds (120.00 x 80.00 x 64.00 mm in Rev 1; 120.00 x 80.00 x 68.00 mm in Rev 2)."
+  ]
+}
