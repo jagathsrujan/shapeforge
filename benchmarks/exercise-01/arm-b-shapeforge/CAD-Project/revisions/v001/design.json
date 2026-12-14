@@ -1,0 +1,79 @@
+{
+  "schema": "shapeforge-design/v1",
+  "projectName": "CAD-Project",
+  "engine": "onshape",
+  "template": "custom",
+  "revision": 1,
+  "createdAt": "2026-12-14T05:37:42.161Z",
+  "updatedAt": "2026-12-14T05:37:42.162Z",
+  "target": {
+    "documentUrl": null,
+    "workspaceId": null,
+    "featureStudioName": "Feature Studio 1",
+    "partStudioName": "Part Studio 1"
+  },
+  "parameters": {
+    "partId": "CUSTOM-001",
+    "expectedSolids": 1,
+    "expectedBoxMm": {
+      "x": 50,
+      "y": 50,
+      "z": 10
+    },
+    "expectedVolumeMm3": 25000,
+    "expectedHoleCount": 0,
+    "toleranceMm": 0.1,
+    "volumeTolerancePct": 1,
+    "fsVersion": 3149,
+    "geometryBodySnippet": "        // Replace with your custom FeatureScript modeling operations\n        fCuboid(context, id + \"customBody\", {\n            \"corner1\" : vector(0, 0, 0) * millimeter,\n            \"corner2\" : vector(50, 50, 10) * millimeter\n        });"
+  },
+  "analyticalValidation": {
+    "valid": true,
+    "errors": []
+  },
+  "expectedGeometry": {
+    "template": "custom",
+    "partId": "CUSTOM-001",
+    "expectedSolids": 1,
+    "expectedBoxMm": {
+      "x": 50,
+      "y": 50,
+      "z": 10
+    },
+    "boundingBoxMm": {
+      "x": 50,
+      "y": 50,
+      "z": 10
+    },
+    "expectedVolumeMm3": 25000,
+    "expectedHoleCount": 0,
+    "mateConnectors": [
+      {
+        "name": "MC_ORIGIN",
+        "originMm": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_TOP_CENTER",
+        "originMm": [
+          25,
+          25,
+          10
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

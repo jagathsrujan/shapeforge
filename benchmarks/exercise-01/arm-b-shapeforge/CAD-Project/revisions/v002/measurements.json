@@ -1,0 +1,21 @@
+{
+  "format": "cadreport-v1",
+  "template": "exercise-01",
+  "partId": "rev2",
+  "selfCheckStatus": "PASS",
+  "solids": 1,
+  "boundingBoxMm": {
+    "x": 74.31370849898477,
+    "y": 50.00000000000001,
+    "z": 43.31370849898476
+  },
+  "volumeMm3": 41710.652522957134,
+  "surfaceAreaMm2": 19491.759300555364,
+  "holeCount": null,
+  "holes": null,
+  "issues": [],
+  "rawLine": "CADREPORT|v1|exercise-01|rev2|PASS|solids=1|box=74.31370849898477x50.00000000000001x43.31370849898476|vol=41710.652522957134|area=19491.759300555364|issues=NONE",
+  "rawLines": [
+    "CADREPORT|v1|exercise-01|rev2|PASS|solids=1|box=74.31370849898477x50.00000000000001x43.31370849898476|vol=41710.652522957134|area=19491.759300555364|issues=NONE"
+  ]
+}

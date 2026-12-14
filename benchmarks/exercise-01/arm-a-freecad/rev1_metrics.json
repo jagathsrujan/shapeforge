@@ -1,0 +1,127 @@
+{
+  "benchmarkId": "exercise-01-3diest-190-423-001",
+  "arm": "arm-a-freecad",
+  "phase": "phase-1-rev1",
+  "documentName": "Exercise01_FreeCAD",
+  "partObjectName": "Exercise01_Part",
+  "parameterSource": "Spreadsheet::Sheet (Parameters) synchronized from spec.json rev1",
+  "metrics": {
+    "solidCount": 1,
+    "isValid": true,
+    "isClosed": true,
+    "occtBrepCheck": "PASS",
+    "topology": {
+      "faces": 76,
+      "edges": 224,
+      "vertices": 150
+    },
+    "bboxMm": {
+      "xmin": 0.0,
+      "xmax": 74.313708,
+      "ymin": 0.0,
+      "ymax": 50.0,
+      "zmin": 0.0,
+      "zmax": 43.313708,
+      "dx": 74.313708,
+      "dy": 50.0,
+      "dz": 43.313708
+    },
+    "expectedEnvelopeCheckMm": {
+      "dxExpected": 74.3137,
+      "dxErrorMm": 0.000008,
+      "dyExpected": 50.0,
+      "dyErrorMm": 0.0,
+      "dzExpected": 43.3137,
+      "dzErrorMm": 0.000008,
+      "zminExpected": 0.0,
+      "zminErrorMm": 0.0
+    },
+    "volumeMm3": 38284.211173,
+    "surfaceAreaMm2": 19213.522133,
+    "centerOfMassMm": {
+      "x": 28.47444,
+      "y": 25.082716,
+      "z": 11.61879
+    },
+    "analyticalCrossChecks": {
+      "bottomZ0FaceCount": 1,
+      "bottomZ0AreaMeasuredMm2": 2903.522144,
+      "bottomZ0AreaExpectedMm2": 2903.522144,
+      "angledBoreLowestZMeasuredMm": 1.414214,
+      "angledBoreLowestZExpectedMm": 1.414214,
+      "ecoParamAliasesVerified": 5
+    },
+    "featureProbesAllPassed": true,
+    "featureProbesCount": 24,
+    "featureProbes": {
+      "air_vertical_bore_center": true,
+      "air_vertical_bore_bottom": true,
+      "air_top_slot_front": true,
+      "air_top_slot_back": true,
+      "air_angled_bore_mid": true,
+      "air_angled_bore_junction": true,
+      "air_front_blind_hole": true,
+      "solid_back_boss_no_hole": true,
+      "air_base_hole_fl": true,
+      "air_base_hole_fr": true,
+      "air_base_hole_bl": true,
+      "air_base_hole_br": true,
+      "air_left_ear_hole": true,
+      "air_right_ear_hole_front": true,
+      "air_flange_hole_1": true,
+      "air_flange_hole_2": true,
+      "air_flange_hole_3": true,
+      "air_flange_hole_4": true,
+      "solid_left_ledge": true,
+      "solid_right_base": true,
+      "solid_top_gusset_rib": true,
+      "solid_bottom_gusset_rib": true,
+      "solid_flange_body": true,
+      "solid_vert_cyl_wall": true
+    }
+  },
+  "stepRoundTrip": {
+    "solidCount": 1,
+    "isValid": true,
+    "volumeMm3": 38284.208998,
+    "volumeDeltaMm3": 0.002175,
+    "surfaceAreaMm2": 19213.518523,
+    "optimalBboxMm": {
+      "xmin": 0.0,
+      "xmax": 74.313708,
+      "ymin": 0.0,
+      "ymax": 50.0,
+      "zmin": 0.0,
+      "zmax": 43.313708,
+      "dx": 74.313708,
+      "dy": 50.0,
+      "dz": 43.313708
+    }
+  },
+  "visualInspection": {
+    "inspectedViews": [
+      "rev1_iso.png",
+      "rev1_front.png",
+      "rev1_top.png"
+    ],
+    "matchesDrawing": true,
+    "notes": "Verified side-by-side against drawing.jpg across isometric, front, and top orthographic views: R4 base corners and 4x Ø3 thru holes, stepped deck with left R2 step fillet, horizontal R6 boss with left/right R2 fillets and front-only Ø4x14 blind hole, left upper ear with R5 top-left corner and Ø3 thru hole, central vertical R11/R9 cylinder with 5x8 top transverse slot, 45 deg angled R10 pipe trimmed cleanly at Z=0, 32x32x4 TRUE R4 flange with 4x Ø3 thru holes and Ø18 bore opening cleanly into vertical bore, R5/Ø3 side ear behind flange, and top/bottom 3 mm central gusset ribs."
+  },
+  "retriesAndIssues": [
+    {
+      "attempt": 1,
+      "issue": "AttributeError: 'Part.Compound' object has no attribute 'CenterOfMass' returned by united.cut(cutters) before unwrapping the single Part.Solid.",
+      "resolution": "Unwrapped final_shape.Solids[0] when len(final_shape.Solids) == 1 in build_exercise01.py and guarded CenterOfMass lookup in verify_shape."
+    }
+  ],
+  "retryCount": 1,
+  "files": {
+    "script": "benchmarks/exercise-01/arm-a-freecad/build_exercise01.py",
+    "fcstd": "benchmarks/exercise-01/arm-a-freecad/Exercise01_Rev1.FCStd",
+    "step": "benchmarks/exercise-01/arm-a-freecad/Exercise01_Rev1.step",
+    "isoPng": "benchmarks/exercise-01/arm-a-freecad/rev1_iso.png",
+    "frontPng": "benchmarks/exercise-01/arm-a-freecad/rev1_front.png",
+    "topPng": "benchmarks/exercise-01/arm-a-freecad/rev1_top.png",
+    "metricsJson": "benchmarks/exercise-01/arm-a-freecad/rev1_metrics.json"
+  }
+}

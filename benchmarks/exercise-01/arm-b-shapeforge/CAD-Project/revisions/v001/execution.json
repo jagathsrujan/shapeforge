@@ -1,0 +1,30 @@
+{
+  "protocol": "shapeforge-handoff/v1",
+  "revision": 1,
+  "action": "update_feature",
+  "mode": "supervised_browser_operator",
+  "source": "model.fs",
+  "verify": true,
+  "views": [
+    "isometric",
+    "front",
+    "top"
+  ],
+  "operatorReasoning": "low",
+  "createdAt": "2026-12-14T05:46:15.727Z",
+  "target": {
+    "documentUrl": null,
+    "workspaceId": null,
+    "featureStudioName": "FS_exercise01",
+    "partStudioName": "Part Studio 1"
+  },
+  "safeguards": {
+    "verifyTargetBeforeEdit": true,
+    "requireRegenerationComplete": true,
+    "forbidOperatorDimensionEdits": true,
+    "preserveFullErrorsAndWarnings": true,
+    "maxConsecutiveIdenticalFailures": 2,
+    "designSha256": "74becea8bfb242e7f61835d68e98ddafa4d139f4ba7d19a7d9b6534a9c82a39b",
+    "modelSha256": "772024d7df372a719cecf8ea7358a89cc46c65f2ec5feb38763a7bc4921313e8"
+  }
+}

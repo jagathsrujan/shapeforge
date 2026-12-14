@@ -1,0 +1,128 @@
+{
+  "schema": "shapeforge-design/v1",
+  "projectName": "CAD-Project",
+  "engine": "onshape",
+  "template": "custom",
+  "revision": 2,
+  "createdAt": "2026-12-14T05:37:42.161Z",
+  "updatedAt": "2026-12-14T05:59:28.748Z",
+  "target": {
+    "documentUrl": null,
+    "workspaceId": null,
+    "featureStudioName": "FS_exercise01",
+    "partStudioName": "Part Studio 1"
+  },
+  "parameters": {
+    "partId": "rev2",
+    "expectedSolids": 1,
+    "expectedBoxMm": {
+      "x": 74.3137,
+      "y": 50,
+      "z": 43.3137
+    },
+    "expectedVolumeMm3": 41747,
+    "expectedHoleCount": 0,
+    "toleranceMm": 0.05,
+    "volumeTolerancePct": 2,
+    "fsVersion": 3149,
+    "geometryBodySnippet": "        // Replace with your custom FeatureScript modeling operations\n        fCuboid(context, id + \"customBody\", {\n            \"corner1\" : vector(0, 0, 0) * millimeter,\n            \"corner2\" : vector(50, 50, 10) * millimeter\n        });",
+    "benchmarkId": "exercise-01-3diest-190-423-001",
+    "units": "mm",
+    "baseLengthMm": 64,
+    "baseDepthMm": 50,
+    "baseCornerRadiusMm": 4,
+    "baseCornerHoleDiaMm": 3,
+    "baseThicknessMm": 7,
+    "leftStepWidthMm": 8,
+    "leftStepHeightMm": 15,
+    "midDeckHeightMm": 9,
+    "stepFilletRadiusMm": 2,
+    "frontBossCenterXMm": 31,
+    "frontBossCenterZMm": 9,
+    "frontBossRadiusMm": 6,
+    "frontBlindHoleDiaMm": 4,
+    "frontBlindHoleDepthMm": 14,
+    "leftEarWidthYMm": 14,
+    "leftEarTopHeightMm": 29,
+    "leftEarCornerRadiusMm": 5,
+    "leftEarHoleDiaMm": 3,
+    "cylCenterXMm": 31,
+    "cylCenterYMm": 25,
+    "cylHeightMm": 40,
+    "cylOuterRadiusMm": 12.5,
+    "cylInnerRadiusMm": 10,
+    "slotWidthMm": 6,
+    "slotDepthMm": 8,
+    "branchAngleDeg": 45,
+    "branchOriginXMm": 31,
+    "branchOriginYMm": 25,
+    "branchOriginZMm": 0,
+    "branchPipeOuterRadiusMm": 10,
+    "branchBoreRadiusMm": 9,
+    "branchBoreStopSMm": 11,
+    "flangeCenterXMm": 63,
+    "flangeCenterYMm": 25,
+    "flangeCenterZMm": 32,
+    "flangeSizeMm": 32,
+    "flangeThicknessMm": 6,
+    "flangeCornerRadiusMm": 4,
+    "flangeHolePitchMm": 24,
+    "flangeHoleDiaMm": 3,
+    "rightEarCenterXMm": 58.7,
+    "rightEarCenterZMm": 27.7,
+    "rightEarRadiusMm": 5,
+    "rightEarWidthYMm": 26,
+    "rightEarHoleDiaMm": 3,
+    "ribThicknessMm": 3,
+    "topRibTopZMm": 36
+  },
+  "analyticalValidation": {
+    "valid": true,
+    "errors": []
+  },
+  "expectedGeometry": {
+    "template": "custom",
+    "partId": "rev2",
+    "expectedSolids": 1,
+    "expectedBoxMm": {
+      "x": 74.3137,
+      "y": 50,
+      "z": 43.3137
+    },
+    "boundingBoxMm": {
+      "x": 74.3137,
+      "y": 50,
+      "z": 43.3137
+    },
+    "expectedVolumeMm3": 41747,
+    "expectedHoleCount": 0,
+    "mateConnectors": [
+      {
+        "name": "MC_ORIGIN",
+        "originMm": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_TOP_CENTER",
+        "originMm": [
+          37.15685,
+          25,
+          43.3137
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

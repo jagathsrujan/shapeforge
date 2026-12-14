@@ -1,0 +1,137 @@
+{
+  "benchmarkId": "exercise-01-3diest-190-423-001",
+  "arm": "arm-a-freecad",
+  "phase": "phase-2-rev2",
+  "documentName": "Exercise01_FreeCAD",
+  "partObjectName": "Exercise01_Part",
+  "parameterUpdateMethod": "Updated only the 5 ECO cells in Spreadsheet::Sheet (Parameters) via build_exercise01.apply_overrides() and regenerated in place without rewriting geometry code.",
+  "ecoOverridesApplied": {
+    "baseThicknessMm": { "rev1": 5.0, "rev2": 7.0 },
+    "cylOuterRadiusMm": { "rev1": 11.0, "rev2": 12.5 },
+    "cylInnerRadiusMm": { "rev1": 9.0, "rev2": 10.0 },
+    "slotWidthMm": { "rev1": 5.0, "rev2": 6.0 },
+    "flangeThicknessMm": { "rev1": 4.0, "rev2": 6.0 }
+  },
+  "metrics": {
+    "solidCount": 1,
+    "isValid": true,
+    "isClosed": true,
+    "occtBrepCheck": "PASS",
+    "topology": {
+      "faces": 76,
+      "edges": 228,
+      "vertices": 152
+    },
+    "bboxMm": {
+      "xmin": 0.0,
+      "xmax": 74.313708,
+      "ymin": 0.0,
+      "ymax": 50.0,
+      "zmin": 0.0,
+      "zmax": 43.313708,
+      "dx": 74.313708,
+      "dy": 50.0,
+      "dz": 43.313708
+    },
+    "expectedEnvelopeCheckMm": {
+      "dxExpected": 74.3137,
+      "dxErrorMm": 0.000008,
+      "dyExpected": 50.0,
+      "dyErrorMm": 0.0,
+      "dzExpected": 43.3137,
+      "dzErrorMm": 0.000008,
+      "zminExpected": 0.0,
+      "zminErrorMm": 0.0,
+      "outerEnvelopeInvariantVsRev1": true
+    },
+    "volumeMm3": 41710.49926,
+    "volumeDeltaVsRev1Mm3": 3426.288087,
+    "surfaceAreaMm2": 19491.726317,
+    "surfaceAreaDeltaVsRev1Mm2": 278.204184,
+    "centerOfMassMm": {
+      "x": 30.600886,
+      "y": 25.075925,
+      "z": 12.215841
+    },
+    "analyticalCrossChecks": {
+      "bottomZ0FaceCount": 1,
+      "bottomZ0AreaMeasuredMm2": 2843.831883,
+      "bottomZ0AreaExpectedMm2": 2843.831883,
+      "bottomZ0AreaErrorMm2": 0.0,
+      "angledBoreLowestZMeasuredMm": 1.414214,
+      "angledBoreLowestZExpectedMm": 1.414214,
+      "allFaceNormalsOutward": true
+    },
+    "featureProbesAllPassed": true,
+    "featureProbesCount": 24,
+    "ecoProbesAllPassed": true,
+    "ecoProbesCount": 13,
+    "ecoProbes": {
+      "eco_base_thickness_7mm_solid_at_z6_5": true,
+      "eco_base_thickness_7mm_air_at_z7_2": true,
+      "eco_cyl_outer_r12_5_solid_at_r12_0": true,
+      "eco_cyl_outer_r12_5_air_at_r12_7": true,
+      "eco_cyl_inner_r10_0_air_at_r9_5": true,
+      "eco_cyl_inner_r10_0_solid_at_r10_3": true,
+      "eco_slot_6mm_air_at_dx2_8": true,
+      "eco_slot_6mm_solid_at_dx3_2": true,
+      "eco_flange_6mm_solid_at_depth5_0": true,
+      "eco_flange_6mm_air_at_depth6_3": true,
+      "eco_right_ear_hole_open_at_y12_05": true,
+      "eco_right_ear_hole_open_at_y37_95": true,
+      "eco_front_blind_hole_bottom_solid_at_y14_5": true
+    }
+  },
+  "stepRoundTrip": {
+    "solidCount": 1,
+    "isValid": true,
+    "faces": 76,
+    "volumeMm3": 41710.649308,
+    "volumeDeltaMm3": 0.150047,
+    "surfaceAreaMm2": 19491.759465,
+    "optimalBboxMm": {
+      "xmin": 0.0,
+      "xmax": 74.313708,
+      "ymin": 0.0,
+      "ymax": 50.0,
+      "zmin": 0.0,
+      "zmax": 43.313708,
+      "dx": 74.313708,
+      "dy": 50.0,
+      "dz": 43.313709
+    }
+  },
+  "visualInspection": {
+    "inspectedViews": [
+      "rev2_iso.png",
+      "rev2_front.png",
+      "rev2_top.png"
+    ],
+    "matchesRev2EcoSpec": true,
+    "notes": "Verified across isometric, front, and top orthographic views: right base plate raised to Z=7 mm with smooth tangent R2 fillet into the R6 boss at (37, 9), thicker R12.5/R10.0 vertical cylinder with wider 6 mm top transverse slot, inward-thickened 6 mm flange preserving outer face at (63, 25, 32), top gusset rib cleanly meeting thickened flange back face above the angled pipe, bottom gusset rib cleanly rising from Z=7, and unobstructed vertical/angled bores."
+  },
+  "retriesAndIssues": [
+    {
+      "category": "geometry",
+      "retryCount": 0,
+      "note": "Zero geometry or regeneration retries; all 5 ECO overrides regenerated cleanly on the first attempt with zero code changes to build_exercise01.py."
+    },
+    {
+      "category": "gui-render",
+      "retryCount": 1,
+      "issue": "Initial FreeCAD GUI saveImage capture had mouse hover preselection highlighting on Face57 (front flange edge) and an incomplete Qt repaint on rev2_top.png during view transitions.",
+      "resolution": "Cleared GUI selection/preselection, disabled view transition animation, processed Qt events before saveImage, and re-captured all three Rev 2 PNGs cleanly."
+    }
+  ],
+  "geometryRetryCount": 0,
+  "renderRetryCount": 1,
+  "files": {
+    "script": "benchmarks/exercise-01/arm-a-freecad/build_exercise01.py",
+    "fcstd": "benchmarks/exercise-01/arm-a-freecad/Exercise01_Rev2.FCStd",
+    "step": "benchmarks/exercise-01/arm-a-freecad/Exercise01_Rev2.step",
+    "isoPng": "benchmarks/exercise-01/arm-a-freecad/rev2_iso.png",
+    "frontPng": "benchmarks/exercise-01/arm-a-freecad/rev2_front.png",
+    "topPng": "benchmarks/exercise-01/arm-a-freecad/rev2_top.png",
+    "metricsJson": "benchmarks/exercise-01/arm-a-freecad/rev2_metrics.json"
+  }
+}

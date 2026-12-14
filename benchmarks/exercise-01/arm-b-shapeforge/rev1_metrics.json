@@ -1,0 +1,47 @@
+{
+  "benchmarkId": "exercise-01-3diest-190-423-001",
+  "arm": "arm-b-shapeforge",
+  "phase": 1,
+  "revision": 1,
+  "revisionTag": "rev1",
+  "status": "PASS",
+  "onshapeApiCalls": 0,
+  "documentName": "shapeforge-bench-exercise-01",
+  "documentUrl": "https://cad.onshape.com/documents/8422ce5ff71bc688a7a5d183/w/9fc023c4fe21b454de0c95f6/e/1bb4419efbad27f22bf19467",
+  "featureStudioTab": "FS_exercise01",
+  "partStudioTab": "Part Studio 1",
+  "partName": "Exercise01-rev1",
+  "featureTreeBadge": "Exercise01 PASS",
+  "cadReportVerbatim": "CADREPORT|v1|exercise-01|rev1|PASS|solids=1|box=74.31370849898477x50.00000000000001x43.31370849898476|vol=38284.2115013414|area=19213.518563488462|issues=NONE",
+  "featureInfoNotice": "Exercise01 PASS: 74.31x50x43.31 mm, vol=38284.21 mm^3, area=19213.52 mm^2",
+  "geometry": {
+    "solidCount": 1,
+    "boundingBoxMm": {
+      "dx": 74.31370849898477,
+      "dy": 50.00000000000001,
+      "dz": 43.31370849898476
+    },
+    "zMinMm": 0.0,
+    "volumeMm3": 38284.2115013414,
+    "surfaceAreaMm2": 19213.518563488462,
+    "issues": []
+  },
+  "retries": {
+    "compileRetries": 0,
+    "regenRetries": 0,
+    "compileErrors": 0,
+    "compileWarnings": 0
+  },
+  "agents": {
+    "cadEngineerConversationId": "49285a94-c3d6-494d-a529-57c5ff6e0e8f",
+    "browserOperatorConversationId": "b84d7f4c-1cb3-4354-aeae-6c02ef9cf9d2",
+    "browserOperatorModel": "flash",
+    "mode": "supervised_browser_operator"
+  },
+  "screenshots": {
+    "isometric": "benchmarks/exercise-01/arm-b-shapeforge/rev1_iso.png",
+    "front": "benchmarks/exercise-01/arm-b-shapeforge/rev1_front.png",
+    "top": "benchmarks/exercise-01/arm-b-shapeforge/rev1_top.png"
+  },
+  "projectDir": "benchmarks/exercise-01/arm-b-shapeforge/CAD-Project"
+}

@@ -1,0 +1,61 @@
+{
+  "benchmarkId": "exercise-01-3diest-190-423-001",
+  "arm": "arm-b-shapeforge",
+  "phase": 2,
+  "revision": 2,
+  "revisionTag": "rev2",
+  "status": "PASS",
+  "onshapeApiCalls": 0,
+  "featureStudioUntouched": true,
+  "documentName": "shapeforge-bench-exercise-01",
+  "documentUrl": "https://cad.onshape.com/documents/8422ce5ff71bc688a7a5d183/w/9fc023c4fe21b454de0c95f6/e/1bb4419efbad27f22bf19467",
+  "featureStudioTab": "FS_exercise01",
+  "partStudioTab": "Part Studio 1",
+  "partName": "Exercise01-rev2",
+  "featureTreeBadge": "Exercise01 PASS",
+  "ecoOverridesApplied": {
+    "baseThicknessMm": 7.0,
+    "cylOuterRadiusMm": 12.5,
+    "cylInnerRadiusMm": 10.0,
+    "slotWidthMm": 6.0,
+    "flangeThicknessMm": 6.0
+  },
+  "cadReportVerbatim": "CADREPORT|v1|exercise-01|rev2|PASS|solids=1|box=74.31370849898477x50.00000000000001x43.31370849898476|vol=41710.652522957134|area=19491.759300555364|issues=NONE",
+  "featureInfoNotice": "Exercise01 PASS: 74.31x50x43.31 mm, vol=41710.65 mm^3, area=19491.76 mm^2",
+  "geometry": {
+    "solidCount": 1,
+    "boundingBoxMm": {
+      "dx": 74.31370849898477,
+      "dy": 50.00000000000001,
+      "dz": 43.31370849898476
+    },
+    "zMinMm": 0.0,
+    "volumeMm3": 41710.652522957134,
+    "surfaceAreaMm2": 19491.759300555364,
+    "deltaVsRev1": {
+      "volumeMm3": 3426.441021615734,
+      "surfaceAreaMm2": 278.2407370669025,
+      "bboxInvariant": true
+    },
+    "issues": []
+  },
+  "retries": {
+    "compileRetries": 0,
+    "regenRetries": 0,
+    "compileErrors": 0,
+    "compileWarnings": 0
+  },
+  "agents": {
+    "cadEngineerConversationId": "49285a94-c3d6-494d-a529-57c5ff6e0e8f",
+    "browserOperatorConversationId": "b84d7f4c-1cb3-4354-aeae-6c02ef9cf9d2",
+    "browserOperatorModel": "flash",
+    "browserSubagentReused": true,
+    "mode": "supervised_browser_operator"
+  },
+  "screenshots": {
+    "isometric": "benchmarks/exercise-01/arm-b-shapeforge/rev2_iso.png",
+    "front": "benchmarks/exercise-01/arm-b-shapeforge/rev2_front.png",
+    "top": "benchmarks/exercise-01/arm-b-shapeforge/rev2_top.png"
+  },
+  "projectDir": "benchmarks/exercise-01/arm-b-shapeforge/CAD-Project"
+}

@@ -1,0 +1,400 @@
+{
+  "benchmarkId": "exercise-01-3diest-190-423-001",
+  "auditTimestampUtc": "2026-12-14T06:05:00Z",
+  "modelsActual": {
+    "armA": "Gemini 4 Neon (XHigh) [gemini-4-neon-xhigh]",
+    "armB_engineer": "Gemini 4 Neon (XHigh) [gemini-4-neon-xhigh]",
+    "armB_operator": "Antigravity Flash / Hydrogen [gemini-4-hydrogen-tiered-high]"
+  },
+  "timingSeconds": {
+    "armA": {
+      "phase1Raw": 561,
+      "phase1Active": 561,
+      "phase1NetExclTcpReset": 561,
+      "phase2Raw": 258,
+      "phase2Active": 258,
+      "phase2TcpResetStall": 92,
+      "phase2NetExclTcpReset": 166,
+      "interPhaseIdle": 17,
+      "totalActiveExclIdle": 819,
+      "totalNetExclTcpReset": 727
+    },
+    "armB": {
+      "phase1Raw": 1266,
+      "phase1HumanSignInWait": 36,
+      "phase1Active": 1230,
+      "phase1TcpResetStall": 152,
+      "phase1NetExclTcpReset": 1078,
+      "phase1OperatorBrowserActive": 327,
+      "phase2Raw": 218,
+      "phase2Active": 218,
+      "phase2TcpResetStall": 0,
+      "phase2NetExclTcpReset": 218,
+      "phase2OperatorBrowserActive": 112,
+      "interPhaseIdle": 21,
+      "totalActiveExclIdleAndSignIn": 1448,
+      "totalNetExclTcpReset": 1296,
+      "totalOperatorBrowserActive": 439
+    }
+  },
+  "tokens": {
+    "armA": {
+      "phase1": {
+        "steps": 38,
+        "turns": 14,
+        "errorTurns": 0,
+        "systemErrors": 0,
+        "models": {
+          "gemini-4-neon-xhigh": 14
+        },
+        "freshInputTokens": 112266,
+        "cacheReadTokens": 984749,
+        "totalContextTokens": 1097015,
+        "outputTokens": 62008,
+        "freshPlusOutputTokens": 174274,
+        "totalTokensInclCache": 1159023,
+        "toolCallsTotal": 23,
+        "toolCallsByName": {
+          "read_file": 12,
+          "call_mcp_tool": 7,
+          "write_file": 2,
+          "edit_file": 1,
+          "send_message": 1
+        },
+        "startUtc": "2026-12-14T05:37:24+00:00",
+        "endUtc": "2026-12-14T05:46:45+00:00",
+        "elapsedSeconds": 561.0
+      },
+      "phase2": {
+        "steps": 23,
+        "turns": 9,
+        "errorTurns": 0,
+        "systemErrors": 1,
+        "models": {
+          "gemini-4-neon-xhigh": 9
+        },
+        "freshInputTokens": 30784,
+        "cacheReadTokens": 1017493,
+        "totalContextTokens": 1048277,
+        "outputTokens": 12985,
+        "freshPlusOutputTokens": 43769,
+        "totalTokensInclCache": 1061262,
+        "toolCallsTotal": 12,
+        "toolCallsByName": {
+          "read_file": 6,
+          "call_mcp_tool": 4,
+          "write_file": 1,
+          "send_message": 1
+        },
+        "startUtc": "2026-12-14T05:47:02+00:00",
+        "endUtc": "2026-12-14T05:51:20+00:00",
+        "elapsedSeconds": 258.0
+      },
+      "total": {
+        "steps": 61,
+        "turns": 23,
+        "errorTurns": 0,
+        "systemErrors": 1,
+        "models": {
+          "gemini-4-neon-xhigh": 23
+        },
+        "freshInputTokens": 143050,
+        "cacheReadTokens": 2002242,
+        "totalContextTokens": 2145292,
+        "outputTokens": 74993,
+        "freshPlusOutputTokens": 218043,
+        "totalTokensInclCache": 2220285,
+        "toolCallsTotal": 35,
+        "toolCallsByName": {
+          "read_file": 18,
+          "call_mcp_tool": 11,
+          "write_file": 3,
+          "send_message": 2,
+          "edit_file": 1
+        },
+        "startUtc": "2026-12-14T05:37:24+00:00",
+        "endUtc": "2026-12-14T05:51:20+00:00",
+        "elapsedSeconds": 836.0
+      }
+    },
+    "armB_engineer": {
+      "phase1": {
+        "steps": 84,
+        "turns": 26,
+        "errorTurns": 1,
+        "systemErrors": 1,
+        "models": {
+          "gemini-4-neon-xhigh": 26
+        },
+        "freshInputTokens": 190039,
+        "cacheReadTokens": 2970071,
+        "totalContextTokens": 3160110,
+        "outputTokens": 85449,
+        "freshPlusOutputTokens": 275488,
+        "totalTokensInclCache": 3245559,
+        "toolCallsTotal": 52,
+        "toolCallsByName": {
+          "read_file": 23,
+          "update_focus": 12,
+          "run_command": 9,
+          "write_file": 4,
+          "send_message": 3,
+          "invoke_subagent": 1
+        },
+        "startUtc": "2026-12-14T05:37:24+00:00",
+        "endUtc": "2026-12-14T05:58:30+00:00",
+        "elapsedSeconds": 1266.0
+      },
+      "phase2": {
+        "steps": 27,
+        "turns": 8,
+        "errorTurns": 0,
+        "systemErrors": 0,
+        "models": {
+          "gemini-4-neon-xhigh": 8
+        },
+        "freshInputTokens": 26350,
+        "cacheReadTokens": 1466726,
+        "totalContextTokens": 1493076,
+        "outputTokens": 8222,
+        "freshPlusOutputTokens": 34572,
+        "totalTokensInclCache": 1501298,
+        "toolCallsTotal": 16,
+        "toolCallsByName": {
+          "update_focus": 5,
+          "run_command": 4,
+          "read_file": 4,
+          "send_message": 2,
+          "write_file": 1
+        },
+        "startUtc": "2026-12-14T05:58:51+00:00",
+        "endUtc": "2026-12-14T06:02:29+00:00",
+        "elapsedSeconds": 218.0
+      },
+      "total": {
+        "steps": 111,
+        "turns": 34,
+        "errorTurns": 1,
+        "systemErrors": 1,
+        "models": {
+          "gemini-4-neon-xhigh": 34
+        },
+        "freshInputTokens": 216389,
+        "cacheReadTokens": 4436797,
+        "totalContextTokens": 4653186,
+        "outputTokens": 93671,
+        "freshPlusOutputTokens": 310060,
+        "totalTokensInclCache": 4746857,
+        "toolCallsTotal": 68,
+        "toolCallsByName": {
+          "read_file": 27,
+          "update_focus": 17,
+          "run_command": 13,
+          "write_file": 5,
+          "send_message": 5,
+          "invoke_subagent": 1
+        },
+        "startUtc": "2026-12-14T05:37:24+00:00",
+        "endUtc": "2026-12-14T06:02:29+00:00",
+        "elapsedSeconds": 1505.0
+      }
+    },
+    "armB_operator": {
+      "phase1": {
+        "steps": 62,
+        "turns": 29,
+        "errorTurns": 0,
+        "systemErrors": 0,
+        "models": {
+          "gemini-4-hydrogen-tiered-high": 29
+        },
+        "freshInputTokens": 202502,
+        "cacheReadTokens": 1325598,
+        "totalContextTokens": 1528100,
+        "outputTokens": 27393,
+        "freshPlusOutputTokens": 229895,
+        "totalTokensInclCache": 1555493,
+        "toolCallsTotal": 28,
+        "toolCallsByName": {
+          "webview_browser": 24,
+          "send_message": 3,
+          "read_file": 1
+        },
+        "startUtc": "2026-12-14T05:47:17+00:00",
+        "endUtc": "2026-12-14T05:57:29+00:00",
+        "elapsedSeconds": 612.0
+      },
+      "phase2": {
+        "steps": 16,
+        "turns": 8,
+        "errorTurns": 0,
+        "systemErrors": 0,
+        "models": {
+          "gemini-4-hydrogen-tiered-high": 8
+        },
+        "freshInputTokens": 32154,
+        "cacheReadTokens": 677814,
+        "totalContextTokens": 709968,
+        "outputTokens": 5198,
+        "freshPlusOutputTokens": 37352,
+        "totalTokensInclCache": 715166,
+        "toolCallsTotal": 7,
+        "toolCallsByName": {
+          "webview_browser": 6,
+          "send_message": 1
+        },
+        "startUtc": "2026-12-14T05:59:43+00:00",
+        "endUtc": "2026-12-14T06:01:35+00:00",
+        "elapsedSeconds": 112.0
+      },
+      "total": {
+        "steps": 78,
+        "turns": 37,
+        "errorTurns": 0,
+        "systemErrors": 0,
+        "models": {
+          "gemini-4-hydrogen-tiered-high": 37
+        },
+        "freshInputTokens": 234656,
+        "cacheReadTokens": 2003412,
+        "totalContextTokens": 2238068,
+        "outputTokens": 32591,
+        "freshPlusOutputTokens": 267247,
+        "totalTokensInclCache": 2270659,
+        "toolCallsTotal": 35,
+        "toolCallsByName": {
+          "webview_browser": 30,
+          "send_message": 4,
+          "read_file": 1
+        },
+        "startUtc": "2026-12-14T05:47:17+00:00",
+        "endUtc": "2026-12-14T06:01:35+00:00",
+        "elapsedSeconds": 858.0
+      }
+    },
+    "armB_combined": {
+      "phase1": {
+        "turns": 55,
+        "models": {
+          "gemini-4-neon-xhigh": 26,
+          "gemini-4-hydrogen-tiered-high": 29
+        },
+        "freshInputTokens": 392541,
+        "cacheReadTokens": 4295669,
+        "totalContextTokens": 4688210,
+        "outputTokens": 112842,
+        "freshPlusOutputTokens": 505383,
+        "totalTokensInclCache": 4801052,
+        "toolCallsTotal": 80,
+        "toolCallsByName": {
+          "read_file": 24,
+          "webview_browser": 24,
+          "update_focus": 12,
+          "run_command": 9,
+          "send_message": 6,
+          "write_file": 4,
+          "invoke_subagent": 1
+        },
+        "systemErrors": 1
+      },
+      "phase2": {
+        "turns": 16,
+        "models": {
+          "gemini-4-neon-xhigh": 8,
+          "gemini-4-hydrogen-tiered-high": 8
+        },
+        "freshInputTokens": 58504,
+        "cacheReadTokens": 2144540,
+        "totalContextTokens": 2203044,
+        "outputTokens": 13420,
+        "freshPlusOutputTokens": 71924,
+        "totalTokensInclCache": 2216464,
+        "toolCallsTotal": 23,
+        "toolCallsByName": {
+          "webview_browser": 6,
+          "update_focus": 5,
+          "run_command": 4,
+          "read_file": 4,
+          "send_message": 3,
+          "write_file": 1
+        },
+        "systemErrors": 0
+      },
+      "total": {
+        "turns": 71,
+        "models": {
+          "gemini-4-neon-xhigh": 34,
+          "gemini-4-hydrogen-tiered-high": 37
+        },
+        "freshInputTokens": 451045,
+        "cacheReadTokens": 6440209,
+        "totalContextTokens": 6891254,
+        "outputTokens": 126262,
+        "freshPlusOutputTokens": 577307,
+        "totalTokensInclCache": 7017516,
+        "toolCallsTotal": 103,
+        "toolCallsByName": {
+          "webview_browser": 30,
+          "read_file": 28,
+          "update_focus": 17,
+          "run_command": 13,
+          "send_message": 9,
+          "write_file": 5,
+          "invoke_subagent": 1
+        },
+        "systemErrors": 1
+      }
+    }
+  },
+  "geometryComparison": {
+    "rev1": {
+      "armA_volumeMm3": 38284.211173,
+      "armB_volumeMm3": 38284.2115013414,
+      "volumeDeltaMm3": 0.000328,
+      "volumeDeltaPct": 8.6e-07,
+      "armA_areaMm2": 19213.522133,
+      "armB_areaMm2": 19213.518563488462,
+      "areaDeltaMm2": 0.00357,
+      "armA_bboxMm": [
+        74.313708,
+        50.0,
+        43.313708
+      ],
+      "armB_bboxMm": [
+        74.313708,
+        50.0,
+        43.313708
+      ]
+    },
+    "rev2": {
+      "armA_volumeMm3": 41710.49926,
+      "armA_stepVolumeMm3": 41710.649308,
+      "armB_volumeMm3": 41710.652522957134,
+      "volumeDeltaMm3": 0.153263,
+      "volumeDeltaPct": 0.000367,
+      "volumeDeltaVsStepMm3": 0.003215,
+      "armA_areaMm2": 19491.726317,
+      "armB_areaMm2": 19491.759300555364,
+      "areaDeltaMm2": 0.032984,
+      "armA_bboxMm": [
+        74.313708,
+        50.0,
+        43.313708
+      ],
+      "armB_bboxMm": [
+        74.313708,
+        50.0,
+        43.313708
+      ]
+    }
+  },
+  "cadQuotaAndRetries": {
+    "armA_mcpCalls": 11,
+    "armA_geometryRetries": 1,
+    "armA_renderRetries": 1,
+    "armB_onshapeRestMcpApiCalls": 0,
+    "armB_compileRetries": 0,
+    "armB_regenRetries": 0,
+    "armB_featureStudioUntouchedInPhase2": true
+  }
+}

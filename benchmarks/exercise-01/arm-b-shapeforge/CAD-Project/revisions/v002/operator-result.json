@@ -1,0 +1,17 @@
+{
+  "revision": 2,
+  "status": "PASS",
+  "compactToken": "PASS",
+  "solids": 1,
+  "errors": 0,
+  "warnings": 0,
+  "escalateToEngineer": false,
+  "repeatedFailureDetected": false,
+  "measurements": "measurements.json",
+  "validation": "validation.json",
+  "views": [
+    "rev2_iso.png",
+    "rev2_front.png",
+    "rev2_top.png"
+  ]
+}

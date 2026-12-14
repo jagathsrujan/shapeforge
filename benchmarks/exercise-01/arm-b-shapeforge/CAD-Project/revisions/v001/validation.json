@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "status": "PASS",
+  "compactToken": "PASS",
+  "compactSummary": "PASS",
+  "revision": 1,
+  "template": "custom",
+  "partId": "rev1",
+  "validatedAt": "2026-12-14T05:58:12.319Z",
+  "tolerances": {
+    "linearMm": 0.05,
+    "volumePct": 2,
+    "volumeMm3": 765.26
+  },
+  "failures": [],
+  "checks": [
+    {
+      "name": "solid_count",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "bbox_x",
+      "expected": 74.3137,
+      "actual": 74.31370849898477,
+      "deltaMm": 0.000008,
+      "toleranceMm": 0.05,
+      "pass": true
+    },
+    {
+      "name": "bbox_y",
+      "expected": 50,
+      "actual": 50.00000000000001,
+      "deltaMm": 0,
+      "toleranceMm": 0.05,
+      "pass": true
+    },
+    {
+      "name": "bbox_z",
+      "expected": 43.3137,
+      "actual": 43.31370849898476,
+      "deltaMm": 0.000008,
+      "toleranceMm": 0.05,
+      "pass": true
+    },
+    {
+      "name": "volume_mm3",
+      "expected": 38263,
+      "actual": 38284.211501,
+      "deltaMm3": 21.211501,
+      "toleranceMm3": 765.26,
+      "pass": true
+    }
+  ],
+  "expected": {
+    "template": "custom",
+    "partId": "rev1",
+    "expectedSolids": 1,
+    "expectedBoxMm": {
+      "x": 74.3137,
+      "y": 50,
+      "z": 43.3137
+    },
+    "boundingBoxMm": {
+      "x": 74.3137,
+      "y": 50,
+      "z": 43.3137
+    },
+    "expectedVolumeMm3": 38263,
+    "expectedHoleCount": 0,
+    "mateConnectors": [
+      {
+        "name": "MC_ORIGIN",
+        "originMm": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "MC_TOP_CENTER",
+        "originMm": [
+          37.15685,
+          25,
+          43.3137
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "measured": {
+    "format": "cadreport-v1",
+    "template": "exercise-01",
+    "partId": "rev1",
+    "selfCheckStatus": "PASS",
+    "solids": 1,
+    "boundingBoxMm": {
+      "x": 74.31370849898477,
+      "y": 50.00000000000001,
+      "z": 43.31370849898476
+    },
+    "volumeMm3": 38284.2115013414,
+    "surfaceAreaMm2": 19213.518563488462,
+    "holeCount": null,
+    "holes": null,
+    "issues": [],
+    "rawLine": "CADREPORT|v1|exercise-01|rev1|PASS|solids=1|box=74.31370849898477x50.00000000000001x43.31370849898476|vol=38284.2115013414|area=19213.518563488462|issues=NONE",
+    "rawLines": [
+      "CADREPORT|v1|exercise-01|rev1|PASS|solids=1|box=74.31370849898477x50.00000000000001x43.31370849898476|vol=38284.2115013414|area=19213.518563488462|issues=NONE"
+    ]
+  }
+}
